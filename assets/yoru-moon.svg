@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" width="360" height="360">
+  <title>Yoru Crescent Moon and Ukiyo-e Horizon</title>
+  <circle cx="180" cy="180" r="144" fill="none" stroke="#38BDF8" stroke-opacity="0.28" stroke-width="1.2" stroke-dasharray="6 8"/>
+  <circle cx="180" cy="180" r="118" fill="none" stroke="#B83B2A" stroke-opacity="0.32" stroke-width="1"/>
+  <path d="M210 92a76 76 0 1 0 58 124 64 64 0 0 1-58-124Z" fill="#EDF2FF" fill-opacity="0.16" stroke="#38BDF8" stroke-width="2"/>
+  <path d="M36 254 Q 108 222, 180 254 T 324 254" fill="none" stroke="#F48FB1" stroke-opacity="0.65" stroke-width="1.8"/>
+  <path d="M24 274 Q 102 242, 180 274 T 336 274" fill="none" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1.4"/>
+  <path d="M126 118 c 6 -8, 16 -6, 18 2 c -8 6, -16 4, -18 -2 Z" fill="#F48FB1" fill-opacity="0.8"/>
+  <path d="M262 174 c 5 -7, 14 -5, 15 2 c -6 5, -13 3, -15 -2 Z" fill="#F48FB1" fill-opacity="0.72"/>
+  <path d="M98 202 c 5 -6, 13 -4, 14 2 c -6 4, -12 3, -14 -2 Z" fill="#F48FB1" fill-opacity="0.68"/>
+  <circle cx="248" cy="108" r="2.6" fill="#38BDF8"/>
+  <circle cx="110" cy="144" r="2" fill="#F48FB1"/>
+  <circle cx="272" cy="224" r="2.2" fill="#38BDF8"/>
+</svg>

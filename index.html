@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Yoru (YoruSig) — Quant ML Researcher. Portfolio in a cohesive Japanese Washi (Light) and Yoru Night (Dark) aesthetic.">
+  <title>Yoru (YoruSig) — Quant ML Researcher | Portfolio</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("yorusig-theme");
+        if (saved === "light" || saved === "dark") {
+          document.documentElement.dataset.theme = saved;
+          var meta = document.querySelector('meta[name="color-scheme"]');
+          if (meta) meta.setAttribute("content", saved);
+        }
+      } catch (e) {
+        // Storage unavailable; fall back to OS color-scheme preference.
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body id="top">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Decorative ambient drifting sakura petals (visible in Yoru dark theme, aria-hidden) -->
+  <div class="ambient-sky" aria-hidden="true">
+    <span class="petal petal-1"></span>
+    <span class="petal petal-2"></span>
+    <span class="petal petal-3"></span>
+    <span class="petal petal-4"></span>
+    <span class="petal petal-5"></span>
+    <span class="petal petal-6"></span>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="YoruSig home">
+        <span class="brand-seal" aria-hidden="true">夜</span>
+        <span class="brand-text">
+          <span class="brand-name">YoruSig</span>
+          <span class="brand-sub" aria-hidden="true">ヨルシグ</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button
+          type="button"
+          id="nav-toggle"
+          class="nav-toggle"
+          aria-expanded="false"
+          aria-controls="primary-nav-list"
+        >
+          <span class="nav-toggle-icon" aria-hidden="true"></span>
+          <span>Menu</span>
+        </button>
+
+        <ul id="primary-nav-list" class="nav-list">
+          <li><a href="#about">Overview</a></li>
+          <li><a href="#projects">Workshop</a></li>
+          <li><a href="#stack">Stack</a></li>
+          <li><a href="#journey">Focus</a></li>
+          <li><a href="#connect">Connect</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-controls">
+        <button
+          type="button"
+          id="motion-toggle"
+          class="control-btn motion-toggle"
+          hidden
+        >
+          Pause motion
+        </button>
+
+        <button
+          type="button"
+          id="theme-toggle"
+          class="control-btn theme-toggle"
+          aria-pressed="false"
+          aria-label="Toggle color theme"
+        >
+          <span class="theme-indicator" aria-hidden="true"></span>
+          <span class="theme-label">Yoru Dark</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <!-- Hero Section -->
+    <section class="hero section" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-eyebrow">
+            <span class="kanji-badge" aria-hidden="true">夜 · YORU</span>
+            <span class="katakana-tag" aria-hidden="true">ヨル // PORTFOLIO</span>
+            <span class="availability-pill">Open to research collaborations</span>
+          </div>
+
+          <h1 id="hero-title" class="hero-title">
+            <span class="hero-handle">YoruSig</span>
+            <span class="hero-role">Quant ML Researcher</span>
+          </h1>
+
+          <p class="hero-pitch">Turning noisy markets into testable hypotheses — Rust for speed, Python for research, agents for leverage.</p>
+
+          <dl class="hero-meta">
+            <div>
+              <dt>Identity</dt>
+              <dd>Yoru</dd>
+            </div>
+            <div>
+              <dt>Focus</dt>
+              <dd>Quant ML × AI agents</dd>
+            </div>
+          </dl>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">See the Workshop</a>
+            <a class="btn btn-secondary" href="https://github.com/YoruSig">GitHub Profile</a>
+            <a class="btn btn-ghost" href="https://github.com/YoruSig/YoruSig">Profile README</a>
+          </div>
+
+          <ul class="quick-links" aria-label="Quick contact links">
+            <li><a href="https://github.com/YoruSig">github.com/YoruSig</a></li>
+          </ul>
+        </div>
+
+        <aside class="hero-visual" aria-label="Brand emblem and visual motif">
+          <div class="art-frame">
+            <p class="vertical-marginalia" aria-hidden="true">夜シグ・制作記録</p>
+            <img
+              src="assets/yoru-moon.svg"
+              alt="Crescent moon over stylized ukiyo-e waves with drifting sakura petals"
+              class="hero-emblem"
+              width="360"
+              height="360"
+              fetchpriority="high"
+            >
+            <img
+              src="assets/hanko-seal.svg"
+              alt="Vermilion hanko stamp reading Yoru"
+              class="hero-seal"
+              width="88"
+              height="88"
+            >
+            <div class="art-caption">
+              <span class="art-caption-jp" aria-hidden="true">和紙と夜</span>
+              <span>Washi by Day · Yoru by Night</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <div class="wave-divider" aria-hidden="true">
+      <img src="assets/seigaiha-wave.svg" alt="" width="1200" height="72" loading="lazy">
+    </div>
+
+    <!-- About / Philosophy (序) -->
+    <section id="about" class="section" aria-labelledby="about-heading">
+      <div class="container section-layout">
+        <div class="section-header">
+          <span class="kanji-stamp" aria-hidden="true">序</span>
+          <div>
+            <p class="section-kicker">01 · Overview</p>
+            <h2 id="about-heading" class="section-title">Overview &amp; Craft Ethos</h2>
+          </div>
+          <p class="section-vertical" aria-hidden="true">静寂と構築</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="surface-card prose-card">
+            <p>Yoru is a quant ML researcher working at the intersection of financial time series, machine learning, and autonomous LLM agents.</p>
+            <p>The work starts from simple, falsifiable ideas, is validated without leakage or wishful thinking, and is accelerated by tooling — fast Rust where speed matters, Python where exploration matters, and agents that keep the research loop turning.</p>
+          </div>
+
+          <div class="principles-grid">
+            <article class="surface-card principle-card">
+              <h3>Ma (間) · Signal over Noise</h3>
+              <p>Testable hypotheses before complex models. Breathing room to see what is really in the data.</p>
+            </article>
+            <article class="surface-card principle-card">
+              <h3>Shokunin · Rigorous Validation</h3>
+              <p>No leakage, honest out-of-sample tests, and results that survive a second look.</p>
+            </article>
+            <article class="surface-card principle-card">
+              <h3>Kaizen · Agentic Tooling</h3>
+              <p>Rust, Python, and LLM agents that compound research a little more every day.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Projects (創) -->
+    <section id="projects" class="section" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="kanji-stamp" aria-hidden="true">創</span>
+          <div>
+            <p class="section-kicker">02 · In the Workshop</p>
+            <h2 id="projects-heading" class="section-title">Currently Building</h2>
+          </div>
+          <p class="section-vertical" aria-hidden="true">創意と実践</p>
+        </div>
+
+        <p class="connect-sub workshop-intro">Research themes being built in the open. Repositories will appear here as each one is ready to share.</p>
+
+        <div class="project-grid">
+          <article class="surface-card project-card">
+            <div class="project-card-head">
+              <span class="project-index" aria-hidden="true">01</span>
+              <span class="project-category">Research</span>
+            </div>
+            <div class="project-card-body">
+              <h3 class="project-title">Signal Lab</h3>
+              <p class="project-summary">Alpha research and feature discovery on financial time series — from raw data to testable signals.</p>
+              <p class="project-highlight"><strong>Status:</strong> In progress</p>
+            </div>
+            <ul class="tag-list" aria-label="Signal Lab technologies">
+              <li>Python</li>
+              <li>Time-series ML</li>
+              <li>Feature engineering</li>
+            </ul>
+          </article>
+
+          <article class="surface-card project-card">
+            <div class="project-card-head">
+              <span class="project-index" aria-hidden="true">02</span>
+              <span class="project-category">Systems</span>
+            </div>
+            <div class="project-card-body">
+              <h3 class="project-title">Backtest Engine</h3>
+              <p class="project-summary">Fast, Rust-backed simulation with leakage-aware splits and honest out-of-sample evaluation.</p>
+              <p class="project-highlight"><strong>Status:</strong> In progress</p>
+            </div>
+            <ul class="tag-list" aria-label="Backtest Engine technologies">
+              <li>Rust</li>
+              <li>Backtesting</li>
+              <li>Validation</li>
+            </ul>
+          </article>
+
+          <article class="surface-card project-card">
+            <div class="project-card-head">
+              <span class="project-index" aria-hidden="true">03</span>
+              <span class="project-category">Agents</span>
+            </div>
+            <div class="project-card-body">
+              <h3 class="project-title">Research Agents</h3>
+              <p class="project-summary">LLM agents that plan, run, and log experiments — compounding the research loop.</p>
+              <p class="project-highlight"><strong>Status:</strong> In progress</p>
+            </div>
+            <ul class="tag-list" aria-label="Research Agents technologies">
+              <li>LLM agents</li>
+              <li>Tool use</li>
+              <li>Automation</li>
+            </ul>
+          </article>
+
+          <article class="surface-card project-card">
+            <div class="project-card-head">
+              <span class="project-index" aria-hidden="true">04</span>
+              <span class="project-category">Writing</span>
+            </div>
+            <div class="project-card-body">
+              <h3 class="project-title">Research Notes</h3>
+              <p class="project-summary">Write-ups on experiments, dead ends, and lessons learned along the way.</p>
+              <p class="project-highlight"><strong>Status:</strong> Coming soon</p>
+            </div>
+            <ul class="tag-list" aria-label="Research Notes technologies">
+              <li>Notes</li>
+              <li>Experiments</li>
+              <li>Lessons</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Stack (技) -->
+    <section id="stack" class="section" aria-labelledby="stack-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="kanji-stamp" aria-hidden="true">技</span>
+          <div>
+            <p class="section-kicker">03 · Capabilities</p>
+            <h2 id="stack-heading" class="section-title">Technical Stack</h2>
+          </div>
+          <p class="section-vertical" aria-hidden="true">技術基盤</p>
+        </div>
+
+        <div class="stack-grid">
+          <article class="surface-card stack-card">
+            <h3>Languages</h3>
+            <ul class="tag-list">
+              <li>Rust</li>
+              <li>Python</li>
+            </ul>
+          </article>
+
+          <article class="surface-card stack-card">
+            <h3>ML &amp; Quant</h3>
+            <ul class="tag-list">
+              <li>Time-series ML</li>
+              <li>Backtesting</li>
+              <li>Feature engineering</li>
+            </ul>
+          </article>
+
+          <article class="surface-card stack-card">
+            <h3>AI Agents</h3>
+            <ul class="tag-list">
+              <li>LLM agents</li>
+              <li>Tool use</li>
+              <li>Automation</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Journey & Highlights (歴) -->
+    <section id="journey" class="section" aria-labelledby="journey-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="kanji-stamp" aria-hidden="true">歴</span>
+          <div>
+            <p class="section-kicker">04 · Focus Areas</p>
+            <h2 id="journey-heading" class="section-title">What I Work On</h2>
+          </div>
+          <p class="section-vertical" aria-hidden="true">歩みと記録</p>
+        </div>
+
+        <div class="stats-row">
+          <div class="surface-card stat-card">
+            <p class="stat-value">Signals</p>
+            <p class="stat-label">Finding structure in noisy market data, and proving it is real before trusting it.</p>
+          </div>
+
+          <div class="surface-card stat-card">
+            <p class="stat-value">Models</p>
+            <p class="stat-label">Machine learning for time series, judged by honest out-of-sample performance.</p>
+          </div>
+
+          <div class="surface-card stat-card">
+            <p class="stat-value">Agents</p>
+            <p class="stat-label">LLM-driven tooling that turns research ideas into reproducible experiments.</p>
+          </div>
+        </div>
+
+        <details class="surface-card disclosure-card">
+          <summary>Profile Architecture &amp; Dual-Repo Note</summary>
+          <p>
+            This GitHub Pages site at <strong>yorusig.github.io</strong> uses full semantic HTML5,
+            custom CSS variables, and progressive JavaScript while matching the visual language of
+            the <a href="https://github.com/YoruSig/YoruSig">YoruSig Profile README</a>, where
+            styling is achieved through GitHub-safe Markdown and paired light/dark SVG assets.
+          </p>
+        </details>
+      </div>
+    </section>
+
+    <div class="wave-divider" aria-hidden="true">
+      <img src="assets/seigaiha-wave.svg" alt="" width="1200" height="72" loading="lazy">
+    </div>
+
+    <!-- Connect (縁) -->
+    <section id="connect" class="section" aria-labelledby="connect-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="kanji-stamp" aria-hidden="true">縁</span>
+          <div>
+            <p class="section-kicker">05 · Connect</p>
+            <h2 id="connect-heading" class="section-title">Open a Conversation</h2>
+          </div>
+          <p class="section-vertical" aria-hidden="true">ご縁と連絡</p>
+        </div>
+
+        <div class="surface-card connect-card">
+          <div class="connect-copy">
+            <p class="connect-lead">Interested in quant ML, Rust, or research agents? Let's talk on GitHub.</p>
+            <p class="connect-sub">Open to thoughtful collaborations, research conversations, and new ideas.</p>
+          </div>
+          <ul class="connect-links">
+            <li><a class="btn btn-primary" href="https://github.com/YoruSig">GitHub (@YoruSig)</a></li>
+            <li><a class="btn btn-ghost" href="https://github.com/YoruSig/YoruSig">Profile README</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-seal" aria-hidden="true">印</span>
+        <p>
+          <strong>YoruSig</strong> · Crafted with Washi &amp; Yoru design tokens ·
+          <span>Made under the night sky · 夜</span>
+        </p>
+      </div>
+      <nav aria-label="Footer">
+        <ul class="footer-links">
+          <li><a href="https://github.com/YoruSig">GitHub Profile</a></li>
+          <li><a href="https://github.com/YoruSig/YoruSig">Profile README Repo</a></li>
+          <li><a href="https://yorusig.github.io">Portfolio Home</a></li>
+          <li><a href="#top">Back to top</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

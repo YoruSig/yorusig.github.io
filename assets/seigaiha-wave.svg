@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 72" width="1200" height="72" preserveAspectRatio="none">
+  <title>Seigaiha Wave Divider</title>
+  <g fill="none" stroke="#243B55" stroke-opacity="0.35" stroke-width="1.6">
+    <path d="M0 54 Q 75 18, 150 54 T 300 54 T 450 54 T 600 54 T 750 54 T 900 54 T 1050 54 T 1200 54"/>
+    <path d="M0 62 Q 75 26, 150 62 T 300 62 T 450 62 T 600 62 T 750 62 T 900 62 T 1050 62 T 1200 62" stroke-opacity="0.24"/>
+    <path d="M-75 46 Q 0 10, 75 46 T 225 46 T 375 46 T 525 46 T 675 46 T 825 46 T 975 46 T 1125 46 T 1275 46" stroke-opacity="0.22"/>
+  </g>
+  <line x1="0" y1="68" x2="1200" y2="68" stroke="#B83B2A" stroke-opacity="0.38" stroke-width="1"/>
+</svg>
