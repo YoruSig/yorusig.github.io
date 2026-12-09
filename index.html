@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0B0E1A">
-  <meta name="description" content="Yoru (YoruSig) — PhD student in Machine Learning and Quant ML Researcher, building Yoru (an AI-native terminal) and Shikigami (a fully local AI assistant). Portfolio in a cohesive Japanese Washi (Light) and Yoru Night (Dark) aesthetic.">
-  <title>Yoru (YoruSig) — PhD in ML · Quant ML Researcher | Portfolio</title>
+  <meta name="description" content="Yoru (YoruSig) — PhD student in Machine Learning (GANs &amp; Cognitive Models) and Quant ML Researcher, building Yoru (an AI-native terminal) and Shikigami (a fully local AI assistant). Japanese cinema portfolio with 9 selectable themes.">
+  <title>Yoru (YoruSig) — PhD in ML · GANs &amp; Cognition · Quant ML | Portfolio</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <script>
     (function () {
@@ -40,7 +40,14 @@
 <body id="top">
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <!-- Decorative ambient drifting sakura petals (visible in Yoru dark theme, aria-hidden) -->
+  <!-- Japanese cinema framing: sleek letterbox edges, scroll-driven progress line, 35mm vignette, and bokeh/petal canvas -->
+  <div class="cinema-letterbox cinema-letterbox-top" aria-hidden="true"></div>
+  <div class="cinema-progress" aria-hidden="true"></div>
+  <div class="cinema-letterbox cinema-letterbox-bottom" aria-hidden="true"></div>
+  <div class="cinema-vignette" aria-hidden="true"></div>
+  <canvas id="cinema-canvas" class="cinema-canvas" aria-hidden="true"></canvas>
+
+  <!-- Decorative ambient drifting sakura petals (CSS fallback when canvas is inactive, aria-hidden) -->
   <div class="ambient-sky" aria-hidden="true">
     <span class="petal petal-1"></span>
     <span class="petal petal-2"></span>
@@ -174,21 +181,26 @@
     <section class="hero section" aria-labelledby="hero-title">
       <div class="container hero-grid">
         <div class="hero-copy">
+          <p class="cinema-credits" aria-hidden="true">
+            <span>DIRECTED &amp; RESEARCHED BY YORU // 第一幕</span>
+            <span class="cinema-coords">35.6762° N · 139.6503° E · TOKYO NIGHT</span>
+          </p>
+
           <div class="hero-eyebrow">
             <span class="kanji-badge" aria-hidden="true">夜 · YORU</span>
-            <span class="katakana-tag" aria-hidden="true">ヨル // PORTFOLIO</span>
+            <span class="katakana-tag" aria-hidden="true">ヨル // CINEMA ARCHIVE</span>
             <span class="availability-pill">Open to research collaborations</span>
           </div>
 
           <h1 id="hero-title" class="hero-title">
             <span class="hero-handle glitch" data-text="YoruSig">YoruSig</span>
             <span class="hero-role">
-              <span class="visually-hidden">PhD student in Machine Learning · Quant ML Researcher</span>
-              <span class="type-target" aria-hidden="true">PhD student in Machine Learning</span>
+              <span class="visually-hidden">PhD student in ML · GANs &amp; Cognition · Quant ML Researcher</span>
+              <span class="type-target" aria-hidden="true">PhD student in ML · GANs &amp; Cognition</span>
             </span>
           </h1>
 
-          <p class="hero-pitch">Turning noisy markets into testable hypotheses — and building the tools I wish existed: an AI-native terminal and a Jarvis that never leaves my machine.</p>
+          <p class="hero-pitch">Modeling markets with generative adversarial networks, modeling minds with cognitive architectures — and building an AI-native terminal and a Jarvis that never leaves my machine.</p>
 
           <dl class="hero-meta">
             <div>
@@ -197,7 +209,7 @@
             </div>
             <div>
               <dt>Focus</dt>
-              <dd>Quant ML × local AI systems</dd>
+              <dd>GANs · Cognitive Models · Local AI</dd>
             </div>
           </dl>
 
@@ -212,29 +224,65 @@
           </ul>
         </div>
 
-        <aside class="hero-visual" aria-label="Brand emblem and visual motif">
-          <div class="art-frame">
-            <p class="vertical-marginalia" aria-hidden="true">夜シグ・制作記録</p>
+        <aside class="hero-visual" aria-label="Japanese cinema moon and torii poster motif">
+          <div class="art-frame" data-spotlight>
+            <p class="vertical-marginalia" aria-hidden="true">夜シグ・研究記録・第一幕</p>
             <svg class="hero-emblem" viewBox="0 0 360 360" width="360" height="360" role="img" aria-labelledby="emblem-title">
-              <title id="emblem-title">Crescent moon over stylized ukiyo-e waves with drifting sakura petals</title>
-              <circle class="em-ring-outer" cx="180" cy="180" r="144"/>
-              <circle class="em-ring-inner" cx="180" cy="180" r="118"/>
+              <title id="emblem-title">Moonlit Mount Fuji, vermilion torii gate, ukiyo-e waves, anamorphic lens flare, and drifting sakura petals</title>
+              <defs>
+                <radialGradient id="moon-bloom" cx="50%" cy="38%" r="48%">
+                  <stop offset="0%" class="em-bloom-core"/>
+                  <stop offset="52%" class="em-bloom-mid"/>
+                  <stop offset="100%" class="em-bloom-edge"/>
+                </radialGradient>
+                <linearGradient id="anamorphic-flare" x1="0%" y1="50%" x2="100%" y2="50%">
+                  <stop offset="0%" class="em-flare-edge"/>
+                  <stop offset="50%" class="em-flare-core"/>
+                  <stop offset="100%" class="em-flare-edge"/>
+                </linearGradient>
+              </defs>
+              <circle cx="180" cy="142" r="146" fill="url(#moon-bloom)"/>
+              <circle class="em-ring-outer" cx="180" cy="154" r="136"/>
+              <circle class="em-ring-inner" cx="180" cy="154" r="108"/>
               <g class="em-moon">
-                <path d="M210 92a76 76 0 1 0 58 124 64 64 0 0 1-58-124Z"/>
+                <path d="M206 70a70 70 0 1 0 54 114 58 58 0 0 1-54-114Z"/>
               </g>
+              <rect class="em-flare" x="14" y="138" width="332" height="3.5" rx="1.75" fill="url(#anamorphic-flare)"/>
+              <!-- Distant Mount Fuji ridge -->
+              <path class="em-fuji" d="M22 246 L112 184 L154 196 L180 176 L206 196 L248 184 L338 246 Z"/>
+              <!-- Vermilion Torii gate silhouette -->
+              <g class="em-torii">
+                <path d="M126 198 Q180 190 234 198 L230 205 Q180 199 130 205 Z"/>
+                <rect x="139" y="213" width="82" height="5" rx="1.5"/>
+                <rect x="150" y="203" width="6.5" height="45"/>
+                <rect x="203.5" y="203" width="6.5" height="45"/>
+                <rect x="177" y="202" width="6" height="12"/>
+              </g>
+              <!-- Water reflections & ukiyo-e waves -->
               <g class="em-waves">
-                <path class="em-wave-a" d="M36 254 Q 108 222, 180 254 T 324 254"/>
-                <path class="em-wave-b" d="M24 274 Q 102 242, 180 274 T 336 274"/>
+                <path class="em-wave-a" d="M28 254 Q 104 226, 180 254 T 332 254"/>
+                <path class="em-wave-b" d="M18 274 Q 98 246, 180 274 T 342 274"/>
+                <line class="em-reflect" x1="146" y1="288" x2="214" y2="288"/>
+                <line class="em-reflect" x1="160" y1="298" x2="200" y2="298"/>
+                <line class="em-reflect" x1="170" y1="307" x2="190" y2="307"/>
+              </g>
+              <!-- Bokeh glow orbs -->
+              <g class="em-bokeh">
+                <circle cx="88" cy="112" r="11"/>
+                <circle cx="276" cy="128" r="14"/>
+                <circle cx="114" cy="222" r="8"/>
+                <circle cx="256" cy="216" r="10"/>
               </g>
               <g class="em-petals">
-                <path d="M126 118 c 6 -8, 16 -6, 18 2 c -8 6, -16 4, -18 -2 Z"/>
-                <path d="M262 174 c 5 -7, 14 -5, 15 2 c -6 5, -13 3, -15 -2 Z"/>
-                <path d="M98 202 c 5 -6, 13 -4, 14 2 c -6 4, -12 3, -14 -2 Z"/>
+                <path d="M124 106 c 6 -8, 16 -6, 18 2 c -8 6, -16 4, -18 -2 Z"/>
+                <path d="M262 162 c 5 -7, 14 -5, 15 2 c -6 5, -13 3, -15 -2 Z"/>
+                <path d="M92 192 c 5 -6, 13 -4, 14 2 c -6 4, -12 3, -14 -2 Z"/>
               </g>
               <g class="em-stars">
-                <circle cx="248" cy="108" r="2.6"/>
-                <circle cx="110" cy="144" r="2"/>
-                <circle cx="272" cy="224" r="2.2"/>
+                <circle cx="248" cy="88" r="2.6"/>
+                <circle cx="104" cy="134" r="2"/>
+                <circle cx="282" cy="194" r="2.2"/>
+                <circle cx="138" cy="76" r="1.8"/>
               </g>
             </svg>
             <img
@@ -246,7 +294,7 @@
             >
             <div class="art-caption">
               <span class="art-caption-jp" aria-hidden="true">和紙と夜</span>
-              <span>Washi by Day · Yoru by Night</span>
+              <span>Neo-Tokyo Cinema · 第一幕</span>
             </div>
           </div>
         </aside>
@@ -256,12 +304,13 @@
     <div class="wave-divider" aria-hidden="true"></div>
 
     <!-- About / Philosophy (序) -->
-    <section id="about" class="section" aria-labelledby="about-heading">
+    <section id="about" class="section cinema-act" aria-labelledby="about-heading">
+      <span class="section-watermark" aria-hidden="true">序</span>
       <div class="container section-layout">
         <div class="section-header">
           <span class="kanji-stamp" aria-hidden="true">序</span>
           <div>
-            <p class="section-kicker">01 · Overview</p>
+            <p class="section-kicker">ACT I · 第一幕 · OVERVIEW</p>
             <h2 id="about-heading" class="section-title">Overview &amp; Craft Ethos</h2>
           </div>
           <p class="section-vertical" aria-hidden="true">静寂と構築</p>
@@ -269,8 +318,8 @@
 
         <div class="about-grid">
           <div class="surface-card prose-card">
-            <p>Yoru is a PhD student in Machine Learning and a quant ML researcher working where financial time series, statistical learning and autonomous agents meet.</p>
-            <p>The research is rigorous by default: falsifiable ideas, leakage-free validation, honest out-of-sample tests. The engineering is opinionated: fast Rust where speed matters, Python where exploration matters, and everything private and local where it can be.</p>
+            <p>Yoru is a PhD student in Machine Learning and a quant ML researcher exploring two frontiers: <strong>GANs</strong> for synthetic market-regime generation and adversarial stress-testing, and <strong>cognitive models</strong> for bounded rationality, memory, and structured agent reasoning.</p>
+            <p>The research is falsifiable by default — leakage-free splits, adversarial regime tests, and honest out-of-sample evaluation. The engineering turns those ideas into local-first tools: fast Rust where speed matters, Python where exploration matters, and everything private on your own hardware.</p>
           </div>
 
           <div class="principles-grid">
@@ -280,11 +329,11 @@
             </article>
             <article class="surface-card principle-card">
               <h3>Shokunin · Rigorous Validation</h3>
-              <p>No leakage, honest out-of-sample tests, and results that survive a second look.</p>
+              <p>No leakage, adversarial regime tests, and results that survive a second look.</p>
             </article>
             <article class="surface-card principle-card">
-              <h3>Kaizen · Agentic Tooling</h3>
-              <p>Rust, Python, and LLM agents that compound research a little more every day.</p>
+              <h3>Kaizen · Cognitive Tooling</h3>
+              <p>Rust, Python, and local cognitive agents that compound research every day.</p>
             </article>
           </div>
         </div>
@@ -292,19 +341,20 @@
     </section>
 
     <!-- Flagship Projects (旗) & Research Workshop (創) -->
-    <section id="projects" class="section" aria-labelledby="projects-heading">
+    <section id="projects" class="section cinema-act" aria-labelledby="projects-heading">
+      <span class="section-watermark" aria-hidden="true">旗</span>
       <div class="container">
         <div class="section-header">
           <span class="kanji-stamp" aria-hidden="true">旗</span>
           <div>
-            <p class="section-kicker">02 · Flagship</p>
+            <p class="section-kicker">ACT II · 第二幕 · FLAGSHIP</p>
             <h2 id="projects-heading" class="section-title">What I'm Building</h2>
           </div>
           <p class="section-vertical" aria-hidden="true">夢と製作</p>
         </div>
 
         <div class="flagship-grid">
-          <article class="surface-card flagship-card" data-motif="terminal">
+          <article class="surface-card flagship-card" data-motif="terminal" data-spotlight>
             <div class="flagship-head">
               <span class="flagship-seal" aria-hidden="true">夜</span>
               <div>
@@ -325,7 +375,7 @@
               <li>Local AI</li>
             </ul>
           </article>
-          <article class="surface-card flagship-card" data-motif="charm">
+          <article class="surface-card flagship-card" data-motif="charm" data-spotlight>
             <div class="flagship-head">
               <span class="flagship-seal" aria-hidden="true">式</span>
               <div>
@@ -338,28 +388,61 @@
               <li><strong>100% local</strong> — on-device LLMs via llama.cpp and Ollama.</li>
               <li><strong>Voice in, voice out</strong> — Whisper speech-to-text and local TTS.</li>
               <li><strong>Hands, not just a mouth</strong> — tools and automations over MCP.</li>
-              <li><strong>Remembers you, privately</strong> — local vector memory, zero cloud.</li>
+              <li><strong>Cognitive memory</strong> — episodic and semantic memory graphs in a local vector store, zero cloud.</li>
             </ul>
             <ul class="tag-list" aria-label="Shikigami technologies">
               <li>Local LLMs</li>
               <li>Voice</li>
               <li>MCP</li>
+              <li>Cognitive Memory</li>
             </ul>
           </article>
         </div>
 
-        <h3 class="subsection-title"><span class="kanji-mini" aria-hidden="true">創</span> Research Workshop</h3>
-        <p class="connect-sub workshop-intro">Quant research themes being built in the open. Repositories will appear here as each one is ready to share.</p>
+        <h3 class="subsection-title"><span class="kanji-mini" aria-hidden="true">創</span> ACT III · 第三幕 · Research Workshop</h3>
+        <p class="connect-sub workshop-intro">PhD and quant ML research tracks — from adversarial market generation to computational cognitive modeling. Repositories appear here as each track matures.</p>
 
         <div class="project-grid">
-          <article class="surface-card project-card">
+          <article class="surface-card project-card" data-spotlight>
             <div class="project-card-head">
               <span class="project-index" aria-hidden="true">01</span>
+              <span class="project-category">Generative</span>
+            </div>
+            <div class="project-card-body">
+              <h3 class="project-title">Synthetic Markets (GANs)</h3>
+              <p class="project-summary">Conditional and time-series GANs generating realistic market regimes to stress-test strategies beyond historical data.</p>
+              <p class="project-highlight"><strong>Status:</strong> Research track</p>
+            </div>
+            <ul class="tag-list" aria-label="Synthetic Markets GAN technologies">
+              <li>TimeGAN</li>
+              <li>WGAN-GP</li>
+              <li>Regime Sim</li>
+            </ul>
+          </article>
+          <article class="surface-card project-card" data-spotlight>
+            <div class="project-card-head">
+              <span class="project-index" aria-hidden="true">02</span>
+              <span class="project-category">Cognition</span>
+            </div>
+            <div class="project-card-body">
+              <h3 class="project-title">Cognitive Agent Models</h3>
+              <p class="project-summary">Computational models of memory, attention, and bounded-rational decision-making — the reasoning core behind Shikigami.</p>
+              <p class="project-highlight"><strong>Status:</strong> Research track</p>
+            </div>
+            <ul class="tag-list" aria-label="Cognitive Agent Models technologies">
+              <li>Cognitive ML</li>
+              <li>World Models</li>
+              <li>Memory</li>
+            </ul>
+          </article>
+          <article class="surface-card project-card" data-spotlight>
+            <div class="project-card-head">
+              <span class="project-index" aria-hidden="true">03</span>
               <span class="project-category">Research</span>
             </div>
             <div class="project-card-body">
               <h3 class="project-title">Signal Lab</h3>
-              <p class="project-summary">Alpha research and feature discovery on financial time series.</p>
+              <p class="project-summary">Alpha research and feature discovery on financial time series — from noisy ticks to testable signals.</p>
               <p class="project-highlight"><strong>Status:</strong> In progress</p>
             </div>
             <ul class="tag-list" aria-label="Signal Lab technologies">
@@ -368,14 +451,14 @@
               <li>Features</li>
             </ul>
           </article>
-          <article class="surface-card project-card">
+          <article class="surface-card project-card" data-spotlight>
             <div class="project-card-head">
-              <span class="project-index" aria-hidden="true">02</span>
+              <span class="project-index" aria-hidden="true">04</span>
               <span class="project-category">Systems</span>
             </div>
             <div class="project-card-body">
               <h3 class="project-title">Backtest Engine</h3>
-              <p class="project-summary">Fast, Rust-backed simulation with leakage-aware splits.</p>
+              <p class="project-summary">Fast, Rust-backed simulation with leakage-aware splits and adversarial regime stress-testing.</p>
               <p class="project-highlight"><strong>Status:</strong> In progress</p>
             </div>
             <ul class="tag-list" aria-label="Backtest Engine technologies">
@@ -389,12 +472,13 @@
     </section>
 
     <!-- Technical Stack (技) -->
-    <section id="stack" class="section" aria-labelledby="stack-heading">
+    <section id="stack" class="section cinema-act" aria-labelledby="stack-heading">
+      <span class="section-watermark" aria-hidden="true">技</span>
       <div class="container">
         <div class="section-header">
           <span class="kanji-stamp" aria-hidden="true">技</span>
           <div>
-            <p class="section-kicker">03 · Capabilities</p>
+            <p class="section-kicker">ACT IV · 第四幕 · CAPABILITIES</p>
             <h2 id="stack-heading" class="section-title">Technical Stack</h2>
           </div>
           <p class="section-vertical" aria-hidden="true">技術基盤</p>
@@ -418,6 +502,10 @@
             <ul class="tag-list">
               <li>PyTorch</li>
               <li>JAX</li>
+              <li>GANs / TimeGAN</li>
+              <li>Diffusion / GenAI</li>
+              <li>Cognitive Models</li>
+              <li>World Models</li>
               <li>scikit-learn</li>
               <li>XGBoost</li>
               <li>LightGBM</li>
@@ -483,31 +571,32 @@
     </section>
 
     <!-- Journey & Highlights (歴) -->
-    <section id="journey" class="section" aria-labelledby="journey-heading">
+    <section id="journey" class="section cinema-act" aria-labelledby="journey-heading">
+      <span class="section-watermark" aria-hidden="true">歴</span>
       <div class="container">
         <div class="section-header">
           <span class="kanji-stamp" aria-hidden="true">歴</span>
           <div>
-            <p class="section-kicker">04 · Focus Areas</p>
+            <p class="section-kicker">ACT V · 第五幕 · FOCUS AREAS</p>
             <h2 id="journey-heading" class="section-title">What I Work On</h2>
           </div>
           <p class="section-vertical" aria-hidden="true">歩みと記録</p>
         </div>
 
         <div class="stats-row">
-          <div class="surface-card stat-card">
-            <p class="stat-value">Signals</p>
-            <p class="stat-label">Finding structure in noisy market data, and proving it is real before trusting it.</p>
+          <div class="surface-card stat-card" data-spotlight>
+            <p class="stat-value">Generative</p>
+            <p class="stat-label">Training GANs on financial time series to simulate unseen regimes and stress-test signals.</p>
           </div>
 
-          <div class="surface-card stat-card">
-            <p class="stat-value">Models</p>
-            <p class="stat-label">Machine learning research for time series, judged by honest out-of-sample results.</p>
+          <div class="surface-card stat-card" data-spotlight>
+            <p class="stat-value">Cognition</p>
+            <p class="stat-label">Computational models of memory, attention, and bounded rationality that power agent reasoning.</p>
           </div>
 
-          <div class="surface-card stat-card">
+          <div class="surface-card stat-card" data-spotlight>
             <p class="stat-value">Systems</p>
-            <p class="stat-label">Local-first AI tools: terminals and assistants that respect your machine.</p>
+            <p class="stat-label">Local-first AI tools: Yoru and Shikigami built in Rust and Python for your own hardware.</p>
           </div>
         </div>
 
@@ -526,20 +615,21 @@
     <div class="wave-divider" aria-hidden="true"></div>
 
     <!-- Connect (縁) -->
-    <section id="connect" class="section" aria-labelledby="connect-heading">
+    <section id="connect" class="section cinema-act" aria-labelledby="connect-heading">
+      <span class="section-watermark" aria-hidden="true">縁</span>
       <div class="container">
         <div class="section-header">
           <span class="kanji-stamp" aria-hidden="true">縁</span>
           <div>
-            <p class="section-kicker">05 · Connect</p>
+            <p class="section-kicker">ACT VI · 第六幕 · CONNECT</p>
             <h2 id="connect-heading" class="section-title">Open a Conversation</h2>
           </div>
           <p class="section-vertical" aria-hidden="true">ご縁と連絡</p>
         </div>
 
-        <div class="surface-card connect-card">
+        <div class="surface-card connect-card" data-spotlight>
           <div class="connect-copy">
-            <p class="connect-lead">Interested in quant ML, Rust, or research agents? Let's talk on GitHub.</p>
+            <p class="connect-lead">Interested in GANs, cognitive models, quant ML, or local AI systems? Let's talk on GitHub.</p>
             <p class="connect-sub">Open to thoughtful collaborations, research conversations, and new ideas.</p>
           </div>
           <ul class="connect-links">

@@ -2201,3 +2201,354 @@ body::before {
     border: 1px solid CanvasText;
   }
 }
+
+/* ==========================================================================
+   Japanese Hollywood Cinema Layer (Neo-Tokyo × Kurosawa × Shinkai)
+   All colours inherit from the 9 palette variables; all motion respects
+   prefers-reduced-motion and [data-motion="paused"].
+   ========================================================================== */
+
+:root {
+  /* Damped spring easing via CSS linear() (Baseline Widely Available) */
+  --spring-cinema: linear(
+    0, 0.012 1%, 0.048 2.2%, 0.19 5%, 0.56 12%, 0.86 20%, 1.02 28%,
+    1.045 35%, 1.018 46%, 0.996 60%, 1.002 76%, 1
+  );
+  --vignette-edge: rgba(28, 22, 18, 0.12);
+  --letterbox-bg: rgba(28, 27, 26, 0.78);
+  --spotlight-alpha: 0.14;
+}
+
+:root[data-theme="dark"] {
+  --vignette-edge: rgba(2, 4, 12, 0.58);
+  --letterbox-bg: rgba(4, 5, 11, 0.92);
+  --spotlight-alpha: 0.22;
+}
+
+/* Sleek cinema letterbox framing (top & bottom viewport edges) */
+.cinema-letterbox {
+  position: fixed;
+  inset-inline: 0;
+  block-size: 4px;
+  background-color: var(--letterbox-bg);
+  pointer-events: none;
+  z-index: 65;
+}
+
+.cinema-letterbox-top {
+  inset-block-start: 0;
+}
+
+.cinema-letterbox-bottom {
+  inset-block-end: 0;
+  block-size: 5px;
+}
+
+/* Native scroll-driven anamorphic film-progress indicator */
+.cinema-progress {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: 3px;
+  z-index: 70;
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary), var(--accent-highlight));
+  box-shadow: 0 0 12px var(--accent-secondary);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+
+/* Soft 35mm cinema edge vignette */
+.cinema-vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 42%, transparent 56%, var(--vignette-edge) 100%);
+}
+
+/* Lightweight ambient atmosphere canvas (bokeh, petals, soft midnight rain) */
+.cinema-canvas {
+  position: fixed;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+:root.js-cinema-canvas .ambient-sky {
+  display: none;
+}
+
+:root[data-motion="paused"] .cinema-canvas {
+  display: none;
+}
+
+/* Opening credits strip above the hero */
+.cinema-credits {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+  margin: 0 0 0.85rem;
+  padding-block-end: 0.55rem;
+  border-block-end: 1px solid var(--border-hairline);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.cinema-coords {
+  color: var(--accent-secondary);
+  opacity: 0.9;
+}
+
+/* Shinkai Cinema Poster SVG inside .art-frame */
+.art-frame {
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 52% 28%, color-mix(in srgb, var(--accent-secondary) 14%, transparent), transparent 62%),
+    radial-gradient(circle at 82% 76%, color-mix(in srgb, var(--accent-primary) 12%, transparent), transparent 55%),
+    var(--bg-surface);
+  box-shadow:
+    var(--shadow-card),
+    inset 0 1px 0 color-mix(in srgb, var(--text-primary) 10%, transparent);
+}
+
+.em-bloom-core {
+  stop-color: var(--accent-secondary);
+  stop-opacity: 0.34;
+}
+
+.em-bloom-mid {
+  stop-color: var(--accent-primary);
+  stop-opacity: 0.12;
+}
+
+.em-bloom-edge {
+  stop-color: var(--bg-surface);
+  stop-opacity: 0;
+}
+
+.em-flare-core {
+  stop-color: var(--accent-secondary);
+  stop-opacity: 0.85;
+}
+
+.em-flare-edge {
+  stop-color: var(--accent-secondary);
+  stop-opacity: 0;
+}
+
+.em-flare {
+  opacity: 0.72;
+}
+
+.em-fuji {
+  fill: var(--accent-secondary);
+  fill-opacity: 0.16;
+  stroke: var(--accent-secondary);
+  stroke-opacity: 0.42;
+  stroke-width: 1.2;
+}
+
+.em-torii {
+  fill: var(--seal-bg);
+  fill-opacity: 0.9;
+}
+
+.em-reflect {
+  stroke: var(--accent-primary);
+  stroke-opacity: 0.52;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.em-bokeh circle {
+  fill: var(--accent-primary);
+  fill-opacity: 0.16;
+  stroke: var(--accent-secondary);
+  stroke-opacity: 0.25;
+  stroke-width: 0.8;
+}
+
+/* Kurosawa / Anime Chapter Act framing + giant background kanji watermarks */
+.cinema-act {
+  position: relative;
+  overflow: clip;
+}
+
+.section-watermark {
+  position: absolute;
+  inset-block-start: clamp(0.5rem, 2vw, 1.5rem);
+  inset-inline-end: max(1rem, calc((100vw - var(--container-max)) / 2 - 2rem));
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(9rem, 18vw, 16.5rem);
+  line-height: 0.9;
+  color: var(--accent-primary);
+  opacity: 0.045;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+.cinema-act > .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* Interactive Spotlight Glow, 3D Perspective Tilt & Anamorphic Light Sweep */
+[data-spotlight] {
+  position: relative;
+  overflow: hidden;
+  --mx: 50%;
+  --my: 50%;
+  --rx: 0deg;
+  --ry: 0deg;
+  --spot-op: 0;
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.55s ease-out, border-color 0.3s ease, box-shadow 0.35s ease;
+  transition-timing-function: var(--spring-cinema), ease, ease;
+  will-change: transform;
+}
+
+[data-spotlight]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--spot-op);
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    22rem circle at var(--mx) var(--my),
+    color-mix(in srgb, var(--accent-secondary) 24%, transparent),
+    color-mix(in srgb, var(--accent-primary) 10%, transparent) 42%,
+    transparent 72%
+  );
+  z-index: 0;
+}
+
+[data-spotlight] > :not(.vertical-marginalia):not(.hero-seal) {
+  position: relative;
+  z-index: 1;
+}
+
+.art-frame > .vertical-marginalia,
+.art-frame > .hero-seal {
+  z-index: 2;
+}
+
+[data-spotlight]:hover {
+  border-color: var(--accent-secondary);
+  box-shadow:
+    var(--shadow-card),
+    0 18px 40px color-mix(in srgb, var(--accent-secondary) 16%, transparent),
+    0 0 0 1px var(--neon-border);
+}
+
+/* Cinema animations (compositor-only, slow & non-flashing, opt-in) */
+@keyframes grow-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes flare-breathe {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scaleX(0.86);
+  }
+  50% {
+    opacity: 0.92;
+    transform: scaleX(1.06);
+  }
+}
+
+@keyframes bokeh-float {
+  0%, 100% {
+    transform: translateY(0px);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translateY(-9px);
+    opacity: 1;
+  }
+}
+
+@keyframes watermark-drift {
+  from {
+    transform: translateY(-24px);
+  }
+  to {
+    transform: translateY(34px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .cinema-progress {
+      animation: grow-progress auto linear;
+      animation-timeline: scroll(root);
+    }
+  }
+
+  :root:not([data-motion="paused"]) .em-flare {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: flare-breathe 8s ease-in-out infinite;
+  }
+
+  :root:not([data-motion="paused"]) .em-bokeh {
+    animation: bokeh-float 10s ease-in-out infinite;
+  }
+
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    :root:not([data-motion="paused"]) .section-watermark {
+      animation: watermark-drift linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cinema-canvas,
+  .cinema-progress {
+    display: none;
+  }
+
+  [data-spotlight] {
+    transform: none !important;
+  }
+
+  [data-spotlight]::before {
+    display: none;
+  }
+}
+
+:root[data-motion="paused"] [data-spotlight] {
+  transform: none;
+}
+
+:root[data-motion="paused"] [data-spotlight]::before {
+  opacity: 0;
+}
+
+@media (forced-colors: active) {
+  .cinema-letterbox,
+  .cinema-progress,
+  .cinema-vignette,
+  .cinema-canvas,
+  .section-watermark,
+  [data-spotlight]::before {
+    display: none;
+  }
+}
