@@ -82,13 +82,26 @@
         <ul id="primary-nav-list" class="nav-list">
           <li><a href="#about">Overview</a></li>
           <li><a href="#projects">Projects</a></li>
+          <li><a href="#lab">Lab</a></li>
           <li><a href="#stack">Stack</a></li>
-          <li><a href="#journey">Focus</a></li>
+          <li><a href="#opportunities">Opportunities</a></li>
           <li><a href="#connect">Connect</a></li>
         </ul>
       </nav>
 
       <div class="header-controls">
+        <button
+          type="button"
+          id="cmd-open"
+          class="control-btn cmd-trigger"
+          command="show-modal"
+          commandfor="cmd-palette"
+          aria-label="Open command palette"
+        >
+          <span class="cmd-label">Cmd</span>
+          <kbd class="cmd-kbd" aria-hidden="true">⌘K</kbd>
+        </button>
+
         <button
           type="button"
           id="motion-toggle"
@@ -214,13 +227,15 @@
           </dl>
 
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#projects">See What I'm Building</a>
-            <a class="btn btn-secondary" href="https://github.com/YoruSig">GitHub Profile</a>
+            <button type="button" class="btn btn-primary" data-open-inquiry="quant">Work With Me</button>
+            <a class="btn btn-secondary" href="#lab">Launch Live Lab</a>
+            <a class="btn btn-ghost" href="https://github.com/YoruSig">GitHub Profile</a>
             <a class="btn btn-ghost" href="https://github.com/YoruSig/YoruSig">Profile README</a>
           </div>
 
           <ul class="quick-links" aria-label="Quick contact links">
             <li><a href="https://github.com/YoruSig">github.com/YoruSig</a></li>
+            <li><span class="quick-hint">Press <kbd>⌘K</kbd> for quick commands &amp; themes</span></li>
           </ul>
         </div>
 
@@ -300,6 +315,28 @@
         </aside>
       </div>
     </section>
+
+    <!-- Proof-of-Craft Capability Marquee -->
+    <div class="capability-marquee" aria-label="Core research and engineering capabilities">
+      <div class="marquee-viewport">
+        <ul class="marquee-track">
+          <li>Synthetic Market Regimes (GANs)</li>
+          <li>Computational Cognitive Models</li>
+          <li>Rust GPU Systems</li>
+          <li>Zero-Cloud Local AI</li>
+          <li>Leakage-Free Validation</li>
+          <li>MCP Agent Tooling</li>
+        </ul>
+        <ul class="marquee-track" aria-hidden="true">
+          <li>Synthetic Market Regimes (GANs)</li>
+          <li>Computational Cognitive Models</li>
+          <li>Rust GPU Systems</li>
+          <li>Zero-Cloud Local AI</li>
+          <li>Leakage-Free Validation</li>
+          <li>MCP Agent Tooling</li>
+        </ul>
+      </div>
+    </div>
 
     <div class="wave-divider" aria-hidden="true"></div>
 
@@ -399,7 +436,7 @@
           </article>
         </div>
 
-        <h3 class="subsection-title"><span class="kanji-mini" aria-hidden="true">創</span> ACT III · 第三幕 · Research Workshop</h3>
+        <h3 class="subsection-title"><span class="kanji-mini" aria-hidden="true">創</span> Research Workshop</h3>
         <p class="connect-sub workshop-intro">PhD and quant ML research tracks — from adversarial market generation to computational cognitive modeling. Repositories appear here as each track matures.</p>
 
         <div class="project-grid">
@@ -467,6 +504,133 @@
               <li>Validation</li>
             </ul>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Live Lab (実) -->
+    <section id="lab" class="section cinema-act" aria-labelledby="lab-heading">
+      <span class="section-watermark" aria-hidden="true">実</span>
+      <div class="container">
+        <div class="section-header">
+          <span class="kanji-stamp" aria-hidden="true">実</span>
+          <div>
+            <p class="section-kicker">ACT III · 第三幕 · INTERACTIVE LAB</p>
+            <h2 id="lab-heading" class="section-title">Experience the Craft Live</h2>
+          </div>
+          <p class="section-vertical" aria-hidden="true">実験と体験</p>
+        </div>
+
+        <p class="connect-sub workshop-intro">Don't just read a bio — try the browser previews below. Run commands in the Yoru terminal (including live theme switching), generate synthetic market regimes, or inspect Shikigami's local cognitive loop.</p>
+
+        <div class="lab-shell surface-card">
+          <div class="lab-tablist" role="tablist" focusgroup="tablist nomemory" aria-label="Interactive lab previews">
+            <button type="button" id="tab-yoru" class="lab-tab" role="tab" aria-selected="true" focusgroupstart>
+              <span class="lab-tab-index" aria-hidden="true">01</span> Yoru Terminal
+            </button>
+            <button type="button" id="tab-gan" class="lab-tab" role="tab" aria-selected="false" tabindex="-1">
+              <span class="lab-tab-index" aria-hidden="true">02</span> GAN Regime Sim
+            </button>
+            <button type="button" id="tab-cog" class="lab-tab" role="tab" aria-selected="false" tabindex="-1">
+              <span class="lab-tab-index" aria-hidden="true">03</span> Shikigami Loop
+            </button>
+          </div>
+
+          <div class="lab-panels">
+            <!-- Panel 1: Playable Yoru Terminal Preview -->
+            <div id="panel-yoru" class="lab-panel" role="tabpanel" aria-labelledby="tab-yoru">
+              <div class="lab-panel-inner">
+                <div class="yoru-term">
+                  <div class="yoru-term-bar">
+                    <span class="term-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                    <span class="term-title">yoru · zsh · local-ai preview</span>
+                    <span class="term-badge">browser simulation</span>
+                  </div>
+                  <div id="term-output" class="yoru-term-out" role="log" aria-live="polite" aria-label="Yoru terminal output">
+                    <p class="term-line term-dim">Yoru 夜 — conceptual browser preview of an AI-native, research-first terminal.</p>
+                    <p class="term-line term-dim">Click a command below or type <kbd>help</kbd>, <kbd>yoru sim --gan</kbd>, <kbd>shikigami recall</kbd>, or <kbd>theme sakura</kbd>.</p>
+                  </div>
+                  <div class="term-presets" role="group" aria-label="Sample terminal commands">
+                    <button type="button" class="term-chip" data-term-cmd="whoami">whoami</button>
+                    <button type="button" class="term-chip" data-term-cmd="yoru sim --gan">yoru sim --gan</button>
+                    <button type="button" class="term-chip" data-term-cmd="shikigami recall">shikigami recall</button>
+                    <button type="button" class="term-chip" data-term-cmd="stack --quant">stack --quant</button>
+                    <button type="button" class="term-chip" data-term-cmd="theme sakura">theme sakura</button>
+                    <button type="button" class="term-chip" data-term-cmd="theme neon">theme neon</button>
+                    <button type="button" class="term-chip" data-term-cmd="contact">contact</button>
+                  </div>
+                  <form id="term-form" class="yoru-term-form">
+                    <label for="term-input" class="visually-hidden">Type a Yoru terminal command</label>
+                    <span class="term-prompt" aria-hidden="true">yoru@local ❯</span>
+                    <input id="term-input" type="text" autocomplete="off" spellcheck="false" placeholder="Type a command (try: theme kurenai, yoru sim --gan, help)…">
+                    <button type="submit" class="btn btn-secondary term-run">Run</button>
+                  </form>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 2: Interactive GAN Synthetic Market Regime Visualizer -->
+            <div id="panel-gan" class="lab-panel" role="tabpanel" aria-labelledby="tab-gan" hidden="until-found">
+              <div class="lab-panel-inner">
+                <div class="gan-controls">
+                  <div class="gan-regimes" role="group" aria-label="Select synthetic market regime">
+                    <button type="button" class="gan-pill" data-regime="calm" aria-pressed="true">Calm Drift</button>
+                    <button type="button" class="gan-pill" data-regime="vol" aria-pressed="false">Volatility Cluster</button>
+                    <button type="button" class="gan-pill" data-regime="shock" aria-pressed="false">Tail Shock</button>
+                    <button type="button" class="gan-pill" data-regime="revert" aria-pressed="false">Mean Reversion</button>
+                  </div>
+                  <button type="button" id="gan-resample" class="btn btn-primary gan-btn">Generate Paths</button>
+                </div>
+                <div class="gan-stage">
+                  <canvas id="gan-canvas" class="gan-canvas" width="960" height="320" aria-label="Conceptual synthetic market regime paths rendered as baseline curve, generated ensemble paths, and quantile envelope"></canvas>
+                </div>
+                <div class="gan-meta">
+                  <p id="gan-readout" class="gan-readout" aria-live="polite">Regime: Calm Drift · 24 synthetic trajectories · conceptual browser preview</p>
+                  <p class="gan-disclaimer">Interactive conceptual simulation running locally in your browser (not live market data or trading performance).</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 3: Shikigami Local Cognitive Loop Diagram -->
+            <div id="panel-cog" class="lab-panel" role="tabpanel" aria-labelledby="tab-cog" hidden="until-found">
+              <div class="lab-panel-inner">
+                <div class="cog-flow" role="group" aria-label="Shikigami cognitive architecture stages">
+                  <button type="button" class="cog-node" data-cog="perception" aria-pressed="true">
+                    <span class="cog-num" aria-hidden="true">01</span>
+                    <span class="cog-kanji" aria-hidden="true">知</span>
+                    <strong>Perception</strong>
+                    <span class="cog-sub">Whisper STT · Yoru context</span>
+                  </button>
+                  <span class="cog-arrow" aria-hidden="true">→</span>
+                  <button type="button" class="cog-node" data-cog="reasoning" aria-pressed="false">
+                    <span class="cog-num" aria-hidden="true">02</span>
+                    <span class="cog-kanji" aria-hidden="true">考</span>
+                    <strong>Local Reasoning</strong>
+                    <span class="cog-sub">llama.cpp · Ollama</span>
+                  </button>
+                  <span class="cog-arrow" aria-hidden="true">→</span>
+                  <button type="button" class="cog-node" data-cog="memory" aria-pressed="false">
+                    <span class="cog-num" aria-hidden="true">03</span>
+                    <span class="cog-kanji" aria-hidden="true">記</span>
+                    <strong>Cognitive Memory</strong>
+                    <span class="cog-sub">Episodic + semantic graph</span>
+                  </button>
+                  <span class="cog-arrow" aria-hidden="true">→</span>
+                  <button type="button" class="cog-node" data-cog="action" aria-pressed="false">
+                    <span class="cog-num" aria-hidden="true">04</span>
+                    <span class="cog-kanji" aria-hidden="true">行</span>
+                    <strong>Action (MCP)</strong>
+                    <span class="cog-sub">Local tools · automation</span>
+                  </button>
+                </div>
+                <div id="cog-detail" class="cog-detail" aria-live="polite">
+                  <p class="cog-detail-kicker">STAGE 01 · PERCEPTION (知)</p>
+                  <h3 class="cog-detail-title">Voice &amp; Terminal Context — Zero Cloud</h3>
+                  <p class="cog-detail-body">Captures spoken prompts through local Whisper speech-to-text and active shell context directly from Yoru, keeping commands, logs, and notes strictly on your own machine.</p>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -570,6 +734,69 @@
       </div>
     </section>
 
+    <!-- Opportunities & Why Work With Yoru (招) -->
+    <section id="opportunities" class="section cinema-act" aria-labelledby="opportunities-heading">
+      <span class="section-watermark" aria-hidden="true">招</span>
+      <div class="container">
+        <div class="section-header">
+          <span class="kanji-stamp" aria-hidden="true">招</span>
+          <div>
+            <p class="section-kicker">ACT V · 第五幕 · WORK TOGETHER</p>
+            <h2 id="opportunities-heading" class="section-title">Opportunities &amp; Edge</h2>
+          </div>
+          <p class="section-vertical" aria-hidden="true">協働と機会</p>
+        </div>
+
+        <p class="connect-sub workshop-intro">Bridging PhD-level generative &amp; cognitive ML with bare-metal Rust and local AI engineering. Select any track below to start a focused conversation on GitHub.</p>
+
+        <div class="opportunities-grid">
+          <article class="surface-card opp-card" data-spotlight>
+            <p class="opp-audience">For Quant Funds &amp; Trading Desks</p>
+            <h3>Quant Research &amp; ML Roles</h3>
+            <p>Alpha discovery, conditional/time-series GANs for regime stress-testing, and leakage-free Rust + Python backtesting infrastructure.</p>
+            <button type="button" class="opp-cta" data-open-inquiry="quant">Discuss quant roles <span aria-hidden="true">→</span></button>
+          </article>
+
+          <article class="surface-card opp-card" data-spotlight>
+            <p class="opp-audience">For AI Labs &amp; Academic Groups</p>
+            <h3>PhD &amp; Research Collaborations</h3>
+            <p>Joint experiments and co-authorship on synthetic financial time series, computational cognitive modeling, bounded rationality, and agent memory.</p>
+            <button type="button" class="opp-cta" data-open-inquiry="research">Propose collaboration <span aria-hidden="true">→</span></button>
+          </article>
+
+          <article class="surface-card opp-card" data-spotlight>
+            <p class="opp-audience">For Founders &amp; Power Users</p>
+            <h3>Yoru &amp; Shikigami Early Access</h3>
+            <p>Shaping an AI-native GPU terminal and a fully local Jarvis with voice, cognitive memory, and MCP automations — zero cloud lock-in.</p>
+            <button type="button" class="opp-cta" data-open-inquiry="early-access">Request early access <span aria-hidden="true">→</span></button>
+          </article>
+
+          <article class="surface-card opp-card" data-spotlight>
+            <p class="opp-audience">For Engineering &amp; AI Teams</p>
+            <h3>Local-AI &amp; Systems Advisory</h3>
+            <p>Designing private GPU/CUDA/Rust inference stacks, reproducible ML evaluation pipelines, and deterministic MCP agent tooling on bare metal.</p>
+            <button type="button" class="opp-cta" data-open-inquiry="advisory">Discuss systems work <span aria-hidden="true">→</span></button>
+          </article>
+        </div>
+
+        <h3 class="subsection-title edge-heading"><span class="kanji-mini" aria-hidden="true">鋒</span> Why Work With Yoru</h3>
+        <div class="edge-grid">
+          <article class="surface-card edge-card">
+            <h4>Research Rigor, Not Hype</h4>
+            <p>Purged temporal splits, adversarial regime stress-testing, and falsifiable hypotheses before adding model complexity.</p>
+          </article>
+          <article class="surface-card edge-card">
+            <h4>Production Metal, Not Just Notebooks</h4>
+            <p>Moving seamlessly from PyTorch &amp; JAX experiments to GPU-rendered Rust, CUDA, and reproducible Linux tooling.</p>
+          </article>
+          <article class="surface-card edge-card">
+            <h4>Sovereign Local AI</h4>
+            <p>Models, episodic memory, voice, and tool execution engineered to run privately on your own hardware.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- Journey & Highlights (歴) -->
     <section id="journey" class="section cinema-act" aria-labelledby="journey-heading">
       <span class="section-watermark" aria-hidden="true">歴</span>
@@ -577,7 +804,7 @@
         <div class="section-header">
           <span class="kanji-stamp" aria-hidden="true">歴</span>
           <div>
-            <p class="section-kicker">ACT V · 第五幕 · FOCUS AREAS</p>
+            <p class="section-kicker">ACT VI · 第六幕 · FOCUS AREAS</p>
             <h2 id="journey-heading" class="section-title">What I Work On</h2>
           </div>
           <p class="section-vertical" aria-hidden="true">歩みと記録</p>
@@ -621,7 +848,7 @@
         <div class="section-header">
           <span class="kanji-stamp" aria-hidden="true">縁</span>
           <div>
-            <p class="section-kicker">ACT VI · 第六幕 · CONNECT</p>
+            <p class="section-kicker">ACT VII · 第七幕 · CONNECT</p>
             <h2 id="connect-heading" class="section-title">Open a Conversation</h2>
           </div>
           <p class="section-vertical" aria-hidden="true">ご縁と連絡</p>
@@ -630,10 +857,11 @@
         <div class="surface-card connect-card" data-spotlight>
           <div class="connect-copy">
             <p class="connect-lead">Interested in GANs, cognitive models, quant ML, or local AI systems? Let's talk on GitHub.</p>
-            <p class="connect-sub">Open to thoughtful collaborations, research conversations, and new ideas.</p>
+            <p class="connect-sub">Open to quant research roles, PhD collaborations, and early conversations around Yoru &amp; Shikigami.</p>
           </div>
           <ul class="connect-links">
-            <li><a class="btn btn-primary" href="https://github.com/YoruSig">GitHub (@YoruSig)</a></li>
+            <li><button type="button" class="btn btn-primary" data-open-inquiry="quant">Start a Conversation</button></li>
+            <li><a class="btn btn-secondary" href="https://github.com/YoruSig">GitHub (@YoruSig)</a></li>
             <li><a class="btn btn-ghost" href="https://github.com/YoruSig/YoruSig">Profile README</a></li>
           </ul>
         </div>
@@ -660,6 +888,75 @@
       </nav>
     </div>
   </footer>
+
+  <!-- Native Modal Dialog 1: ⌘K Command Palette -->
+  <dialog id="cmd-palette" class="cinema-dialog cmd-dialog" closedby="any" aria-labelledby="cmd-title">
+    <div class="dialog-shell">
+      <div class="dialog-head">
+        <h1 id="cmd-title" class="dialog-title">Command Palette <span class="dialog-jp" aria-hidden="true">· 命</span></h1>
+        <form method="dialog">
+          <button type="submit" value="close" class="dialog-close" aria-label="Close command palette">Esc</button>
+        </form>
+      </div>
+      <div class="cmd-search-wrap">
+        <label for="cmd-input" class="visually-hidden">Filter commands, sections, and themes</label>
+        <input id="cmd-input" class="cmd-input" type="search" autocomplete="off" placeholder="Jump to act, switch theme (sakura, neon…), or run an action…" autofocus>
+      </div>
+      <ul id="cmd-list" class="cmd-list" role="listbox" aria-label="Available commands"></ul>
+      <div class="dialog-foot">
+        <p class="dialog-hint">Use <kbd>↑</kbd> <kbd>↓</kbd> and <kbd>Enter</kbd> to run · <kbd>Esc</kbd> to close</p>
+        <span id="cmd-status" class="copy-tip" role="status"></span>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Native Modal Dialog 2: GitHub-Only Start a Conversation Composer -->
+  <dialog id="inquiry-dialog" class="cinema-dialog inquiry-dialog" closedby="any" aria-labelledby="inquiry-title">
+    <div class="dialog-shell">
+      <div class="dialog-head">
+        <h1 id="inquiry-title" class="dialog-title">Start a Conversation <span class="dialog-jp" aria-hidden="true">· 縁</span></h1>
+        <form method="dialog">
+          <button type="submit" value="close" class="dialog-close" aria-label="Close conversation composer">Esc</button>
+        </form>
+      </div>
+      <p class="dialog-lead">Pick a track to pre-fill a clean GitHub thread on <strong>YoruSig/YoruSig</strong> or copy a quick intro note — GitHub-only, zero forms or trackers.</p>
+
+      <fieldset class="inquiry-tracks">
+        <legend>Opportunity track</legend>
+        <div class="inquiry-pill-grid">
+          <label class="inquiry-pill"><input type="radio" name="inquiry-track" value="quant" checked><span>Quant ML Role / Intern</span></label>
+          <label class="inquiry-pill"><input type="radio" name="inquiry-track" value="research"><span>PhD / Lab Collaboration</span></label>
+          <label class="inquiry-pill"><input type="radio" name="inquiry-track" value="early-access"><span>Yoru / Shikigami Access</span></label>
+          <label class="inquiry-pill"><input type="radio" name="inquiry-track" value="advisory"><span>Local-AI Advisory / Hello</span></label>
+        </div>
+      </fieldset>
+
+      <div class="inquiry-fields">
+        <label class="inquiry-field">
+          <span>Your name or team (optional)</span>
+          <input id="inquiry-sender" type="text" autocomplete="off" placeholder="e.g. Alex · Quant Research Team" autofocus>
+        </label>
+        <label class="inquiry-field">
+          <span>Brief note (optional)</span>
+          <textarea id="inquiry-note" rows="2" placeholder="Role, paper topic, or what you'd like to discuss…"></textarea>
+        </label>
+      </div>
+
+      <div class="inquiry-preview-wrap">
+        <p class="inquiry-preview-label">Ready-to-send brief</p>
+        <pre class="inquiry-preview"><code id="inquiry-preview"></code></pre>
+      </div>
+
+      <div class="inquiry-actions">
+        <a id="inquiry-gh-link" class="btn btn-primary" href="https://github.com/YoruSig/YoruSig/issues/new" target="_blank" rel="noopener">Open Pre-filled GitHub Thread</a>
+        <a class="btn btn-ghost" href="https://github.com/YoruSig" target="_blank" rel="noopener">GitHub (@YoruSig)</a>
+        <span class="copy-wrap">
+          <button type="button" id="inquiry-copy-btn" class="btn btn-secondary copy-button" command="--copy" commandfor="inquiry-preview">Copy Inquiry Note</button>
+          <span class="copy-tip" role="status"></span>
+        </span>
+      </div>
+    </div>
+  </dialog>
 
   <script src="script.js" defer></script>
 </body>

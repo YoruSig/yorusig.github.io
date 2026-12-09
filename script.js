@@ -75,6 +75,7 @@
     if (persist) writeStorage(PALETTE_STORAGE_KEY, name);
     syncPaletteUI(name);
     if (typeof refreshCinemaPalette === "function") refreshCinemaPalette();
+    if (typeof renderGanSim === "function") renderGanSim();
   }
 
   applyPalette(currentPalette(), false);
@@ -594,5 +595,771 @@
         cardEl.style.setProperty("--spot-op", "0");
       });
     });
+  }
+
+  /* ========================================================================
+     10. Interactive Live Lab Tabs (accessible tabs + beforematch sync)
+     ======================================================================== */
+  var labTabs = Array.prototype.slice.call(document.querySelectorAll('.lab-tab[role="tab"]'));
+  var labPanels = Array.prototype.slice.call(document.querySelectorAll('.lab-panel[role="tabpanel"]'));
+  var renderGanSim = null;
+
+  function activateLabTab(nextTab, moveFocus) {
+    if (!nextTab) return;
+    labTabs.forEach(function (tab, idx) {
+      var selected = tab === nextTab;
+      tab.setAttribute("aria-selected", String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      if (selected) {
+        tab.setAttribute("focusgroupstart", "");
+      } else {
+        tab.removeAttribute("focusgroupstart");
+      }
+      var panel = labPanels[idx];
+      if (panel) {
+        if (selected) {
+          panel.removeAttribute("hidden");
+        } else {
+          panel.setAttribute("hidden", "until-found");
+        }
+      }
+    });
+    if (moveFocus) nextTab.focus();
+    if (nextTab.id === "tab-gan" && typeof renderGanSim === "function") {
+      window.requestAnimationFrame(renderGanSim);
+    }
+  }
+
+  if (labTabs.length) {
+    labTabs.forEach(function (tab, idx) {
+      tab.addEventListener("click", function () {
+        activateLabTab(tab, false);
+      });
+      tab.addEventListener("keydown", function (ev) {
+        var targetIdx = null;
+        if (ev.key === "ArrowRight") targetIdx = (idx + 1) % labTabs.length;
+        else if (ev.key === "ArrowLeft") targetIdx = (idx - 1 + labTabs.length) % labTabs.length;
+        else if (ev.key === "Home") targetIdx = 0;
+        else if (ev.key === "End") targetIdx = labTabs.length - 1;
+        if (targetIdx !== null) {
+          ev.preventDefault();
+          activateLabTab(labTabs[targetIdx], true);
+        }
+      });
+    });
+    labPanels.forEach(function (panel, idx) {
+      panel.addEventListener("beforematch", function () {
+        activateLabTab(labTabs[idx], false);
+      });
+    });
+  }
+
+  /* ========================================================================
+     11. Playable Yoru Terminal Simulator (with live theme switching)
+     ======================================================================== */
+  var termOutput = document.getElementById("term-output");
+  var termForm = document.getElementById("term-form");
+  var termInput = document.getElementById("term-input");
+  var termChips = document.querySelectorAll("[data-term-cmd]");
+  var openInquiryModal = null;
+
+  function appendTermLine(text, cls) {
+    if (!termOutput) return;
+    var p = document.createElement("p");
+    p.className = "term-line" + (cls ? " " + cls : "");
+    p.textContent = text;
+    termOutput.appendChild(p);
+    termOutput.scrollTop = termOutput.scrollHeight;
+  }
+
+  function runYoruCommand(rawCmd) {
+    var cmd = (rawCmd || "").trim();
+    if (!cmd || !termOutput) return;
+    appendTermLine("yoru@local ❯ " + cmd, "term-cmd");
+    var lower = cmd.toLowerCase();
+
+    if (lower === "clear") {
+      termOutput.textContent = "";
+      appendTermLine("Buffer cleared. Type 'help' to see available commands.", "term-dim");
+      return;
+    }
+    if (lower === "help") {
+      appendTermLine("Available preview commands:", "term-accent");
+      appendTermLine("  whoami             — PhD, Quant ML & local AI dossier");
+      appendTermLine("  yoru sim --gan     — conceptual WGAN-GP market-regime preview");
+      appendTermLine("  shikigami recall   — local cognitive memory graph lookup");
+      appendTermLine("  stack --quant      — core languages, ML, quant & local-AI stack");
+      appendTermLine("  theme <name>       — switch live page theme (yoru, sakura, neon, kurenai, matcha, washi, aizome, fuji, sumie)");
+      appendTermLine("  contact            — open the Start a Conversation composer");
+      appendTermLine("  clear              — clear terminal output");
+      return;
+    }
+    if (lower === "whoami") {
+      appendTermLine("Yoru (YoruSig) — PhD student in Machine Learning · Quant ML Researcher", "term-accent");
+      appendTermLine("Research : Synthetic market regimes (GANs) & computational cognitive models");
+      appendTermLine("Building : Yoru 夜 (AI-native GPU terminal) & Shikigami 式神 (100% local Jarvis)");
+      appendTermLine("Contact  : https://github.com/YoruSig (GitHub-only)");
+      return;
+    }
+    if (lower.indexOf("yoru sim") === 0) {
+      appendTermLine("[conceptual preview] Conditional TimeGAN / WGAN-GP regime stress sample", "term-accent");
+      appendTermLine("  regime=volatility-cluster   paths=24   leakage_guard=purged-kfold");
+      appendTermLine("  vol spark : ▁▂▃▂▄▆█▇▅▃▂▃▅▇▆▄▃▂▁▂  (conceptual synthetic curve)");
+      appendTermLine("  tip       : switch to Tab 02 (GAN Regime Sim) to explore interactive paths.");
+      return;
+    }
+    if (lower.indexOf("shikigami") === 0) {
+      appendTermLine("[local-only · 0 ms cloud] Shikigami 式神 cognitive memory query", "term-accent");
+      appendTermLine("  episodic  -> 2026-12: purged walk-forward split notes (local vector store)");
+      appendTermLine("  semantic  -> WGAN-GP gradient penalty <-> tail-risk stress testing");
+      appendTermLine("  mcp_tools -> ready: [shell, git, paper-notes, experiment-log]");
+      return;
+    }
+    if (lower.indexOf("stack") === 0) {
+      appendTermLine("Core Quant ML & Local AI Stack:", "term-accent");
+      appendTermLine("  Languages : Python, Rust, C++, SQL, Julia, Bash");
+      appendTermLine("  Gen/CogML : PyTorch, JAX, GANs / TimeGAN, Cognitive Models, World Models");
+      appendTermLine("  Quant/Data: Backtesting, Factor models, cvxpy, Polars, DuckDB, kdb+/q");
+      appendTermLine("  Local AI  : CUDA, Slurm, Ray, llama.cpp, Ollama, vLLM, RAG, MCP");
+      return;
+    }
+    if (lower === "themes") {
+      appendTermLine("Themes: " + Object.keys(PALETTES).join(", "), "term-accent");
+      return;
+    }
+    if (lower.indexOf("theme ") === 0) {
+      var target = lower.slice(6).trim();
+      if (PALETTES.hasOwnProperty(target)) {
+        applyPalette(target, true);
+        appendTermLine("Theme switched live -> " + PALETTES[target].label + " (" + PALETTES[target].mode + ").", "term-accent");
+      } else {
+        appendTermLine("Unknown theme '" + target + "'. Try: " + Object.keys(PALETTES).join(", "), "term-dim");
+      }
+      return;
+    }
+    if (lower === "contact" || lower === "hire" || lower === "collab") {
+      appendTermLine("Opening Start a Conversation composer…", "term-accent");
+      if (typeof openInquiryModal === "function") openInquiryModal("quant");
+      return;
+    }
+    appendTermLine("Command not found: '" + cmd + "'. Type 'help' for preview commands.", "term-dim");
+  }
+
+  if (termForm && termInput) {
+    termForm.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var val = termInput.value;
+      termInput.value = "";
+      runYoruCommand(val);
+    });
+  }
+  termChips.forEach(function (chipBtn) {
+    chipBtn.addEventListener("click", function () {
+      runYoruCommand(chipBtn.getAttribute("data-term-cmd") || "");
+    });
+  });
+
+  /* ========================================================================
+     12. Interactive GAN Synthetic Market Regime Visualizer (<canvas>)
+     ======================================================================== */
+  var ganCanvas = document.getElementById("gan-canvas");
+  var ganPills = document.querySelectorAll(".gan-pill[data-regime]");
+  var ganResample = document.getElementById("gan-resample");
+  var ganReadout = document.getElementById("gan-readout");
+
+  var GAN_REGIMES = {
+    calm: { label: "Calm Drift", mu: 0.0007, vol: 0.009, cluster: 0.2, shock: 0, revert: 0 },
+    vol: { label: "Volatility Cluster", mu: 0.0003, vol: 0.011, cluster: 0.85, shock: 0, revert: 0 },
+    shock: { label: "Tail Shock", mu: 0.0004, vol: 0.012, cluster: 0.5, shock: -0.09, revert: 0.04 },
+    revert: { label: "Mean Reversion", mu: 0.0, vol: 0.014, cluster: 0.3, shock: 0, revert: 0.14 }
+  };
+  var activeRegime = "calm";
+  var ganSeed = 1337;
+
+  if (ganCanvas && ganCanvas.getContext) {
+    var gctx = ganCanvas.getContext("2d");
+
+    var makePrng = function (s) {
+      var state = s >>> 0;
+      return function () {
+        state = (state + 0x6D2B79F5) >>> 0;
+        var t = Math.imul(state ^ (state >>> 15), 1 | state);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    };
+
+    var samplePaths = function (regimeKey, seedVal) {
+      var cfg = GAN_REGIMES[regimeKey] || GAN_REGIMES.calm;
+      var rng = makePrng(seedVal);
+      var normal = function () {
+        var u1 = Math.max(rng(), 1e-7);
+        var u2 = rng();
+        return Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
+      };
+      var nPaths = 24;
+      var steps = 90;
+      var paths = [];
+      var p;
+      var t;
+      for (p = 0; p < nPaths; p += 1) {
+        var arr = [100];
+        var sigma = cfg.vol;
+        var shockAt = Math.floor(28 + rng() * 32);
+        for (t = 1; t < steps; t += 1) {
+          var z = normal();
+          sigma = Math.min(0.05, Math.max(0.004, cfg.vol * (1 - cfg.cluster) + sigma * cfg.cluster * (0.85 + Math.abs(z) * 0.32)));
+          var prev = arr[t - 1];
+          var pull = cfg.revert ? cfg.revert * ((100 - prev) / 100) : 0;
+          var jump = cfg.shock && t === shockAt ? cfg.shock * (0.7 + rng() * 0.6) : 0;
+          var ret = cfg.mu + pull + sigma * z + jump;
+          arr.push(Math.max(40, prev * Math.exp(ret)));
+        }
+        paths.push(arr);
+      }
+      return paths;
+    };
+
+    renderGanSim = function () {
+      if (!gctx) return;
+      var rect = ganCanvas.getBoundingClientRect();
+      var w = Math.max(Math.floor(rect.width), 320);
+      var h = Math.max(Math.floor(rect.height), 210);
+      var ratio = Math.min(window.devicePixelRatio || 1, 2);
+      ganCanvas.width = Math.floor(w * ratio);
+      ganCanvas.height = Math.floor(h * ratio);
+      gctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+      var cs = window.getComputedStyle(root);
+      var accent1 = cs.getPropertyValue("--accent-primary").trim() || "#F48FB1";
+      var accent2 = cs.getPropertyValue("--accent-secondary").trim() || "#38BDF8";
+      var text2 = cs.getPropertyValue("--text-secondary").trim() || "#A9B4D0";
+      var hairline = cs.getPropertyValue("--border-hairline").trim() || "#262F4D";
+
+      var paths = samplePaths(activeRegime, ganSeed);
+      var steps = paths[0].length;
+      var minV = Infinity;
+      var maxV = -Infinity;
+      var i;
+      var t;
+      for (i = 0; i < paths.length; i += 1) {
+        for (t = 0; t < steps; t += 1) {
+          if (paths[i][t] < minV) minV = paths[i][t];
+          if (paths[i][t] > maxV) maxV = paths[i][t];
+        }
+      }
+      var pad = (maxV - minV) * 0.12 || 4;
+      minV -= pad;
+      maxV += pad;
+
+      var left = 44;
+      var right = w - 16;
+      var top = 16;
+      var bottom = h - 26;
+      var xOf = function (idx) { return left + (idx / (steps - 1)) * (right - left); };
+      var yOf = function (val) { return bottom - ((val - minV) / (maxV - minV)) * (bottom - top); };
+
+      gctx.clearRect(0, 0, w, h);
+
+      // Subtle gridlines & y-axis labels
+      gctx.strokeStyle = hairline;
+      gctx.lineWidth = 1;
+      gctx.fillStyle = text2;
+      gctx.font = "11px ui-monospace, SFMono-Regular, Menlo, monospace";
+      for (i = 0; i <= 4; i += 1) {
+        var gy = top + (i / 4) * (bottom - top);
+        var gv = maxV - (i / 4) * (maxV - minV);
+        gctx.beginPath();
+        gctx.moveTo(left, gy);
+        gctx.lineTo(right, gy);
+        gctx.stroke();
+        gctx.fillText(gv.toFixed(0), 6, gy + 4);
+      }
+
+      // Compute 10th, 50th, 90th quantiles across the 24 synthetic trajectories
+      var q10 = [];
+      var q50 = [];
+      var q90 = [];
+      for (t = 0; t < steps; t += 1) {
+        var col = [];
+        for (i = 0; i < paths.length; i += 1) col.push(paths[i][t]);
+        col.sort(function (a, b) { return a - b; });
+        q10.push(col[Math.floor(col.length * 0.1)]);
+        q50.push(col[Math.floor(col.length * 0.5)]);
+        q90.push(col[Math.floor(col.length * 0.9)]);
+      }
+
+      // Quantile envelope (10-90%)
+      gctx.save();
+      gctx.globalAlpha = 0.14;
+      gctx.fillStyle = accent2;
+      gctx.beginPath();
+      for (t = 0; t < steps; t += 1) {
+        if (t === 0) gctx.moveTo(xOf(t), yOf(q90[t]));
+        else gctx.lineTo(xOf(t), yOf(q90[t]));
+      }
+      for (t = steps - 1; t >= 0; t -= 1) gctx.lineTo(xOf(t), yOf(q10[t]));
+      gctx.closePath();
+      gctx.fill();
+      gctx.restore();
+
+      // Synthetic ensemble trajectories
+      gctx.save();
+      gctx.strokeStyle = accent1;
+      gctx.lineWidth = 1.1;
+      gctx.globalAlpha = 0.32;
+      for (i = 0; i < paths.length; i += 1) {
+        gctx.beginPath();
+        for (t = 0; t < steps; t += 1) {
+          if (t === 0) gctx.moveTo(xOf(t), yOf(paths[i][t]));
+          else gctx.lineTo(xOf(t), yOf(paths[i][t]));
+        }
+        gctx.stroke();
+      }
+      gctx.restore();
+
+      // Highlighted median trajectory
+      gctx.save();
+      gctx.strokeStyle = accent2;
+      gctx.lineWidth = 2.4;
+      gctx.beginPath();
+      for (t = 0; t < steps; t += 1) {
+        if (t === 0) gctx.moveTo(xOf(t), yOf(q50[t]));
+        else gctx.lineTo(xOf(t), yOf(q50[t]));
+      }
+      gctx.stroke();
+      gctx.restore();
+
+      // Compute sample summary stats (realized vol & worst path drawdown)
+      var worstDd = 0;
+      var sqSum = 0;
+      var cnt = 0;
+      for (i = 0; i < paths.length; i += 1) {
+        var peak = paths[i][0];
+        for (t = 1; t < steps; t += 1) {
+          if (paths[i][t] > peak) peak = paths[i][t];
+          var dd = (peak - paths[i][t]) / peak;
+          if (dd > worstDd) worstDd = dd;
+          var lr = Math.log(paths[i][t] / paths[i][t - 1]);
+          sqSum += lr * lr;
+          cnt += 1;
+        }
+      }
+      var annVol = Math.sqrt((sqSum / Math.max(cnt, 1)) * 252) * 100;
+      if (ganReadout) {
+        ganReadout.textContent =
+          "Regime: " + GAN_REGIMES[activeRegime].label +
+          " · 24 synthetic paths · sample ann. vol " + annVol.toFixed(1) + "%" +
+          " · max ensemble drawdown -" + (worstDd * 100).toFixed(1) + "%";
+      }
+    };
+
+    ganPills.forEach(function (pill) {
+      pill.addEventListener("click", function () {
+        activeRegime = pill.getAttribute("data-regime") || "calm";
+        ganPills.forEach(function (btn) {
+          btn.setAttribute("aria-pressed", String(btn === pill));
+        });
+        ganSeed += 17;
+        renderGanSim();
+      });
+    });
+
+    if (ganResample) {
+      ganResample.addEventListener("click", function () {
+        ganSeed += 97;
+        renderGanSim();
+      });
+    }
+    window.addEventListener("resize", function () {
+      if (document.getElementById("panel-gan") && !document.getElementById("panel-gan").hasAttribute("hidden")) {
+        renderGanSim();
+      }
+    }, { passive: true });
+    renderGanSim();
+  }
+
+  /* ========================================================================
+     13. Shikigami Cognitive Loop Inspector
+     ======================================================================== */
+  var cogNodes = document.querySelectorAll(".cog-node[data-cog]");
+  var cogDetail = document.getElementById("cog-detail");
+  var COG_STAGES = {
+    perception: {
+      kicker: "STAGE 01 · PERCEPTION (知)",
+      title: "Voice & Terminal Context — Zero Cloud",
+      body: "Captures spoken prompts through local Whisper speech-to-text and active shell context directly from Yoru, keeping commands, logs, and notes strictly on your own machine."
+    },
+    reasoning: {
+      kicker: "STAGE 02 · LOCAL REASONING (考)",
+      title: "On-Device LLMs with Bounded-Rational Planning",
+      body: "Runs quantized open-weight models locally via llama.cpp and Ollama, guided by cognitive planning loops that decompose research tasks without leaking proprietary ideas to external APIs."
+    },
+    memory: {
+      kicker: "STAGE 03 · COGNITIVE MEMORY (記)",
+      title: "Episodic & Semantic Memory Graphs",
+      body: "Directly informed by PhD cognitive modeling: separates fast episodic traces (sessions, experiments, dead ends) from distilled semantic knowledge stored in a private local vector graph."
+    },
+    action: {
+      kicker: "STAGE 04 · ACTION VIA MCP (行)",
+      title: "Deterministic Local Tooling & Automation",
+      body: "Executes structured actions through the Model Context Protocol (MCP) — launching backtests, querying datasets, organizing notes, and replying via local TTS."
+    }
+  };
+
+  if (cogNodes.length && cogDetail) {
+    cogNodes.forEach(function (node) {
+      node.addEventListener("click", function () {
+        var key = node.getAttribute("data-cog");
+        var info = COG_STAGES[key];
+        if (!info) return;
+        cogNodes.forEach(function (n) {
+          n.setAttribute("aria-pressed", String(n === node));
+        });
+        var kickerEl = cogDetail.querySelector(".cog-detail-kicker");
+        var titleEl = cogDetail.querySelector(".cog-detail-title");
+        var bodyEl = cogDetail.querySelector(".cog-detail-body");
+        if (kickerEl) kickerEl.textContent = info.kicker;
+        if (titleEl) titleEl.textContent = info.title;
+        if (bodyEl) bodyEl.textContent = info.body;
+      });
+    });
+  }
+
+  /* ========================================================================
+     14. Native <dialog> Modals: ⌘K Command Palette, Inquiry Composer & Copy
+     ======================================================================== */
+  // Safari fallback for <dialog closedby="any"> (pointerdown + pointerup outside dialog box)
+  if (typeof HTMLDialogElement !== "undefined" && !("closedBy" in HTMLDialogElement.prototype)) {
+    var isOutside = function (ev, dlg) {
+      var r = dlg.getBoundingClientRect();
+      return ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom;
+    };
+    document.querySelectorAll('dialog[closedby="any"]').forEach(function (dlg) {
+      var pressedOutside = false;
+      dlg.addEventListener("pointerdown", function (ev) {
+        pressedOutside = isOutside(ev, dlg);
+      });
+      dlg.addEventListener("pointerup", function (ev) {
+        if (pressedOutside && isOutside(ev, dlg)) dlg.close();
+      });
+    });
+  }
+
+  // Safe clipboard copy with legacy fallback + VoiceOver repeated-announcement dedupe
+  var copyTimers = new WeakMap();
+  var lastCopyMsg = "";
+
+  function legacyCopyText(text) {
+    var prevFocus = document.activeElement;
+    var host = document.querySelector("dialog[open]") || document.body;
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.insetBlockStart = "0";
+    ta.style.insetInlineStart = "0";
+    ta.style.opacity = "0";
+    host.appendChild(ta);
+    ta.focus({ preventScroll: true });
+    ta.select();
+    var ok = false;
+    try {
+      ok = document.execCommand("copy");
+    } catch (e) {
+      ok = false;
+    }
+    host.removeChild(ta);
+    if (prevFocus && typeof prevFocus.focus === "function") {
+      prevFocus.focus({ preventScroll: true });
+    }
+    return ok;
+  }
+
+  function writeClipboard(text) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      return navigator.clipboard.writeText(text).catch(function () {
+        if (!legacyCopyText(text)) throw new Error("Copy failed");
+      });
+    }
+    return legacyCopyText(text) ? Promise.resolve() : Promise.reject(new Error("Copy failed"));
+  }
+
+  function announceStatus(tipEl, msg) {
+    if (!tipEl) return;
+    window.clearTimeout(copyTimers.get(tipEl));
+    var out = msg === lastCopyMsg ? msg + "\u00A0" : msg;
+    lastCopyMsg = out;
+    tipEl.textContent = "";
+    window.requestAnimationFrame(function () {
+      tipEl.textContent = out;
+    });
+    copyTimers.set(
+      tipEl,
+      window.setTimeout(function () {
+        tipEl.textContent = "";
+      }, 2200)
+    );
+  }
+
+  function handleCopyCommand(button, targetEl) {
+    if (!targetEl) return;
+    var text = targetEl.matches && targetEl.matches("input, textarea")
+      ? targetEl.value
+      : (targetEl.innerText || targetEl.textContent || "").trim();
+    if (!text) return;
+    var tip = button ? button.nextElementSibling : null;
+    writeClipboard(text).then(
+      function () {
+        if (button) button.setAttribute("data-copied", "");
+        announceStatus(tip, "Copied");
+      },
+      function () {
+        if (button) button.setAttribute("data-failed", "");
+        announceStatus(tip, "Copy failed");
+      }
+    );
+  }
+
+  // Native Invoker Commands listener (capture phase) + click fallback when unsupported
+  document.addEventListener(
+    "command",
+    function (ev) {
+      if (ev.command === "--copy") {
+        handleCopyCommand(ev.source, ev.target);
+      }
+    },
+    true
+  );
+
+  var supportsInvokerCommands =
+    typeof HTMLButtonElement !== "undefined" && "commandForElement" in HTMLButtonElement.prototype;
+
+  if (!supportsInvokerCommands) {
+    document.addEventListener("click", function (ev) {
+      var btn = ev.target && ev.target.closest ? ev.target.closest("button[command][commandfor]") : null;
+      if (!btn) return;
+      var cmd = btn.getAttribute("command");
+      var target = document.getElementById(btn.getAttribute("commandfor"));
+      if (!target) return;
+      if (cmd === "show-modal" && typeof target.showModal === "function" && !target.open) {
+        target.showModal();
+      } else if (cmd === "--copy") {
+        handleCopyCommand(btn, target);
+      }
+    });
+  }
+
+  // Inquiry Composer Dialog
+  var inquiryDialog = document.getElementById("inquiry-dialog");
+  var inquiryTracks = inquiryDialog ? inquiryDialog.querySelectorAll('input[name="inquiry-track"]') : [];
+  var inquirySender = document.getElementById("inquiry-sender");
+  var inquiryNote = document.getElementById("inquiry-note");
+  var inquiryPreview = document.getElementById("inquiry-preview");
+  var inquiryGhLink = document.getElementById("inquiry-gh-link");
+
+  var INQUIRY_TEMPLATES = {
+    quant: {
+      title: "[Opportunity] Quant Research / ML Role",
+      intro: "Hi Yoru — reaching out regarding a Quant ML / Research opportunity (alpha research, time-series GANs, or Rust/Python backtesting)."
+    },
+    research: {
+      title: "[Collaboration] PhD / ML Research (GANs & Cognitive Models)",
+      intro: "Hi Yoru — I'd love to discuss a research collaboration on synthetic market regimes (GANs), computational cognitive modeling, or agent memory."
+    },
+    "early-access": {
+      title: "[Early Access] Yoru Terminal & Shikigami",
+      intro: "Hi Yoru — interested in following or testing Yoru (AI-native GPU terminal) and Shikigami (local-first assistant)."
+    },
+    advisory: {
+      title: "[Hello] Local-AI & Systems Discussion",
+      intro: "Hi Yoru — reaching out to connect about private GPU/Rust/MCP local AI systems."
+    }
+  };
+
+  function syncInquiry() {
+    if (!inquiryPreview || !inquiryGhLink) return;
+    var selected = "quant";
+    Array.prototype.forEach.call(inquiryTracks, function (r) {
+      if (r.checked) selected = r.value;
+    });
+    var tpl = INQUIRY_TEMPLATES[selected] || INQUIRY_TEMPLATES.quant;
+    var sender = inquirySender ? inquirySender.value.trim() : "";
+    var note = inquiryNote ? inquiryNote.value.trim() : "";
+    var lines = [tpl.intro];
+    if (sender) lines.push("", "From: " + sender);
+    if (note) lines.push("", "Context: " + note);
+    lines.push("", "(Sent via https://yorusig.github.io)");
+    var body = lines.join("\n");
+    inquiryPreview.textContent = tpl.title + "\n\n" + body;
+    inquiryGhLink.href =
+      "https://github.com/YoruSig/YoruSig/issues/new?title=" +
+      encodeURIComponent(tpl.title) +
+      "&body=" +
+      encodeURIComponent(body);
+  }
+
+  openInquiryModal = function (trackKey) {
+    if (!inquiryDialog || typeof inquiryDialog.showModal !== "function") return;
+    if (trackKey) {
+      Array.prototype.forEach.call(inquiryTracks, function (r) {
+        r.checked = r.value === trackKey;
+      });
+    }
+    syncInquiry();
+    if (!inquiryDialog.open) inquiryDialog.showModal();
+  };
+
+  if (inquiryDialog) {
+    inquiryDialog.addEventListener("close", function () {
+      inquiryDialog.returnValue = "";
+    });
+    Array.prototype.forEach.call(inquiryTracks, function (r) {
+      r.addEventListener("change", syncInquiry);
+    });
+    if (inquirySender) inquirySender.addEventListener("input", syncInquiry);
+    if (inquiryNote) inquiryNote.addEventListener("input", syncInquiry);
+    document.querySelectorAll("[data-open-inquiry]").forEach(function (trigger) {
+      trigger.addEventListener("click", function () {
+        openInquiryModal(trigger.getAttribute("data-open-inquiry"));
+      });
+    });
+    syncInquiry();
+  }
+
+  // ⌘K Command Palette Dialog
+  var cmdDialog = document.getElementById("cmd-palette");
+  var cmdInput = document.getElementById("cmd-input");
+  var cmdList = document.getElementById("cmd-list");
+  var cmdStatus = document.getElementById("cmd-status");
+
+  if (cmdDialog && cmdInput && cmdList) {
+    var cmdActions = [
+      { label: "Start a Conversation (GitHub Inquiry)", group: "Action", keys: "contact hire email role collab", run: function () { cmdDialog.close(); openInquiryModal("quant"); } },
+      { label: "Launch Interactive Live Lab", group: "Jump", keys: "lab terminal gan shikigami demo", run: function () { cmdDialog.close(); window.location.hash = "#lab"; } },
+      { label: "Jump to Flagship: Yoru & Shikigami", group: "Jump", keys: "projects flagship yoru shikigami", run: function () { cmdDialog.close(); window.location.hash = "#projects"; } },
+      { label: "Jump to Opportunities & Edge", group: "Jump", keys: "opportunities hire work roles quant", run: function () { cmdDialog.close(); window.location.hash = "#opportunities"; } },
+      { label: "Jump to Technical Stack", group: "Jump", keys: "stack skills python rust pytorch", run: function () { cmdDialog.close(); window.location.hash = "#stack"; } },
+      { label: "Copy Portfolio URL (yorusig.github.io)", group: "Copy", keys: "copy url share link", run: function () {
+        writeClipboard("https://yorusig.github.io").then(function () { announceStatus(cmdStatus, "Copied URL"); }, function () { announceStatus(cmdStatus, "Copy failed"); });
+      } },
+      { label: "Copy GitHub Handle (@YoruSig)", group: "Copy", keys: "copy github handle username", run: function () {
+        writeClipboard("@YoruSig").then(function () { announceStatus(cmdStatus, "Copied @YoruSig"); }, function () { announceStatus(cmdStatus, "Copy failed"); });
+      } },
+      { label: "Toggle Ambient Motion", group: "Action", keys: "motion pause play reduce", run: function () {
+        if (motionToggle) motionToggle.click();
+        announceStatus(cmdStatus, root.dataset.motion === "paused" ? "Motion paused" : "Motion playing");
+      } }
+    ];
+
+    Object.keys(PALETTES).forEach(function (key) {
+      var info = PALETTES[key];
+      cmdActions.push({
+        label: "Theme: " + info.label + " (" + info.mode + ")",
+        group: "Theme",
+        keys: "theme palette color " + key + " " + info.label.toLowerCase(),
+        run: function () {
+          applyPalette(key, true);
+          cmdDialog.close();
+        }
+      });
+    });
+
+    var filteredCmds = cmdActions.slice();
+    var activeCmdIdx = 0;
+
+    var renderCmdList = function () {
+      var q = cmdInput.value.trim().toLowerCase();
+      filteredCmds = cmdActions.filter(function (item) {
+        return !q || item.label.toLowerCase().indexOf(q) !== -1 || item.keys.indexOf(q) !== -1;
+      });
+      if (activeCmdIdx >= filteredCmds.length) activeCmdIdx = 0;
+      cmdList.textContent = "";
+      if (!filteredCmds.length) {
+        var empty = document.createElement("li");
+        empty.className = "cmd-empty";
+        empty.textContent = "No matching commands. Try 'sakura', 'neon', 'lab', or 'contact'.";
+        cmdList.appendChild(empty);
+        return;
+      }
+      filteredCmds.forEach(function (item, idx) {
+        var li = document.createElement("li");
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "cmd-item-btn";
+        btn.setAttribute("role", "option");
+        btn.setAttribute("aria-selected", String(idx === activeCmdIdx));
+        var spanLabel = document.createElement("span");
+        spanLabel.textContent = item.label;
+        var spanGroup = document.createElement("span");
+        spanGroup.className = "cmd-group";
+        spanGroup.textContent = item.group;
+        btn.appendChild(spanLabel);
+        btn.appendChild(spanGroup);
+        btn.addEventListener("click", function () {
+          item.run();
+        });
+        li.appendChild(btn);
+        cmdList.appendChild(li);
+      });
+    };
+
+    var syncSelectedCmd = function () {
+      var btns = cmdList.querySelectorAll(".cmd-item-btn");
+      btns.forEach(function (b, idx) {
+        var sel = idx === activeCmdIdx;
+        b.setAttribute("aria-selected", String(sel));
+        if (sel && typeof b.scrollIntoView === "function") b.scrollIntoView({ block: "nearest" });
+      });
+    };
+
+    cmdInput.addEventListener("input", function () {
+      activeCmdIdx = 0;
+      renderCmdList();
+    });
+
+    cmdInput.addEventListener("keydown", function (ev) {
+      if (!filteredCmds.length) return;
+      if (ev.key === "ArrowDown") {
+        ev.preventDefault();
+        activeCmdIdx = (activeCmdIdx + 1) % filteredCmds.length;
+        syncSelectedCmd();
+      } else if (ev.key === "ArrowUp") {
+        ev.preventDefault();
+        activeCmdIdx = (activeCmdIdx - 1 + filteredCmds.length) % filteredCmds.length;
+        syncSelectedCmd();
+      } else if (ev.key === "Enter") {
+        ev.preventDefault();
+        filteredCmds[activeCmdIdx].run();
+      }
+    });
+
+    cmdDialog.addEventListener("close", function () {
+      cmdDialog.returnValue = "";
+      cmdInput.value = "";
+      activeCmdIdx = 0;
+      renderCmdList();
+    });
+
+    document.addEventListener("keydown", function (ev) {
+      if ((ev.metaKey || ev.ctrlKey) && ev.key.toLowerCase() === "k") {
+        ev.preventDefault();
+        if (cmdDialog.open) {
+          cmdDialog.close();
+        } else {
+          renderCmdList();
+          cmdDialog.showModal();
+          cmdInput.focus();
+        }
+      }
+    });
+
+    var cmdOpenBtn = document.getElementById("cmd-open");
+    if (cmdOpenBtn) {
+      cmdOpenBtn.addEventListener("click", function () {
+        renderCmdList();
+      });
+    }
+    renderCmdList();
   }
 })();
