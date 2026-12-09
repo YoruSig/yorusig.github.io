@@ -126,6 +126,262 @@
 }
 
 /* ==========================================================================
+   Colour Theme Palettes — chosen via the header theme picker (data-palette)
+   Each palette overrides the same design tokens; data-theme carries its mode.
+   Yoru (default, dark) and Washi (light) reuse the token blocks above.
+   ========================================================================== */
+
+:root {
+  --petal-color: rgba(244, 143, 177, 0.45);
+  --petal-glow: rgba(244, 143, 177, 0.25);
+  --grain-opacity: 0.07;
+  --grain-blend: multiply;
+  --glitch-a: #FF2E97;
+  --glitch-b: #00E5FF;
+  --theme-swatch: #B83B2A;
+}
+
+:root[data-theme="dark"] {
+  --grain-opacity: 0.05;
+  --grain-blend: screen;
+}
+
+/* 夜 Yoru — midnight indigo, sakura and moonlight (default) */
+:root[data-palette="yoru"] {
+  --theme-swatch: #F48FB1;
+}
+
+/* 和紙 Washi — paper, vermilion hanko and ai indigo */
+:root[data-palette="washi"] {
+  --petal-color: rgba(184, 59, 42, 0.35);
+  --petal-glow: transparent;
+  --sakura-visibility: 0;
+}
+
+/* 桜 Sakura — blossom cream, deep sakura and plum */
+:root[data-palette="sakura"] {
+  color-scheme: light;
+  --bg-canvas: #FFF6F7;
+  --bg-surface: #FCEAEE;
+  --bg-surface-hover: #F8DDE4;
+  --bg-header: rgba(255, 246, 247, 0.9);
+  --border-hairline: #EBCBD3;
+  --border-strong: #B8909C;
+  --text-primary: #33232F;
+  --text-secondary: #5E4654;
+  --accent-primary: #A8325B;
+  --accent-primary-ink: #FFF6F7;
+  --accent-secondary: #74428A;
+  --accent-secondary-ink: #FFF6F7;
+  --accent-highlight: #A8325B;
+  --seal-bg: #A8325B;
+  --seal-ink: #FFF6F7;
+  --focus-ring: #74428A;
+  --ambient-glow: radial-gradient(circle at 85% 10%, rgba(214, 92, 135, 0.12), transparent 50%),
+    radial-gradient(circle at 10% 82%, rgba(122, 75, 140, 0.08), transparent 48%);
+  --washi-pattern: repeating-linear-gradient(0deg, rgba(168, 50, 91, 0.02) 0 1px, transparent 1px 28px);
+  --shadow-card: 0 1px 2px rgba(51, 35, 47, 0.05), 0 10px 26px rgba(168, 50, 91, 0.08);
+  --sakura-visibility: 1;
+  --katakana-visibility: 0;
+  --neon-border: transparent;
+  --petal-color: rgba(214, 92, 135, 0.5);
+  --petal-glow: rgba(214, 92, 135, 0.2);
+  --theme-swatch: #A8325B;
+}
+
+/* 抹茶 Matcha — green tea, hojicha and warm paper */
+:root[data-palette="matcha"] {
+  color-scheme: light;
+  --bg-canvas: #F6F3E7;
+  --bg-surface: #ECE7D4;
+  --bg-surface-hover: #E2DCC4;
+  --bg-header: rgba(246, 243, 231, 0.92);
+  --border-hairline: #D3CCB2;
+  --border-strong: #9A9277;
+  --text-primary: #1F2A1E;
+  --text-secondary: #4A5444;
+  --accent-primary: #3A6127;
+  --accent-primary-ink: #F6F3E7;
+  --accent-secondary: #74561F;
+  --accent-secondary-ink: #F6F3E7;
+  --accent-highlight: #3A6127;
+  --seal-bg: #B83B2A;
+  --seal-ink: #F6F3E7;
+  --focus-ring: #3A6127;
+  --ambient-glow: radial-gradient(circle at 84% 12%, rgba(78, 122, 53, 0.1), transparent 52%),
+    radial-gradient(circle at 12% 80%, rgba(138, 106, 47, 0.07), transparent 48%);
+  --washi-pattern: repeating-linear-gradient(90deg, rgba(58, 97, 39, 0.03) 0 1px, transparent 1px 36px);
+  --shadow-card: 0 1px 2px rgba(31, 42, 30, 0.05), 0 8px 24px rgba(58, 97, 39, 0.07);
+  --sakura-visibility: 0.85;
+  --katakana-visibility: 0;
+  --neon-border: transparent;
+  --petal-color: rgba(98, 140, 62, 0.5);
+  --petal-glow: transparent;
+  --theme-swatch: #3A6127;
+}
+
+/* 藍染 Ai-zome — deep indigo dye with white shibori */
+:root[data-palette="aizome"] {
+  color-scheme: dark;
+  --bg-canvas: #0E1A33;
+  --bg-surface: #15244A;
+  --bg-surface-hover: #1C2E5A;
+  --bg-header: rgba(14, 26, 51, 0.9);
+  --border-hairline: #2A3D6B;
+  --border-strong: #5671A8;
+  --text-primary: #EEF2FA;
+  --text-secondary: #B4C0DB;
+  --accent-primary: #9DBCFF;
+  --accent-primary-ink: #0E1A33;
+  --accent-secondary: #E6EDF8;
+  --accent-secondary-ink: #0E1A33;
+  --accent-highlight: #9DBCFF;
+  --seal-bg: #E6EDF8;
+  --seal-ink: #0E1A33;
+  --focus-ring: #9DBCFF;
+  --ambient-glow: radial-gradient(circle at 82% 10%, rgba(157, 188, 255, 0.12), transparent 48%),
+    radial-gradient(circle at 18% 72%, rgba(230, 237, 248, 0.06), transparent 46%);
+  --washi-pattern: repeating-linear-gradient(45deg, rgba(157, 188, 255, 0.035) 0 1px, transparent 1px 22px),
+    repeating-linear-gradient(-45deg, rgba(157, 188, 255, 0.035) 0 1px, transparent 1px 22px);
+  --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.35), 0 12px 30px rgba(0, 0, 0, 0.3);
+  --sakura-visibility: 1;
+  --katakana-visibility: 1;
+  --neon-border: rgba(157, 188, 255, 0.3);
+  --petal-color: rgba(230, 237, 248, 0.55);
+  --petal-glow: rgba(230, 237, 248, 0.25);
+  --glitch-a: #9DBCFF;
+  --glitch-b: #E6EDF8;
+  --theme-swatch: #9DBCFF;
+}
+
+/* 紅 Kurenai / Torii — vermilion, black lacquer and gold */
+:root[data-palette="kurenai"] {
+  color-scheme: dark;
+  --bg-canvas: #120D0C;
+  --bg-surface: #1E1513;
+  --bg-surface-hover: #2A1D1A;
+  --bg-header: rgba(18, 13, 12, 0.9);
+  --border-hairline: #3A2A25;
+  --border-strong: #6E5446;
+  --text-primary: #F6EEE6;
+  --text-secondary: #CBBBAE;
+  --accent-primary: #F4705F;
+  --accent-primary-ink: #120D0C;
+  --accent-secondary: #D9B54A;
+  --accent-secondary-ink: #120D0C;
+  --accent-highlight: #D9B54A;
+  --seal-bg: #C8372D;
+  --seal-ink: #F6EEE6;
+  --focus-ring: #D9B54A;
+  --ambient-glow: radial-gradient(circle at 82% 10%, rgba(244, 112, 95, 0.12), transparent 48%),
+    radial-gradient(circle at 18% 72%, rgba(217, 181, 74, 0.08), transparent 46%);
+  --washi-pattern: repeating-linear-gradient(0deg, rgba(217, 181, 74, 0.03) 0 1px, transparent 1px 40px);
+  --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.45), 0 12px 30px rgba(0, 0, 0, 0.4);
+  --sakura-visibility: 1;
+  --katakana-visibility: 1;
+  --neon-border: rgba(217, 181, 74, 0.3);
+  --petal-color: rgba(217, 181, 74, 0.55);
+  --petal-glow: rgba(217, 181, 74, 0.3);
+  --glitch-a: #F4705F;
+  --glitch-b: #D9B54A;
+  --theme-swatch: #F4705F;
+}
+
+/* 藤 Fuji / Twilight — wisteria purple and dusk orange */
+:root[data-palette="fuji"] {
+  color-scheme: dark;
+  --bg-canvas: #1B1428;
+  --bg-surface: #251B36;
+  --bg-surface-hover: #2F2344;
+  --bg-header: rgba(27, 20, 40, 0.9);
+  --border-hairline: #3E2F57;
+  --border-strong: #6C5890;
+  --text-primary: #F3EEFA;
+  --text-secondary: #C5B9D8;
+  --accent-primary: #CDA6F2;
+  --accent-primary-ink: #1B1428;
+  --accent-secondary: #FFA477;
+  --accent-secondary-ink: #1B1428;
+  --accent-highlight: #FFA477;
+  --seal-bg: #B83B2A;
+  --seal-ink: #F3EEFA;
+  --focus-ring: #FFA477;
+  --ambient-glow: radial-gradient(circle at 82% 8%, rgba(255, 164, 119, 0.13), transparent 48%),
+    radial-gradient(circle at 18% 72%, rgba(205, 166, 242, 0.1), transparent 46%);
+  --washi-pattern: repeating-linear-gradient(135deg, rgba(205, 166, 242, 0.03) 0 1px, transparent 1px 30px);
+  --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.35), 0 12px 30px rgba(0, 0, 0, 0.32);
+  --sakura-visibility: 1;
+  --katakana-visibility: 1;
+  --neon-border: rgba(205, 166, 242, 0.3);
+  --petal-color: rgba(205, 166, 242, 0.55);
+  --petal-glow: rgba(205, 166, 242, 0.25);
+  --glitch-a: #CDA6F2;
+  --glitch-b: #FFA477;
+  --theme-swatch: #CDA6F2;
+}
+
+/* 墨絵 Sumi-e — pure ink on rice paper, a single red seal */
+:root[data-palette="sumie"] {
+  color-scheme: light;
+  --bg-canvas: #FBFBF9;
+  --bg-surface: #F2F2EE;
+  --bg-surface-hover: #E8E8E3;
+  --bg-header: rgba(251, 251, 249, 0.92);
+  --border-hairline: #D9D9D3;
+  --border-strong: #8E8E88;
+  --text-primary: #111111;
+  --text-secondary: #4A4A4A;
+  --accent-primary: #1A1A1A;
+  --accent-primary-ink: #FBFBF9;
+  --accent-secondary: #3D3D3D;
+  --accent-secondary-ink: #FBFBF9;
+  --accent-highlight: #C1272D;
+  --seal-bg: #C1272D;
+  --seal-ink: #FBFBF9;
+  --focus-ring: #C1272D;
+  --ambient-glow: radial-gradient(circle at 85% 12%, rgba(0, 0, 0, 0.035), transparent 52%);
+  --washi-pattern: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.012) 0 1px, transparent 1px 30px);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.05), 0 6px 18px rgba(0, 0, 0, 0.05);
+  --sakura-visibility: 0;
+  --katakana-visibility: 0;
+  --neon-border: transparent;
+  --grain-opacity: 0.1;
+  --theme-swatch: #C1272D;
+}
+
+/* ネオン Neon Tokyo — cyberpunk magenta and cyan on near-black */
+:root[data-palette="neon"] {
+  color-scheme: dark;
+  --bg-canvas: #07060D;
+  --bg-surface: #110F1E;
+  --bg-surface-hover: #1A1730;
+  --bg-header: rgba(7, 6, 13, 0.88);
+  --border-hairline: #2A2547;
+  --border-strong: #4D4580;
+  --text-primary: #F2F0FF;
+  --text-secondary: #B9B3D9;
+  --accent-primary: #FF4FA8;
+  --accent-primary-ink: #07060D;
+  --accent-secondary: #00E5FF;
+  --accent-secondary-ink: #07060D;
+  --accent-highlight: #00E5FF;
+  --seal-bg: #FF2E97;
+  --seal-ink: #07060D;
+  --focus-ring: #00E5FF;
+  --ambient-glow: radial-gradient(circle at 82% 8%, rgba(0, 229, 255, 0.16), transparent 46%),
+    radial-gradient(circle at 16% 74%, rgba(255, 46, 151, 0.14), transparent 46%);
+  --washi-pattern: repeating-linear-gradient(0deg, rgba(0, 229, 255, 0.035) 0 1px, transparent 1px 44px),
+    repeating-linear-gradient(90deg, rgba(255, 46, 151, 0.03) 0 1px, transparent 1px 44px);
+  --shadow-card: 0 0 0 1px rgba(255, 46, 151, 0.12), 0 12px 32px rgba(0, 0, 0, 0.5);
+  --sakura-visibility: 1;
+  --katakana-visibility: 1;
+  --neon-border: rgba(255, 46, 151, 0.45);
+  --petal-color: rgba(0, 229, 255, 0.55);
+  --petal-glow: rgba(0, 229, 255, 0.45);
+  --theme-swatch: #FF4FA8;
+}
+
+/* ==========================================================================
    Base Reset & Accessibility Primitives
    ========================================================================== */
 
@@ -1235,4 +1491,534 @@ main {
 .workshop-intro {
   margin: 0 0 1.5rem;
   max-inline-size: 60ch;
+}
+
+/* ==========================================================================
+   Aesthetic Layer — fonts, textures, picker, headline effects and scroll motion
+   ========================================================================== */
+
+/* Self-hosted Shippori Mincho (SIL OFL 1.1, subset) — see assets/fonts/OFL.txt */
+@font-face {
+  font-family: "Shippori Mincho";
+  src: url("assets/fonts/shippori-mincho-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Shippori Mincho";
+  src: url("assets/fonts/shippori-mincho-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-display: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", Georgia,
+    "Times New Roman", serif;
+}
+
+h1,
+h2,
+h3,
+.section-title,
+.hero-title {
+  text-wrap: balance;
+}
+
+.hero-handle {
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.section-title {
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.section-vertical,
+.vertical-marginalia {
+  font-family: var(--font-display);
+}
+
+/* --- Washi paper grain (inline SVG noise, no network) ------------------- */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  mix-blend-mode: var(--grain-blend);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.46 0 0 0 0 0.42 0 0 0 1.1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+/* --- Theme-tinted seigaiha wave divider (mask recoloured per palette) ----- */
+.wave-divider {
+  block-size: 72px;
+  background-color: var(--accent-secondary);
+  opacity: 0.7;
+  -webkit-mask: url("assets/seigaiha-wave.svg") center / 100% 100% no-repeat;
+  mask: url("assets/seigaiha-wave.svg") center / 100% 100% no-repeat;
+}
+
+/* Seigaiha tile texture fading across the hero and footer */
+.hero,
+.site-footer {
+  position: relative;
+  isolation: isolate;
+}
+
+.hero::before,
+.site-footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--accent-secondary);
+  opacity: 0.07;
+  -webkit-mask: url("assets/seigaiha-tile.svg") 0 0 / 64px 32px repeat;
+  mask: url("assets/seigaiha-tile.svg") 0 0 / 64px 32px repeat;
+}
+
+.hero::before {
+  -webkit-mask-image: url("assets/seigaiha-tile.svg"),
+    linear-gradient(105deg, transparent 35%, #000 100%);
+  mask-image: url("assets/seigaiha-tile.svg"), linear-gradient(105deg, transparent 35%, #000 100%);
+  -webkit-mask-size: 64px 32px, 100% 100%;
+  mask-size: 64px 32px, 100% 100%;
+  -webkit-mask-repeat: repeat, no-repeat;
+  mask-repeat: repeat, no-repeat;
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+/* --- Ink-brush stroke under every section title --------------------------- */
+.section-title {
+  position: relative;
+  padding-block-end: 0.55rem;
+}
+
+.section-title::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: -0.1rem;
+  inset-block-end: -0.1rem;
+  inline-size: min(9rem, 70%);
+  block-size: 0.7rem;
+  background-color: var(--accent-primary);
+  opacity: 0.85;
+  -webkit-mask: url("assets/brush-stroke.svg") left center / 100% 100% no-repeat;
+  mask: url("assets/brush-stroke.svg") left center / 100% 100% no-repeat;
+}
+
+/* --- Petals follow the palette ------------------------------------------- */
+.petal {
+  background: var(--petal-color);
+  box-shadow: 0 0 8px var(--petal-glow);
+}
+
+/* --- Inline hero emblem, recoloured by palette ----------------------------- */
+.hero-emblem {
+  overflow: visible;
+}
+
+.em-ring-outer {
+  fill: none;
+  stroke: var(--accent-secondary);
+  stroke-opacity: 0.3;
+  stroke-width: 1.2;
+  stroke-dasharray: 6 8;
+}
+
+.em-ring-inner {
+  fill: none;
+  stroke: var(--accent-primary);
+  stroke-opacity: 0.32;
+  stroke-width: 1;
+}
+
+.em-moon path {
+  fill: var(--text-primary);
+  fill-opacity: 0.14;
+  stroke: var(--accent-secondary);
+  stroke-width: 2;
+}
+
+.em-wave-a {
+  fill: none;
+  stroke: var(--accent-primary);
+  stroke-opacity: 0.65;
+  stroke-width: 1.8;
+}
+
+.em-wave-b {
+  fill: none;
+  stroke: var(--accent-secondary);
+  stroke-opacity: 0.55;
+  stroke-width: 1.4;
+}
+
+.em-petals path {
+  fill: var(--accent-primary);
+  fill-opacity: 0.75;
+}
+
+.em-stars circle {
+  fill: var(--accent-secondary);
+}
+
+/* --- Theme picker ------------------------------------------------------- */
+.theme-toggle .theme-indicator {
+  background-color: var(--theme-swatch);
+  box-shadow: 0 0 0 2px var(--bg-surface), 0 0 0 3px var(--theme-swatch);
+}
+
+.theme-toggle[aria-expanded="true"] {
+  border-color: var(--accent-primary);
+}
+
+.theme-picker {
+  position: fixed;
+  inset: auto;
+  inset-block-start: 4.5rem;
+  inset-inline-end: max(1rem, calc((100vw - var(--container-max)) / 2));
+  margin: 0;
+  inline-size: min(22.5rem, calc(100vw - 2rem));
+  padding: 1rem;
+  color: var(--text-primary);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card), 0 0 0 1px var(--neon-border);
+  z-index: 60;
+}
+
+.theme-picker:not(:popover-open):not(.is-open) {
+  display: none;
+}
+
+.theme-picker fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-inline-size: 0;
+}
+
+.theme-picker legend {
+  padding: 0;
+  margin-block-end: 0.75rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.theme-picker-hint {
+  margin: 0.75rem 0 0;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.swatch-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.swatch {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 0.3rem;
+  padding: 0.6rem 0.35rem 0.5rem;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-canvas);
+  cursor: pointer;
+  text-align: center;
+}
+
+.swatch:hover {
+  border-color: var(--accent-secondary);
+}
+
+.swatch input {
+  position: absolute;
+  opacity: 0;
+  inline-size: 1px;
+  block-size: 1px;
+  pointer-events: none;
+}
+
+.swatch-seal {
+  display: grid;
+  place-items: center;
+  inline-size: 2.6rem;
+  block-size: 2.6rem;
+  border-radius: 0.45rem;
+  background: linear-gradient(135deg, var(--sw-bg) 0 58%, var(--sw-accent) 58% 100%);
+  color: var(--sw-ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.15rem;
+  border: 2px solid var(--sw-accent);
+  box-shadow: inset 0 0 0 2px var(--sw-bg);
+}
+
+.swatch-name {
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.swatch-mode {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.swatch:has(input:checked) {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 2px var(--accent-primary);
+}
+
+.swatch:has(input:checked)::after {
+  content: "✓";
+  position: absolute;
+  inset-block-start: 0.25rem;
+  inset-inline-end: 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent-primary);
+}
+
+.swatch:has(input:focus-visible) {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+[data-swatch="yoru"] { --sw-bg: #0B0E1A; --sw-ink: #F48FB1; --sw-accent: #38BDF8; }
+[data-swatch="washi"] { --sw-bg: #FAF7F2; --sw-ink: #B83B2A; --sw-accent: #243B55; }
+[data-swatch="sakura"] { --sw-bg: #FFF6F7; --sw-ink: #A8325B; --sw-accent: #D65C87; }
+[data-swatch="matcha"] { --sw-bg: #F6F3E7; --sw-ink: #3A6127; --sw-accent: #8AAE5C; }
+[data-swatch="aizome"] { --sw-bg: #0E1A33; --sw-ink: #E6EDF8; --sw-accent: #9DBCFF; }
+[data-swatch="kurenai"] { --sw-bg: #120D0C; --sw-ink: #F4705F; --sw-accent: #D9B54A; }
+[data-swatch="fuji"] { --sw-bg: #1B1428; --sw-ink: #CDA6F2; --sw-accent: #FFA477; }
+[data-swatch="sumie"] { --sw-bg: #FBFBF9; --sw-ink: #111111; --sw-accent: #C1272D; }
+[data-swatch="neon"] { --sw-bg: #07060D; --sw-ink: #FF4FA8; --sw-accent: #00E5FF; }
+
+/* --- Headline: typing caret and glitch hooks ---------------------------- */
+.type-target {
+  white-space: nowrap;
+}
+
+.js-typing .type-target::after {
+  content: "";
+  display: inline-block;
+  inline-size: 0.08em;
+  block-size: 1em;
+  margin-inline-start: 0.12em;
+  vertical-align: -0.12em;
+  background-color: currentColor;
+}
+
+.glitch {
+  position: relative;
+}
+
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.glitch::before {
+  color: var(--glitch-a);
+}
+
+.glitch::after {
+  color: var(--glitch-b);
+}
+
+/* --- Picker open/close transition -------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  .theme-picker {
+    opacity: 0;
+    translate: 0 -0.35rem;
+    transition: opacity 0.15s ease, translate 0.15s ease, display 0.15s allow-discrete,
+      overlay 0.15s allow-discrete;
+  }
+
+  .theme-picker:popover-open,
+  .theme-picker.is-open {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  @starting-style {
+    .theme-picker:popover-open,
+    .theme-picker.is-open {
+      opacity: 0;
+      translate: 0 -0.35rem;
+    }
+  }
+}
+
+/* --- Ambient motion (all of it stops on reduced motion or "Pause motion") -- */
+@keyframes caret-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+@keyframes glitch-a {
+  0%, 86%, 100% { opacity: 0; transform: none; clip-path: inset(0 0 0 0); }
+  87% { opacity: 0.9; transform: translate(-3px, 1px); clip-path: inset(12% 0 58% 0); }
+  89% { opacity: 0.9; transform: translate(3px, -1px); clip-path: inset(62% 0 8% 0); }
+  91% { opacity: 0.8; transform: translate(-2px, 0); clip-path: inset(34% 0 40% 0); }
+  93% { opacity: 0; }
+}
+
+@keyframes glitch-b {
+  0%, 87%, 100% { opacity: 0; transform: none; clip-path: inset(0 0 0 0); }
+  88% { opacity: 0.85; transform: translate(3px, -1px); clip-path: inset(48% 0 22% 0); }
+  90% { opacity: 0.85; transform: translate(-3px, 1px); clip-path: inset(5% 0 70% 0); }
+  92% { opacity: 0.75; transform: translate(2px, 0); clip-path: inset(70% 0 4% 0); }
+  94% { opacity: 0; }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    translate: 0 1.5rem;
+  }
+}
+
+@keyframes brush-draw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+
+@keyframes drift-slow {
+  to {
+    transform: translateY(28px);
+  }
+}
+
+@keyframes drift-fast {
+  to {
+    transform: translateY(-46px);
+  }
+}
+
+@keyframes drift-mid {
+  to {
+    transform: translateY(14px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="paused"]) .js-typing .type-target::after {
+    animation: caret-blink 1s steps(1) infinite;
+  }
+
+  /* Subtle glitch in the dark palettes, strong in Neon Tokyo, none in light palettes */
+  :root:is([data-palette="yoru"], [data-palette="aizome"], [data-palette="kurenai"], [data-palette="fuji"]):not([data-motion="paused"]) .glitch::before {
+    animation: glitch-a 7s steps(1) infinite;
+  }
+
+  :root:is([data-palette="yoru"], [data-palette="aizome"], [data-palette="kurenai"], [data-palette="fuji"]):not([data-motion="paused"]) .glitch::after {
+    animation: glitch-b 7s steps(1) 0.15s infinite;
+  }
+
+  :root[data-palette="neon"]:not([data-motion="paused"]) .glitch::before {
+    animation: glitch-a 2.6s steps(1) infinite;
+  }
+
+  :root[data-palette="neon"]:not([data-motion="paused"]) .glitch::after {
+    animation: glitch-b 2.6s steps(1) 0.1s infinite;
+  }
+
+  :root[data-palette="neon"] .hero-handle {
+    text-shadow: 0 0 18px rgba(255, 46, 151, 0.35), 0 0 2px rgba(0, 229, 255, 0.4);
+  }
+
+  /* Native scroll-driven reveals and parallax (progressive enhancement) */
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    :root:not([data-motion="paused"]) .section:not(.hero) :is(.section-header, .surface-card, .workshop-intro) {
+      animation: rise-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+
+    :root:not([data-motion="paused"]) .section-title::after {
+      animation: brush-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 30% cover 35%;
+    }
+
+    :root:not([data-motion="paused"]) .em-moon {
+      animation: drift-slow linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
+
+    :root:not([data-motion="paused"]) .em-petals {
+      animation: drift-fast linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
+
+    :root:not([data-motion="paused"]) .em-waves {
+      animation: drift-mid linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
+  }
+
+  /* IntersectionObserver fallback (script adds .js-reveal only when unsupported) */
+  :root.js-reveal:not([data-motion="paused"]) .section:not(.hero) :is(.section-header, .surface-card, .workshop-intro) {
+    opacity: 0;
+    translate: 0 1.5rem;
+    transition: opacity 0.6s ease, translate 0.6s ease;
+  }
+
+  :root.js-reveal .section:not(.hero) :is(.section-header, .surface-card, .workshop-intro).is-visible {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@media (max-width: 44rem) {
+  .theme-picker {
+    inset-block-start: 7.75rem;
+    inset-inline-end: 1rem;
+  }
+}
+
+@media (forced-colors: active) {
+  body::before,
+  .hero::before,
+  .site-footer::before,
+  .glitch::before,
+  .glitch::after {
+    display: none;
+  }
+
+  .wave-divider,
+  .section-title::after {
+    background-color: CanvasText;
+  }
+
+  .swatch:has(input:checked) {
+    outline: 3px solid Highlight;
+  }
 }

@@ -1,26 +1,40 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark" data-palette="yoru">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0B0E1A">
   <meta name="description" content="Yoru (YoruSig) — Quant ML Researcher. Portfolio in a cohesive Japanese Washi (Light) and Yoru Night (Dark) aesthetic.">
   <title>Yoru (YoruSig) — Quant ML Researcher | Portfolio</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <script>
     (function () {
+      // Apply the saved colour palette before first paint (default: Yoru).
+      var modes = { yoru: "dark", washi: "light", sakura: "light", matcha: "light",
+        aizome: "dark", kurenai: "dark", fuji: "dark", sumie: "light", neon: "dark" };
+      var palette = "yoru";
+      var shared = /[?&]theme=([a-z]+)/.exec(location.search);
       try {
-        var saved = localStorage.getItem("yorusig-theme");
-        if (saved === "light" || saved === "dark") {
-          document.documentElement.dataset.theme = saved;
-          var meta = document.querySelector('meta[name="color-scheme"]');
-          if (meta) meta.setAttribute("content", saved);
+        var saved = localStorage.getItem("yorusig-palette");
+        if (shared && modes.hasOwnProperty(shared[1])) {
+          palette = shared[1]; // ?theme=sakura previews a palette without saving it
+        } else if (saved && modes.hasOwnProperty(saved)) {
+          palette = saved;
+        } else if (localStorage.getItem("yorusig-theme") === "light") {
+          palette = "washi";
         }
       } catch (e) {
-        // Storage unavailable; fall back to OS color-scheme preference.
+        // Storage unavailable; keep the Yoru default.
       }
+      var root = document.documentElement;
+      root.dataset.palette = palette;
+      root.dataset.theme = modes[palette];
+      var meta = document.querySelector('meta[name="color-scheme"]');
+      if (meta) meta.setAttribute("content", modes[palette]);
     })();
   </script>
+  <link rel="preload" href="assets/fonts/shippori-mincho-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body id="top">
@@ -81,12 +95,76 @@
           type="button"
           id="theme-toggle"
           class="control-btn theme-toggle"
-          aria-pressed="false"
-          aria-label="Toggle color theme"
+          popovertarget="theme-picker"
+          aria-haspopup="true"
+          aria-expanded="false"
         >
           <span class="theme-indicator" aria-hidden="true"></span>
-          <span class="theme-label">Yoru Dark</span>
+          <span class="visually-hidden">Colour theme:</span>
+          <span class="theme-label">Yoru</span>
         </button>
+        <div id="theme-picker" class="theme-picker" popover>
+          <fieldset>
+            <legend>Colour theme · 色</legend>
+            <div class="swatch-grid">
+              <label class="swatch" data-swatch="yoru">
+                <input type="radio" name="palette" value="yoru" checked>
+                <span class="swatch-seal" aria-hidden="true">夜</span>
+                <span class="swatch-name">Yoru</span>
+                <span class="swatch-mode">dark</span>
+              </label>
+              <label class="swatch" data-swatch="washi">
+                <input type="radio" name="palette" value="washi">
+                <span class="swatch-seal" aria-hidden="true">和</span>
+                <span class="swatch-name">Washi</span>
+                <span class="swatch-mode">light</span>
+              </label>
+              <label class="swatch" data-swatch="sakura">
+                <input type="radio" name="palette" value="sakura">
+                <span class="swatch-seal" aria-hidden="true">桜</span>
+                <span class="swatch-name">Sakura</span>
+                <span class="swatch-mode">light</span>
+              </label>
+              <label class="swatch" data-swatch="matcha">
+                <input type="radio" name="palette" value="matcha">
+                <span class="swatch-seal" aria-hidden="true">茶</span>
+                <span class="swatch-name">Matcha</span>
+                <span class="swatch-mode">light</span>
+              </label>
+              <label class="swatch" data-swatch="aizome">
+                <input type="radio" name="palette" value="aizome">
+                <span class="swatch-seal" aria-hidden="true">藍</span>
+                <span class="swatch-name">Ai-zome</span>
+                <span class="swatch-mode">dark</span>
+              </label>
+              <label class="swatch" data-swatch="kurenai">
+                <input type="radio" name="palette" value="kurenai">
+                <span class="swatch-seal" aria-hidden="true">紅</span>
+                <span class="swatch-name">Kurenai</span>
+                <span class="swatch-mode">dark</span>
+              </label>
+              <label class="swatch" data-swatch="fuji">
+                <input type="radio" name="palette" value="fuji">
+                <span class="swatch-seal" aria-hidden="true">藤</span>
+                <span class="swatch-name">Fuji</span>
+                <span class="swatch-mode">dark</span>
+              </label>
+              <label class="swatch" data-swatch="sumie">
+                <input type="radio" name="palette" value="sumie">
+                <span class="swatch-seal" aria-hidden="true">墨</span>
+                <span class="swatch-name">Sumi-e</span>
+                <span class="swatch-mode">light</span>
+              </label>
+              <label class="swatch" data-swatch="neon">
+                <input type="radio" name="palette" value="neon">
+                <span class="swatch-seal" aria-hidden="true">電</span>
+                <span class="swatch-name">Neon Tokyo</span>
+                <span class="swatch-mode">dark</span>
+              </label>
+            </div>
+          </fieldset>
+          <p class="theme-picker-hint">Your choice is saved on this device. Press Esc to close.</p>
+        </div>
       </div>
     </div>
   </header>
@@ -103,8 +181,11 @@
           </div>
 
           <h1 id="hero-title" class="hero-title">
-            <span class="hero-handle">YoruSig</span>
-            <span class="hero-role">Quant ML Researcher</span>
+            <span class="hero-handle glitch" data-text="YoruSig">YoruSig</span>
+            <span class="hero-role">
+              <span class="visually-hidden">Quant ML Researcher</span>
+              <span class="type-target" aria-hidden="true">Quant ML Researcher</span>
+            </span>
           </h1>
 
           <p class="hero-pitch">Turning noisy markets into testable hypotheses — Rust for speed, Python for research, agents for leverage.</p>
@@ -134,14 +215,28 @@
         <aside class="hero-visual" aria-label="Brand emblem and visual motif">
           <div class="art-frame">
             <p class="vertical-marginalia" aria-hidden="true">夜シグ・制作記録</p>
-            <img
-              src="assets/yoru-moon.svg"
-              alt="Crescent moon over stylized ukiyo-e waves with drifting sakura petals"
-              class="hero-emblem"
-              width="360"
-              height="360"
-              fetchpriority="high"
-            >
+            <svg class="hero-emblem" viewBox="0 0 360 360" width="360" height="360" role="img" aria-labelledby="emblem-title">
+              <title id="emblem-title">Crescent moon over stylized ukiyo-e waves with drifting sakura petals</title>
+              <circle class="em-ring-outer" cx="180" cy="180" r="144"/>
+              <circle class="em-ring-inner" cx="180" cy="180" r="118"/>
+              <g class="em-moon">
+                <path d="M210 92a76 76 0 1 0 58 124 64 64 0 0 1-58-124Z"/>
+              </g>
+              <g class="em-waves">
+                <path class="em-wave-a" d="M36 254 Q 108 222, 180 254 T 324 254"/>
+                <path class="em-wave-b" d="M24 274 Q 102 242, 180 274 T 336 274"/>
+              </g>
+              <g class="em-petals">
+                <path d="M126 118 c 6 -8, 16 -6, 18 2 c -8 6, -16 4, -18 -2 Z"/>
+                <path d="M262 174 c 5 -7, 14 -5, 15 2 c -6 5, -13 3, -15 -2 Z"/>
+                <path d="M98 202 c 5 -6, 13 -4, 14 2 c -6 4, -12 3, -14 -2 Z"/>
+              </g>
+              <g class="em-stars">
+                <circle cx="248" cy="108" r="2.6"/>
+                <circle cx="110" cy="144" r="2"/>
+                <circle cx="272" cy="224" r="2.2"/>
+              </g>
+            </svg>
             <img
               src="assets/hanko-seal.svg"
               alt="Vermilion hanko stamp reading Yoru"
@@ -158,9 +253,7 @@
       </div>
     </section>
 
-    <div class="wave-divider" aria-hidden="true">
-      <img src="assets/seigaiha-wave.svg" alt="" width="1200" height="72" loading="lazy">
-    </div>
+    <div class="wave-divider" aria-hidden="true"></div>
 
     <!-- About / Philosophy (序) -->
     <section id="about" class="section" aria-labelledby="about-heading">
@@ -367,9 +460,7 @@
       </div>
     </section>
 
-    <div class="wave-divider" aria-hidden="true">
-      <img src="assets/seigaiha-wave.svg" alt="" width="1200" height="72" loading="lazy">
-    </div>
+    <div class="wave-divider" aria-hidden="true"></div>
 
     <!-- Connect (縁) -->
     <section id="connect" class="section" aria-labelledby="connect-heading">

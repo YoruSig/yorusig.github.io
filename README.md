@@ -12,9 +12,40 @@ This repository holds the source for **`https://yorusig.github.io`**, built to p
 
 - `.nojekyll` — Tells GitHub Pages to serve static files directly without Jekyll processing.
 - `index.html` — Semantic HTML5 portfolio (`Hero`, `序` Overview, `創` Projects, `技` Stack, `歴` Journey, `縁` Connect) with a tiny synchronous `<head>` theme-init script to prevent flash of un-themed content (FOUC).
-- `styles.css` — 100% self-contained CSS (`color-scheme: light dark`, OS `prefers-color-scheme`, `[data-theme]` overrides, responsive Grid/Subgrid layout, `@media (prefers-reduced-motion: reduce)`, and Forced Colors Mode support). Zero external font or CDN requests.
-- `script.js` — Progressive, dependency-free JavaScript for accessible Light/Dark theme toggling (`aria-pressed`, `localStorage` wrapped in `try/catch`), ambient motion Pause/Play control, mobile menu navigation, category filtering, and scrollspy.
-- `assets/` — Local self-contained SVG emblems and dividers (`favicon.svg`, `hanko-seal.svg`, `seigaiha-wave.svg`, `yoru-moon.svg`).
+- `styles.css` — 100% self-contained CSS: 9 `[data-palette]` colour themes built on shared design tokens, self-hosted Shippori Mincho headings, washi grain / seigaiha / ink-brush textures, scroll-driven reveals and parallax (`@supports` progressive enhancement), responsive layout, `@media (prefers-reduced-motion: reduce)`, and Forced Colors Mode support. Zero external font or CDN requests.
+- `script.js` — Progressive, dependency-free JavaScript: the theme picker (Popover API with fallback, saved in `localStorage` inside `try/catch`, synced across tabs), headline typing effect, IntersectionObserver reveal fallback, ambient motion Pause/Play control, mobile menu navigation, and scrollspy.
+- `assets/` — Local SVGs (`favicon.svg`, `hanko-seal.svg`, `seigaiha-wave.svg`, `seigaiha-tile.svg`, `brush-stroke.svg`, `yoru-moon.svg`) and `assets/fonts/` (Shippori Mincho 400/700 subset WOFF2 files plus `OFL.txt`).
+
+---
+
+## Colour Themes
+
+Open the hanko-seal button in the header to pick a theme. The choice is saved on the device and applied before first paint, so there is no flash. Every theme passes WCAG AA text contrast, checked by `tests/test_theme_palettes.py`.
+
+| Theme | Mode | Feel |
+|---|---|---|
+| 夜 Yoru (default) | dark | Midnight indigo, sakura pink, moonlight cyan |
+| 和 Washi | light | Paper, vermilion hanko, ai indigo |
+| 桜 Sakura | light | Blossom cream, deep sakura, plum |
+| 茶 Matcha | light | Green tea, hojicha, warm paper |
+| 藍 Ai-zome | dark | Indigo dye with white shibori |
+| 紅 Kurenai | dark | Torii vermilion, black lacquer, gold |
+| 藤 Fuji | dark | Wisteria purple, dusk orange |
+| 墨 Sumi-e | light | Pure ink, single red seal |
+| 電 Neon Tokyo | dark | Magenta and cyan on near-black, strong glitch |
+
+Preview any theme with a link like `https://yorusig.github.io/?theme=neon`.
+
+**Adding a theme:**
+1. Add a `:root[data-palette="name"] { … }` block in `styles.css` that overrides the colour tokens.
+2. Add a `[data-swatch="name"]` swatch rule next to the others.
+3. Add a radio `<label class="swatch" data-swatch="name">` to the picker in `index.html`.
+4. Add the name and mode to the `modes` map in the `<head>` script and to `PALETTES` in `script.js`.
+5. Run the tests: they fail if any of these pieces are missing or the contrast is too low.
+
+**Motion:** typing headline, glitch on "YoruSig" (subtle in dark themes, strong in Neon, off in light themes), scroll reveals, brush-stroke draw-in, and moon/petal parallax. All of it stops for `prefers-reduced-motion: reduce` and with the **Pause motion** button.
+
+**Fonts:** headings use [Shippori Mincho](https://github.com/google/fonts/tree/main/ofl/shipporimincho) (SIL Open Font License 1.1, see `assets/fonts/OFL.txt`), subset to the characters used on the page. If you add new Japanese characters to the headings, re-subset with `pyftsubset` (from fonttools).
 
 ---
 
@@ -70,7 +101,7 @@ Both deliverables share the same **Washi by Day, Yoru by Night** palette and sec
 | Surface | Profile README (`YoruSig/YoruSig`) | GitHub Pages (`yorusig.github.io`) |
 |---|---|---|
 | **Styling Engine** | GitHub SanitizationFilter (strips `<style>`, `<link>`, `<script>`, inline `style=`); relies on GFM, permitted HTML attributes, and paired `assets/*-light.svg` / `*-dark.svg` via `<picture>` | Full CSS custom properties, `@media`, `@keyframes`, `writing-mode: vertical-rl`, and interactive JavaScript |
-| **Theme Switching** | Automatic via `<picture>` + `<source media="(prefers-color-scheme: dark)">` | Automatic OS `prefers-color-scheme` **plus** interactive header toggle persisted in `localStorage` |
+| **Theme Switching** | Automatic via `<picture>` + `<source media="(prefers-color-scheme: dark)">`: **Sakura** in light mode, **Yoru** in dark mode | **9-theme picker** in the header (Yoru default), saved in `localStorage`; `?theme=<name>` previews a theme without saving |
 | **Funnel Role** | Concise GitHub landing card linking visitors to `https://yorusig.github.io` | Full interactive portfolio linking back to `https://github.com/YoruSig` and `https://github.com/YoruSig/YoruSig` |
 
 ---

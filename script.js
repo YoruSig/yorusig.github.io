@@ -1,28 +1,37 @@
 (function () {
   "use strict";
 
-  var THEME_STORAGE_KEY = "yorusig-theme";
   var MOTION_STORAGE_KEY = "yorusig-motion";
   var root = document.documentElement;
-  var darkMedia = window.matchMedia("(prefers-color-scheme: dark)");
   var reducedMotionMedia = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   root.classList.add("js-enabled");
 
   /* ========================================================================
-     1. Accessible Light / Dark Theme Toggle (Washi Light <-> Yoru Dark)
+     1. Colour Theme Picker (9 palettes; Yoru is the default)
      ======================================================================== */
+  var PALETTE_STORAGE_KEY = "yorusig-palette";
+  var PALETTES = {
+    yoru: { label: "Yoru", mode: "dark", color: "#0B0E1A" },
+    washi: { label: "Washi", mode: "light", color: "#FAF7F2" },
+    sakura: { label: "Sakura", mode: "light", color: "#FFF6F7" },
+    matcha: { label: "Matcha", mode: "light", color: "#F6F3E7" },
+    aizome: { label: "Ai-zome", mode: "dark", color: "#0E1A33" },
+    kurenai: { label: "Kurenai", mode: "dark", color: "#120D0C" },
+    fuji: { label: "Fuji", mode: "dark", color: "#1B1428" },
+    sumie: { label: "Sumi-e", mode: "light", color: "#FBFBF9" },
+    neon: { label: "Neon Tokyo", mode: "dark", color: "#07060D" }
+  };
+  var DEFAULT_PALETTE = "yoru";
+
   var themeToggle = document.getElementById("theme-toggle");
   var themeLabel = themeToggle ? themeToggle.querySelector(".theme-label") : null;
+  var picker = document.getElementById("theme-picker");
+  var paletteInputs = picker ? picker.querySelectorAll('input[name="palette"]') : [];
   var colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
-
-  function getSystemTheme() {
-    return darkMedia.matches ? "dark" : "light";
-  }
-
-  function getEffectiveTheme() {
-    return root.dataset.theme || getSystemTheme();
-  }
+  var themeColorMeta = document.querySelector('meta[name="theme-color"]');
+  var supportsPopover = typeof HTMLElement !== "undefined" &&
+    Object.prototype.hasOwnProperty.call(HTMLElement.prototype, "popover");
 
   function readStorage(key) {
     try {
@@ -44,60 +53,81 @@
     }
   }
 
-  function syncThemeUI(theme) {
-    var isDark = theme === "dark";
-    if (themeToggle) {
-      themeToggle.setAttribute("aria-pressed", String(isDark));
-      themeToggle.setAttribute(
-        "aria-label",
-        isDark ? "Switch to Washi Light theme" : "Switch to Yoru Dark theme"
-      );
-    }
-    if (themeLabel) {
-      themeLabel.textContent = isDark ? "Washi Light" : "Yoru Dark";
-    }
-    if (colorSchemeMeta) {
-      colorSchemeMeta.setAttribute("content", root.dataset.theme || "light dark");
-    }
+  function currentPalette() {
+    var name = root.dataset.palette;
+    return PALETTES.hasOwnProperty(name) ? name : DEFAULT_PALETTE;
   }
 
-  function applyTheme(nextTheme, persist) {
-    root.dataset.theme = nextTheme;
-    if (persist) {
-      writeStorage(THEME_STORAGE_KEY, nextTheme);
-    }
-    syncThemeUI(nextTheme);
-  }
-
-  // Initial sync on load
-  syncThemeUI(getEffectiveTheme());
-
-  if (themeToggle) {
-    themeToggle.addEventListener("click", function () {
-      var current = getEffectiveTheme();
-      var next = current === "dark" ? "light" : "dark";
-      applyTheme(next, true);
+  function syncPaletteUI(name) {
+    var info = PALETTES[name];
+    if (themeLabel) themeLabel.textContent = info.label;
+    if (colorSchemeMeta) colorSchemeMeta.setAttribute("content", info.mode);
+    if (themeColorMeta) themeColorMeta.setAttribute("content", info.color);
+    Array.prototype.forEach.call(paletteInputs, function (input) {
+      input.checked = input.value === name;
     });
   }
 
-  // Follow live OS preference changes when not explicitly overridden
-  if (typeof darkMedia.addEventListener === "function") {
-    darkMedia.addEventListener("change", function () {
-      if (!root.dataset.theme) {
-        syncThemeUI(getSystemTheme());
-      }
-    });
+  function applyPalette(name, persist) {
+    if (!PALETTES.hasOwnProperty(name)) name = DEFAULT_PALETTE;
+    root.dataset.palette = name;
+    root.dataset.theme = PALETTES[name].mode; // light/dark mode for mode-based rules
+    if (persist) writeStorage(PALETTE_STORAGE_KEY, name);
+    syncPaletteUI(name);
   }
 
-  // Keep multiple tabs synchronized
+  applyPalette(currentPalette(), false);
+
+  // Changing a swatch updates the page immediately; the picker stays open so
+  // visitors can compare themes (it closes on Esc or an outside click).
+  Array.prototype.forEach.call(paletteInputs, function (input) {
+    input.addEventListener("change", function () {
+      if (input.checked) applyPalette(input.value, true);
+    });
+  });
+
+  function focusCheckedSwatch() {
+    var checked = picker.querySelector('input[name="palette"]:checked');
+    if (checked) checked.focus();
+  }
+
+  if (picker && themeToggle) {
+    if (supportsPopover) {
+      picker.addEventListener("toggle", function (event) {
+        var open = event.newState === "open";
+        themeToggle.setAttribute("aria-expanded", String(open));
+        if (open) focusCheckedSwatch();
+      });
+    } else {
+      // Fallback for browsers without the Popover API.
+      themeToggle.removeAttribute("popovertarget");
+      var setOpen = function (open) {
+        picker.classList.toggle("is-open", open);
+        themeToggle.setAttribute("aria-expanded", String(open));
+        if (open) focusCheckedSwatch();
+      };
+      themeToggle.addEventListener("click", function () {
+        setOpen(!picker.classList.contains("is-open"));
+      });
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && picker.classList.contains("is-open")) {
+          setOpen(false);
+          themeToggle.focus();
+        }
+      });
+      document.addEventListener("click", function (event) {
+        if (picker.classList.contains("is-open") &&
+            !picker.contains(event.target) && !themeToggle.contains(event.target)) {
+          setOpen(false);
+        }
+      });
+    }
+  }
+
+  // Keep multiple tabs synchronized.
   window.addEventListener("storage", function (event) {
-    if (event.key === THEME_STORAGE_KEY) {
-      if (event.newValue === "light" || event.newValue === "dark") {
-        root.dataset.theme = event.newValue;
-      } else {
-        delete root.dataset.theme;
-      }
-      syncThemeUI(getEffectiveTheme());
+    if (event.key === PALETTE_STORAGE_KEY) {
+      applyPalette(event.newValue || DEFAULT_PALETTE, false);
     }
   });
 
@@ -249,6 +279,89 @@
     Object.keys(linkById).forEach(function (id) {
       var target = document.getElementById(id);
       if (target) observer.observe(target);
+    });
+  }
+  /* ========================================================================
+     6. Headline Typing Effect (decorative; the real text stays for readers)
+     ======================================================================== */
+  var typeTarget = document.querySelector(".type-target");
+  var PHRASES = ["Quant ML Researcher", "Rust \u00d7 Python builder", "Research-agent tinkerer"];
+
+  function motionAllowed() {
+    return !reducedMotionMedia.matches && root.dataset.motion !== "paused";
+  }
+
+  if (typeTarget) {
+    var phraseIndex = 0;
+    var charIndex = PHRASES[0].length;
+    var deleting = true;
+    var typingTimer = null;
+
+    root.classList.add("js-typing");
+
+    var tick = function () {
+      typingTimer = null;
+      if (!motionAllowed() || document.hidden) {
+        // Show the primary phrase in full while motion is off.
+        typeTarget.textContent = PHRASES[0];
+        phraseIndex = 0;
+        charIndex = PHRASES[0].length;
+        deleting = true;
+        schedule(1200);
+        return;
+      }
+      var phrase = PHRASES[phraseIndex];
+      if (deleting) {
+        charIndex -= 1;
+        if (charIndex <= 0) {
+          charIndex = 0;
+          deleting = false;
+          phraseIndex = (phraseIndex + 1) % PHRASES.length;
+        }
+      } else {
+        charIndex += 1;
+      }
+      phrase = PHRASES[phraseIndex];
+      typeTarget.textContent = phrase.slice(0, charIndex);
+      if (!deleting && charIndex >= phrase.length) {
+        deleting = true;
+        schedule(2600);
+      } else {
+        schedule(deleting ? 38 : 72);
+      }
+    };
+
+    var schedule = function (ms) {
+      if (typingTimer === null) typingTimer = window.setTimeout(tick, ms);
+    };
+
+    schedule(3200);
+  }
+
+  /* ========================================================================
+     7. Scroll Reveal Fallback (only when scroll-driven animations are unsupported)
+     ======================================================================== */
+  var supportsScrollTimeline = typeof CSS !== "undefined" && typeof CSS.supports === "function" &&
+    CSS.supports("(animation-timeline: view()) and (animation-range: entry)");
+
+  if (!supportsScrollTimeline && !reducedMotionMedia.matches && "IntersectionObserver" in window) {
+    var revealTargets = document.querySelectorAll(
+      ".section:not(.hero) .section-header, .section:not(.hero) .surface-card, .section:not(.hero) .workshop-intro"
+    );
+    root.classList.add("js-reveal");
+    var revealObserver = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.12 }
+    );
+    revealTargets.forEach(function (el) {
+      revealObserver.observe(el);
     });
   }
 })();
