@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0B0E1A">
-  <meta name="description" content="Yoru (YoruSig) — Quant ML Researcher. Portfolio in a cohesive Japanese Washi (Light) and Yoru Night (Dark) aesthetic.">
-  <title>Yoru (YoruSig) — Quant ML Researcher | Portfolio</title>
+  <meta name="description" content="Yoru (YoruSig) — PhD student in Machine Learning and Quant ML Researcher, building Yoru (an AI-native terminal) and Shikigami (a fully local AI assistant). Portfolio in a cohesive Japanese Washi (Light) and Yoru Night (Dark) aesthetic.">
+  <title>Yoru (YoruSig) — PhD in ML · Quant ML Researcher | Portfolio</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <script>
     (function () {
@@ -74,7 +74,7 @@
 
         <ul id="primary-nav-list" class="nav-list">
           <li><a href="#about">Overview</a></li>
-          <li><a href="#projects">Workshop</a></li>
+          <li><a href="#projects">Projects</a></li>
           <li><a href="#stack">Stack</a></li>
           <li><a href="#journey">Focus</a></li>
           <li><a href="#connect">Connect</a></li>
@@ -183,26 +183,26 @@
           <h1 id="hero-title" class="hero-title">
             <span class="hero-handle glitch" data-text="YoruSig">YoruSig</span>
             <span class="hero-role">
-              <span class="visually-hidden">Quant ML Researcher</span>
-              <span class="type-target" aria-hidden="true">Quant ML Researcher</span>
+              <span class="visually-hidden">PhD student in Machine Learning · Quant ML Researcher</span>
+              <span class="type-target" aria-hidden="true">PhD student in Machine Learning</span>
             </span>
           </h1>
 
-          <p class="hero-pitch">Turning noisy markets into testable hypotheses — Rust for speed, Python for research, agents for leverage.</p>
+          <p class="hero-pitch">Turning noisy markets into testable hypotheses — and building the tools I wish existed: an AI-native terminal and a Jarvis that never leaves my machine.</p>
 
           <dl class="hero-meta">
             <div>
               <dt>Identity</dt>
-              <dd>Yoru</dd>
+              <dd>Yoru · PhD student, ML</dd>
             </div>
             <div>
               <dt>Focus</dt>
-              <dd>Quant ML × AI agents</dd>
+              <dd>Quant ML × local AI systems</dd>
             </div>
           </dl>
 
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#projects">See the Workshop</a>
+            <a class="btn btn-primary" href="#projects">See What I'm Building</a>
             <a class="btn btn-secondary" href="https://github.com/YoruSig">GitHub Profile</a>
             <a class="btn btn-ghost" href="https://github.com/YoruSig/YoruSig">Profile README</a>
           </div>
@@ -269,8 +269,8 @@
 
         <div class="about-grid">
           <div class="surface-card prose-card">
-            <p>Yoru is a quant ML researcher working at the intersection of financial time series, machine learning, and autonomous LLM agents.</p>
-            <p>The work starts from simple, falsifiable ideas, is validated without leakage or wishful thinking, and is accelerated by tooling — fast Rust where speed matters, Python where exploration matters, and agents that keep the research loop turning.</p>
+            <p>Yoru is a PhD student in Machine Learning and a quant ML researcher working where financial time series, statistical learning and autonomous agents meet.</p>
+            <p>The research is rigorous by default: falsifiable ideas, leakage-free validation, honest out-of-sample tests. The engineering is opinionated: fast Rust where speed matters, Python where exploration matters, and everything private and local where it can be.</p>
           </div>
 
           <div class="principles-grid">
@@ -291,19 +291,65 @@
       </div>
     </section>
 
-    <!-- Featured Projects (創) -->
+    <!-- Flagship Projects (旗) & Research Workshop (創) -->
     <section id="projects" class="section" aria-labelledby="projects-heading">
       <div class="container">
         <div class="section-header">
-          <span class="kanji-stamp" aria-hidden="true">創</span>
+          <span class="kanji-stamp" aria-hidden="true">旗</span>
           <div>
-            <p class="section-kicker">02 · In the Workshop</p>
-            <h2 id="projects-heading" class="section-title">Currently Building</h2>
+            <p class="section-kicker">02 · Flagship</p>
+            <h2 id="projects-heading" class="section-title">What I'm Building</h2>
           </div>
-          <p class="section-vertical" aria-hidden="true">創意と実践</p>
+          <p class="section-vertical" aria-hidden="true">夢と製作</p>
         </div>
 
-        <p class="connect-sub workshop-intro">Research themes being built in the open. Repositories will appear here as each one is ready to share.</p>
+        <div class="flagship-grid">
+          <article class="surface-card flagship-card" data-motif="terminal">
+            <div class="flagship-head">
+              <span class="flagship-seal" aria-hidden="true">夜</span>
+              <div>
+                <h3 class="flagship-title">Yoru <span class="flagship-jp" lang="ja">夜</span></h3>
+                <p class="flagship-tagline">The last terminal you'll ever need.</p>
+              </div>
+              <span class="flagship-status">In development</span>
+            </div>
+            <ul class="flagship-features">
+              <li><strong>AI-native</strong> — ask, explain and fix commands inline with a local model.</li>
+              <li><strong>Research-first</strong> — plots, tables and LaTeX rendered right in the terminal.</li>
+              <li><strong>Fast by design</strong> — a GPU-rendered Rust core.</li>
+              <li><strong>Private by default</strong> — fully offline, with Shikigami built in.</li>
+            </ul>
+            <ul class="tag-list" aria-label="Yoru technologies">
+              <li>Rust</li>
+              <li>GPU</li>
+              <li>Local AI</li>
+            </ul>
+          </article>
+          <article class="surface-card flagship-card" data-motif="charm">
+            <div class="flagship-head">
+              <span class="flagship-seal" aria-hidden="true">式</span>
+              <div>
+                <h3 class="flagship-title">Shikigami <span class="flagship-jp" lang="ja">式神</span></h3>
+                <p class="flagship-tagline">A Jarvis that never leaves your machine.</p>
+              </div>
+              <span class="flagship-status">In development</span>
+            </div>
+            <ul class="flagship-features">
+              <li><strong>100% local</strong> — on-device LLMs via llama.cpp and Ollama.</li>
+              <li><strong>Voice in, voice out</strong> — Whisper speech-to-text and local TTS.</li>
+              <li><strong>Hands, not just a mouth</strong> — tools and automations over MCP.</li>
+              <li><strong>Remembers you, privately</strong> — local vector memory, zero cloud.</li>
+            </ul>
+            <ul class="tag-list" aria-label="Shikigami technologies">
+              <li>Local LLMs</li>
+              <li>Voice</li>
+              <li>MCP</li>
+            </ul>
+          </article>
+        </div>
+
+        <h3 class="subsection-title"><span class="kanji-mini" aria-hidden="true">創</span> Research Workshop</h3>
+        <p class="connect-sub workshop-intro">Quant research themes being built in the open. Repositories will appear here as each one is ready to share.</p>
 
         <div class="project-grid">
           <article class="surface-card project-card">
@@ -313,16 +359,15 @@
             </div>
             <div class="project-card-body">
               <h3 class="project-title">Signal Lab</h3>
-              <p class="project-summary">Alpha research and feature discovery on financial time series — from raw data to testable signals.</p>
+              <p class="project-summary">Alpha research and feature discovery on financial time series.</p>
               <p class="project-highlight"><strong>Status:</strong> In progress</p>
             </div>
             <ul class="tag-list" aria-label="Signal Lab technologies">
               <li>Python</li>
               <li>Time-series ML</li>
-              <li>Feature engineering</li>
+              <li>Features</li>
             </ul>
           </article>
-
           <article class="surface-card project-card">
             <div class="project-card-head">
               <span class="project-index" aria-hidden="true">02</span>
@@ -330,47 +375,13 @@
             </div>
             <div class="project-card-body">
               <h3 class="project-title">Backtest Engine</h3>
-              <p class="project-summary">Fast, Rust-backed simulation with leakage-aware splits and honest out-of-sample evaluation.</p>
+              <p class="project-summary">Fast, Rust-backed simulation with leakage-aware splits.</p>
               <p class="project-highlight"><strong>Status:</strong> In progress</p>
             </div>
             <ul class="tag-list" aria-label="Backtest Engine technologies">
               <li>Rust</li>
               <li>Backtesting</li>
               <li>Validation</li>
-            </ul>
-          </article>
-
-          <article class="surface-card project-card">
-            <div class="project-card-head">
-              <span class="project-index" aria-hidden="true">03</span>
-              <span class="project-category">Agents</span>
-            </div>
-            <div class="project-card-body">
-              <h3 class="project-title">Research Agents</h3>
-              <p class="project-summary">LLM agents that plan, run, and log experiments — compounding the research loop.</p>
-              <p class="project-highlight"><strong>Status:</strong> In progress</p>
-            </div>
-            <ul class="tag-list" aria-label="Research Agents technologies">
-              <li>LLM agents</li>
-              <li>Tool use</li>
-              <li>Automation</li>
-            </ul>
-          </article>
-
-          <article class="surface-card project-card">
-            <div class="project-card-head">
-              <span class="project-index" aria-hidden="true">04</span>
-              <span class="project-category">Writing</span>
-            </div>
-            <div class="project-card-body">
-              <h3 class="project-title">Research Notes</h3>
-              <p class="project-summary">Write-ups on experiments, dead ends, and lessons learned along the way.</p>
-              <p class="project-highlight"><strong>Status:</strong> Coming soon</p>
-            </div>
-            <ul class="tag-list" aria-label="Research Notes technologies">
-              <li>Notes</li>
-              <li>Experiments</li>
-              <li>Lessons</li>
             </ul>
           </article>
         </div>
@@ -393,26 +404,78 @@
           <article class="surface-card stack-card">
             <h3>Languages</h3>
             <ul class="tag-list">
-              <li>Rust</li>
               <li>Python</li>
+              <li>Rust</li>
+              <li>C++</li>
+              <li>SQL</li>
+              <li>Julia</li>
+              <li>Bash</li>
             </ul>
           </article>
 
           <article class="surface-card stack-card">
-            <h3>ML &amp; Quant</h3>
+            <h3>ML &amp; Deep Learning</h3>
             <ul class="tag-list">
-              <li>Time-series ML</li>
+              <li>PyTorch</li>
+              <li>JAX</li>
+              <li>scikit-learn</li>
+              <li>XGBoost</li>
+              <li>LightGBM</li>
+              <li>Hugging Face</li>
+            </ul>
+          </article>
+
+          <article class="surface-card stack-card">
+            <h3>Time Series &amp; Stats</h3>
+            <ul class="tag-list">
+              <li>statsmodels</li>
+              <li>arch (GARCH)</li>
+              <li>PyMC</li>
+              <li>sktime</li>
+              <li>SciPy</li>
+              <li>Bayesian inference</li>
+            </ul>
+          </article>
+
+          <article class="surface-card stack-card">
+            <h3>Quant &amp; Markets</h3>
+            <ul class="tag-list">
               <li>Backtesting</li>
-              <li>Feature engineering</li>
+              <li>Factor models</li>
+              <li>Portfolio opt. (cvxpy)</li>
+              <li>VaR / CVaR</li>
+              <li>Microstructure</li>
+              <li>QuantLib</li>
             </ul>
           </article>
 
           <article class="surface-card stack-card">
-            <h3>AI Agents</h3>
+            <h3>Data Engineering</h3>
             <ul class="tag-list">
-              <li>LLM agents</li>
-              <li>Tool use</li>
-              <li>Automation</li>
+              <li>NumPy</li>
+              <li>pandas</li>
+              <li>Polars</li>
+              <li>DuckDB</li>
+              <li>Arrow / Parquet</li>
+              <li>kdb+/q</li>
+            </ul>
+          </article>
+
+          <article class="surface-card stack-card">
+            <h3>MLOps, HPC &amp; LLMs</h3>
+            <ul class="tag-list">
+              <li>Docker</li>
+              <li>Linux</li>
+              <li>CUDA</li>
+              <li>Slurm</li>
+              <li>Ray</li>
+              <li>MLflow</li>
+              <li>W&amp;B</li>
+              <li>llama.cpp</li>
+              <li>Ollama</li>
+              <li>vLLM</li>
+              <li>RAG</li>
+              <li>MCP</li>
             </ul>
           </article>
         </div>
@@ -439,12 +502,12 @@
 
           <div class="surface-card stat-card">
             <p class="stat-value">Models</p>
-            <p class="stat-label">Machine learning for time series, judged by honest out-of-sample performance.</p>
+            <p class="stat-label">Machine learning research for time series, judged by honest out-of-sample results.</p>
           </div>
 
           <div class="surface-card stat-card">
-            <p class="stat-value">Agents</p>
-            <p class="stat-label">LLM-driven tooling that turns research ideas into reproducible experiments.</p>
+            <p class="stat-value">Systems</p>
+            <p class="stat-label">Local-first AI tools: terminals and assistants that respect your machine.</p>
           </div>
         </div>
 

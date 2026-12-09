@@ -285,7 +285,7 @@
      6. Headline Typing Effect (decorative; the real text stays for readers)
      ======================================================================== */
   var typeTarget = document.querySelector(".type-target");
-  var PHRASES = ["Quant ML Researcher", "Rust \u00d7 Python builder", "Research-agent tinkerer"];
+  var PHRASES = ["PhD student in Machine Learning", "Quant ML Researcher", "Building Yoru & Shikigami"];
 
   function motionAllowed() {
     return !reducedMotionMedia.matches && root.dataset.motion !== "paused";
