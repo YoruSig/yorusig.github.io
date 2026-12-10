@@ -662,6 +662,8 @@
   var termInput = document.getElementById("term-input");
   var termChips = document.querySelectorAll("[data-term-cmd]");
   var openInquiryModal = null;
+  var getActiveHaiku = null;
+  var advanceHaiku = null;
 
   function appendTermLine(text, cls) {
     if (!termOutput) return;
@@ -689,6 +691,7 @@
       appendTermLine("  yoru sim --gan     — conceptual WGAN-GP market-regime preview");
       appendTermLine("  shikigami recall   — local cognitive memory graph lookup");
       appendTermLine("  stack --quant      — core languages, ML, quant & local-AI stack");
+      appendTermLine("  haiku [next]       — today's 5-7-5 Kaizen self-improvement haiku");
       appendTermLine("  theme <name>       — switch live page theme (yoru, sakura, neon, kurenai, matcha, washi, aizome, fuji, sumie)");
       appendTermLine("  contact            — open the Start a Conversation composer");
       appendTermLine("  clear              — clear terminal output");
@@ -725,6 +728,16 @@
     }
     if (lower === "themes") {
       appendTermLine("Themes: " + Object.keys(PALETTES).join(", "), "term-accent");
+      return;
+    }
+    if (lower === "haiku" || lower === "haiku next") {
+      if (lower === "haiku next" && typeof advanceHaiku === "function") advanceHaiku();
+      var hk = typeof getActiveHaiku === "function" ? getActiveHaiku() : null;
+      if (hk) {
+        appendTermLine("[Kaizen 5-7-5 · " + hk.poet + "] " + hk.jp.join(" / "), "term-accent");
+        appendTermLine("  " + hk.en.join(" "));
+        appendTermLine("  (" + hk.romaji + ")", "term-dim");
+      }
       return;
     }
     if (lower.indexOf("theme ") === 0) {
@@ -1249,6 +1262,12 @@
       { label: "Toggle Ambient Motion", group: "Action", keys: "motion pause play reduce", run: function () {
         if (motionToggle) motionToggle.click();
         announceStatus(cmdStatus, root.dataset.motion === "paused" ? "Motion paused" : "Motion playing");
+      } },
+      { label: "Next Kaizen Haiku (句)", group: "Action", keys: "haiku kaizen verse self improvement poem", run: function () {
+        if (typeof advanceHaiku === "function") advanceHaiku();
+        cmdDialog.close();
+        var el = document.getElementById("kaizen-haiku");
+        if (el && typeof el.scrollIntoView === "function") el.scrollIntoView({ behavior: "smooth", block: "center" });
       } }
     ];
 
@@ -1361,5 +1380,88 @@
       });
     }
     renderCmdList();
+  }
+
+  /* ========================================================================
+     15. Daily Kaizen Haiku (UTC-synced with YoruSig/data/haiku.json)
+     ======================================================================== */
+  var KAIZEN_HAIKU = [
+    { jp: ["昨日より", "己を超えて", "昇る月"], romaji: "kinou yori / onore wo koete / noboru tsuki", en: ["Past yesterday's self,", "rising beyond who I was —", "higher climbs the moon."], poet: "Yoru · 改善" },
+    { jp: ["夜ごと研ぐ", "技は静かに", "刃を澄ます"], romaji: "yogoto togu / waza wa shizuka ni / ha wo sumasu", en: ["Honed night after night,", "quiet craft begins to gleam —", "the blade grows clearer."], poet: "Yoru · 改善" },
+    { jp: ["一歩ずつ", "まだ見ぬ高み", "夜明け前"], romaji: "ippo zutsu / mada minu takami / yoake mae", en: ["Step by steady step", "toward heights unseen before —", "just before the dawn."], poet: "Yoru · 改善" },
+    { jp: ["満ち足らず", "さらに磨きて", "玉となる"], romaji: "michitarazu / sara ni migakite / tama to naru", en: ["Never quite content,", "polishing the stone once more", "until it turns to jade."], poet: "Yoru · 改善" },
+    { jp: ["転びても", "霧を払いて", "道拓く"], romaji: "korobitemo / kiri wo haraite / michi hiraku", en: ["Even when I fall,", "I sweep the mist from my eyes", "and carve a new road."], poet: "Yoru · 改善" },
+    { jp: ["澄む水に", "雑念落ちて", "星映る"], romaji: "sumu mizu ni / zatsunen ochite / hoshi utsuru", en: ["In clear, steady water", "all the noise sinks to the floor —", "only stars remain."], poet: "Yoru · 改善" },
+    { jp: ["ひと雫", "重ねし日々が", "岩穿つ"], romaji: "hito shizuku / kasaneshi hibi ga / iwa ugatsu", en: ["One small drop each day —", "all the quiet days stacked up", "carve right through the stone."], poet: "Yoru · 改善" },
+    { jp: ["峰越えて", "なお高き空", "風涼し"], romaji: "mine koete / nao takaki sora / kaze suzushi", en: ["Past one mountain ridge,", "a still higher sky opens —", "cool wind on my face."], poet: "Yoru · 改善" },
+    { jp: ["削ぎ落とし", "残る一筋", "冴ゆる道"], romaji: "sogiotoshi / nokoru hitosuji / sayuru michi", en: ["Paring back the excess,", "just a single line remains —", "sharp, lucid, and true."], poet: "Yoru · 改善" },
+    { jp: ["雪折れず", "しなやかに立つ", "青竹よ"], romaji: "yuki orezu / shinayaka ni tatsu / aotake yo", en: ["Unbroken by snow,", "bending lightly with the storm —", "green bamboo stands tall."], poet: "Yoru · 改善" },
+    { jp: ["冬の根は", "人知れず伸び", "春を待つ"], romaji: "fuyu no ne wa / hitoshirezu nobi / haru wo matsu", en: ["Unseen in the frost,", "roots push deeper through the dark,", "readying for spring."], poet: "Yoru · 改善" },
+    { jp: ["向かい風", "翼を鍛え", "雲の上"], romaji: "mukai kaze / tsubasa wo kitae / kumo no ue", en: ["Into the headwind,", "forging stronger wings to climb", "above every cloud."], poet: "Yoru · 改善" },
+    { jp: ["火にくべて", "打つほど強き", "鋼かな"], romaji: "hi ni kubete / utsu hodo tsuyoki / hagane kana", en: ["Held inside the forge,", "every strike makes it more true —", "tempered into steel."], poet: "Yoru · 改善" },
+    { jp: ["闇深し", "ならば自ら", "灯を掲ぐ"], romaji: "yami fukashi / naraba mizukara / hi wo kakagu", en: ["If the night runs deep,", "then I become my own flame", "and lift the lantern."], poet: "Yoru · 改善" },
+    { jp: ["問いひとつ", "世界をひらく", "朝の窓"], romaji: "toi hitotsu / sekai wo hiraku / asa no mado", en: ["One sharper question", "throws the whole horizon wide —", "morning at the glass."], poet: "Yoru · 改善" },
+    { jp: ["急がずに", "されど止まらず", "川は海"], romaji: "isogazu ni / saredo tomarazu / kawa wa umi", en: ["Never in a rush,", "yet never coming to a halt —", "the stream finds the sea."], poet: "Yoru · 改善" },
+    { jp: ["墨をする", "昨日より濃く", "書く未来"], romaji: "sumi wo suru / kinou yori koku / kaku mirai", en: ["Grinding fresh dark ink,", "deeper than yesterday's stroke —", "writing what comes next."], poet: "Yoru · 改善" },
+    { jp: ["頂きに", "立ちて見上ぐる", "次の星"], romaji: "itadaki ni / tachite miaguru / tsugi no hoshi", en: ["Reaching one summit,", "I stand and lift my eyes up", "to the next bright star."], poet: "Yoru · 改善" },
+    { jp: ["初志抱き", "今日を新たに", "筆を執る"], romaji: "shoshi idaki / kyou wo arata ni / fude wo toru", en: ["Holding first intent,", "I begin today anew", "and lift up the brush."], poet: "Yoru · 改善" },
+    { jp: ["明日の我", "今日の限界", "笑い越ゆ"], romaji: "asu no ware / kyou no genkai / warai koyu", en: ["Tomorrow's own self", "smiles at today's horizon", "and steps right past it."], poet: "Yoru · 改善" }
+  ];
+
+  var haikuJpEl = document.getElementById("haiku-jp");
+  var haikuEnEl = document.getElementById("haiku-en");
+  var haikuRomajiEl = document.getElementById("haiku-romaji");
+  var haikuPoetEl = document.getElementById("haiku-poet");
+  var haikuCounterEl = document.getElementById("haiku-counter");
+  var haikuNextBtn = document.getElementById("haiku-next");
+
+  function utcDayOrdinal(dateObj) {
+    var days = Math.floor(Date.UTC(dateObj.getUTCFullYear(), dateObj.getUTCMonth(), dateObj.getUTCDate()) / 86400000);
+    return 719163 + days;
+  }
+
+  var haikuIdx = utcDayOrdinal(new Date()) % KAIZEN_HAIKU.length;
+
+  function renderHaiku(idx) {
+    var item = KAIZEN_HAIKU[idx];
+    if (!item) return;
+    if (haikuJpEl) {
+      haikuJpEl.textContent = "";
+      item.jp.forEach(function (line) {
+        var span = document.createElement("span");
+        span.textContent = line;
+        haikuJpEl.appendChild(span);
+      });
+    }
+    if (haikuEnEl) {
+      haikuEnEl.textContent = "";
+      item.en.forEach(function (line) {
+        var span = document.createElement("span");
+        span.textContent = line;
+        haikuEnEl.appendChild(span);
+      });
+    }
+    if (haikuRomajiEl) haikuRomajiEl.textContent = item.romaji;
+    if (haikuPoetEl) haikuPoetEl.textContent = "— " + item.poet;
+    if (haikuCounterEl) {
+      var n = String(idx + 1).padStart(2, "0");
+      haikuCounterEl.textContent = n + " / " + KAIZEN_HAIKU.length;
+    }
+  }
+
+  getActiveHaiku = function () {
+    return KAIZEN_HAIKU[haikuIdx];
+  };
+
+  advanceHaiku = function () {
+    haikuIdx = (haikuIdx + 1) % KAIZEN_HAIKU.length;
+    renderHaiku(haikuIdx);
+  };
+
+  if (haikuJpEl && haikuEnEl) {
+    renderHaiku(haikuIdx);
+    if (haikuNextBtn) {
+      haikuNextBtn.addEventListener("click", advanceHaiku);
+    }
   }
 })();

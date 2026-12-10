@@ -3522,3 +3522,171 @@ dialog::backdrop {
     outline: 2px solid Highlight;
   }
 }
+
+/* ==========================================================================
+   Daily Kaizen Haiku Card (句 · 日々精進)
+   ========================================================================== */
+.haiku-card {
+  margin: 1.6rem 0 0;
+  padding: 1.75rem 2rem;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 2.25rem;
+}
+
+.haiku-jp-wrap {
+  display: flex;
+  justify-content: center;
+  padding-inline-end: 2.25rem;
+  border-inline-end: 1px solid var(--border-hairline);
+}
+
+.haiku-jp {
+  writing-mode: vertical-rl;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.32rem, 2.2vw, 1.72rem);
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  line-height: 1.85;
+  color: var(--text-primary);
+}
+
+.haiku-body {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.haiku-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.haiku-kicker {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--accent-secondary);
+}
+
+.haiku-seal {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 1.65rem;
+  block-size: 1.65rem;
+  border-radius: 4px;
+  border: 1.5px solid var(--accent-primary);
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--accent-primary);
+}
+
+.haiku-counter {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--text-secondary);
+}
+
+.haiku-en {
+  margin: 0.25rem 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.18rem, 2vw, 1.5rem);
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--text-primary);
+}
+
+.haiku-en span {
+  display: block;
+}
+
+.haiku-romaji {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.haiku-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-block-start: 0.25rem;
+}
+
+.haiku-poet {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--accent-primary);
+}
+
+.haiku-next {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-block-size: 2.5rem;
+  padding: 0.35rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.haiku-next:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+@media (max-width: 44rem) {
+  .haiku-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    padding: 1.35rem;
+  }
+
+  .haiku-jp-wrap {
+    padding-inline-end: 0;
+    padding-block-end: 1.1rem;
+    border-inline-end: 0;
+    border-block-end: 1px solid var(--border-hairline);
+  }
+
+  .haiku-jp {
+    writing-mode: horizontal-tb;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.3rem 0.85rem;
+    letter-spacing: 0.1em;
+    line-height: 1.5;
+  }
+}
+
+@media (forced-colors: active) {
+  .haiku-card,
+  .haiku-next {
+    border: 1px solid CanvasText;
+  }
+}
