@@ -28,6 +28,7 @@
   var themeLabel = themeToggle ? themeToggle.querySelector(".theme-label") : null;
   var picker = document.getElementById("theme-picker");
   var paletteInputs = picker ? picker.querySelectorAll('input[name="palette"]') : [];
+  var quickSealBtns = document.querySelectorAll("[data-quick-palette]");
   var colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
   var themeColorMeta = document.querySelector('meta[name="theme-color"]');
   var supportsPopover = typeof HTMLElement !== "undefined" &&
@@ -66,6 +67,11 @@
     Array.prototype.forEach.call(paletteInputs, function (input) {
       input.checked = input.value === name;
     });
+    Array.prototype.forEach.call(quickSealBtns, function (btn) {
+      var active = btn.getAttribute("data-quick-palette") === name;
+      btn.setAttribute("aria-pressed", String(active));
+      btn.classList.toggle("is-active", active);
+    });
   }
 
   function applyPalette(name, persist) {
@@ -86,6 +92,13 @@
   Array.prototype.forEach.call(paletteInputs, function (input) {
     input.addEventListener("change", function () {
       if (input.checked) applyPalette(input.value, true);
+    });
+  });
+
+  Array.prototype.forEach.call(quickSealBtns, function (btn) {
+    btn.addEventListener("click", function () {
+      var target = btn.getAttribute("data-quick-palette");
+      if (target) applyPalette(target, true);
     });
   });
 
@@ -373,15 +386,26 @@
   }
 
   /* ========================================================================
-     8. Japanese Cinema Atmosphere Canvas (bokeh orbs, sakura petals, soft rain)
+     8. Japanese Painted Nature & Pond-Ripple Canvas
+        (notched sakura petals, 7-point momiji maple leaves, sumi-e ink mist,
+        and concentric temple-pond water ripples)
      ======================================================================== */
   var cinemaCanvas = document.getElementById("cinema-canvas");
-  var cinemaColors = { accent1: "#F48FB1", accent2: "#38BDF8", petal: "rgba(244,143,177,0.5)", dark: true };
+  var cinemaColors = {
+    accent1: "#F48FB1",
+    accent2: "#38BDF8",
+    petal: "rgba(244,143,177,0.5)",
+    seal: "#E5484D",
+    ink: "#E2E8F0",
+    dark: true
+  };
   var refreshCinemaPalette = function () {
     var cs = window.getComputedStyle(root);
     cinemaColors.accent1 = cs.getPropertyValue("--accent-primary").trim() || "#F48FB1";
     cinemaColors.accent2 = cs.getPropertyValue("--accent-secondary").trim() || "#38BDF8";
     cinemaColors.petal = cs.getPropertyValue("--petal-color").trim() || "rgba(244,143,177,0.45)";
+    cinemaColors.seal = cs.getPropertyValue("--seal-bg").trim() || "#E5484D";
+    cinemaColors.ink = cs.getPropertyValue("--text-primary").trim() || "#E2E8F0";
     cinemaColors.dark = root.dataset.theme !== "light";
   };
 
@@ -397,6 +421,7 @@
       var smoothX = 0;
       var smoothY = 0;
       var rafId = null;
+      var frameTick = 0;
 
       var resizeCanvas = function () {
         dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -415,49 +440,131 @@
       };
 
       var particles = [];
+      var ripples = [];
+
+      var spawnRipple = function (x, y, maxR, tone) {
+        if (!motionAllowed()) return;
+        if (ripples.length > 10) ripples.shift();
+        ripples.push({
+          x: x,
+          y: y,
+          r: 4,
+          maxR: maxR || (58 + rand() * 38),
+          alpha: 0.42,
+          tone: tone === 1 ? 1 : 0
+        });
+      };
+
+      var drawSakuraPetal = function (c, size) {
+        // Authentic notched sakura petal silhouette with delicate central crease
+        c.beginPath();
+        c.moveTo(0, size);
+        c.bezierCurveTo(-size * 0.95, size * 0.45, -size * 0.85, -size * 0.65, -size * 0.24, -size * 0.96);
+        c.lineTo(0, -size * 0.64);
+        c.lineTo(size * 0.24, -size * 0.96);
+        c.bezierCurveTo(size * 0.85, -size * 0.65, size * 0.95, size * 0.45, 0, size);
+        c.closePath();
+        c.fill();
+        c.save();
+        c.globalAlpha *= 0.45;
+        c.strokeStyle = cinemaColors.dark ? "#FFF5F7" : cinemaColors.accent1;
+        c.lineWidth = 0.65;
+        c.beginPath();
+        c.moveTo(0, size * 0.72);
+        c.lineTo(0, -size * 0.45);
+        c.stroke();
+        c.restore();
+      };
+
+      var drawMomijiLeaf = function (c, size) {
+        // Graceful 5-to-7-lobed Japanese maple leaf (momiji)
+        var lobes = [
+          { ang: -1.18, len: 0.68 },
+          { ang: -0.62, len: 0.94 },
+          { ang: 0, len: 1.15 },
+          { ang: 0.62, len: 0.94 },
+          { ang: 1.18, len: 0.68 }
+        ];
+        c.beginPath();
+        c.moveTo(0, size * 0.36);
+        for (var j = 0; j < lobes.length; j += 1) {
+          var lb = lobes[j];
+          var tipX = Math.sin(lb.ang) * size * lb.len;
+          var tipY = -Math.cos(lb.ang) * size * lb.len;
+          var midLeftX = Math.sin(lb.ang - 0.22) * size * lb.len * 0.54;
+          var midLeftY = -Math.cos(lb.ang - 0.22) * size * lb.len * 0.54;
+          var midRightX = Math.sin(lb.ang + 0.22) * size * lb.len * 0.54;
+          var midRightY = -Math.cos(lb.ang + 0.22) * size * lb.len * 0.54;
+          c.quadraticCurveTo(midLeftX, midLeftY, tipX, tipY);
+          c.quadraticCurveTo(midRightX, midRightY, Math.sin(lb.ang + 0.3) * size * 0.26, -Math.cos(lb.ang + 0.3) * size * 0.26);
+        }
+        c.closePath();
+        c.fill();
+        // Delicate stem
+        c.strokeStyle = c.fillStyle;
+        c.lineWidth = Math.max(0.8, size * 0.08);
+        c.beginPath();
+        c.moveTo(0, size * 0.3);
+        c.quadraticCurveTo(size * 0.12, size * 0.75, size * 0.22, size * 1.02);
+        c.stroke();
+      };
+
       var initParticles = function () {
         particles = [];
         var i;
-        // Soft cinema bokeh orbs
-        for (i = 0; i < 10; i += 1) {
+        var spanW = Math.max(width, 1280);
+        var spanH = Math.max(height, 800);
+
+        // 1. Sumi-e ink-wash mist clouds
+        for (i = 0; i < 7; i += 1) {
           particles.push({
-            kind: "bokeh",
-            x: rand() * Math.max(width, 1280),
-            y: rand() * Math.max(height, 800),
-            r: 18 + rand() * 44,
-            vx: (rand() - 0.5) * 0.18,
-            vy: -0.08 - rand() * 0.16,
-            depth: 0.4 + rand() * 0.8,
-            tone: i % 2,
-            alpha: 0.04 + rand() * 0.06
+            kind: "mist",
+            x: rand() * spanW,
+            y: rand() * spanH,
+            rx: 90 + rand() * 140,
+            ry: 38 + rand() * 54,
+            vx: -0.14 - rand() * 0.16,
+            vy: (rand() - 0.5) * 0.05,
+            depth: 0.25 + rand() * 0.4,
+            tone: i % 3,
+            alpha: 0.032 + rand() * 0.036
           });
         }
-        // Drifting sakura petals
-        for (i = 0; i < 14; i += 1) {
+        // 2. Drifting notched sakura petals with 3D flutter
+        for (i = 0; i < 18; i += 1) {
           particles.push({
             kind: "petal",
-            x: rand() * Math.max(width, 1280),
-            y: rand() * Math.max(height, 800),
-            r: 4 + rand() * 4.5,
-            vx: -0.35 - rand() * 0.55,
-            vy: 0.35 + rand() * 0.55,
+            x: rand() * spanW,
+            y: rand() * spanH,
+            r: 5.2 + rand() * 5.2,
+            vx: -0.32 - rand() * 0.52,
+            vy: 0.36 + rand() * 0.52,
             rot: rand() * Math.PI * 2,
-            vrot: (rand() - 0.5) * 0.02,
-            depth: 0.6 + rand() * 0.9,
-            alpha: 0.35 + rand() * 0.35
+            vrot: (rand() - 0.5) * 0.022,
+            phase: rand() * Math.PI * 2,
+            flip: rand() * Math.PI * 2,
+            vflip: 0.018 + rand() * 0.024,
+            depth: 0.55 + rand() * 0.9,
+            alpha: 0.42 + rand() * 0.36
           });
         }
-        // Subtle diagonal Neo-Tokyo moonlight streaks (dark themes only)
-        for (i = 0; i < 12; i += 1) {
+        // 3. Drifting Japanese maple (momiji) leaves
+        for (i = 0; i < 6; i += 1) {
           particles.push({
-            kind: "rain",
-            x: rand() * Math.max(width, 1280),
-            y: rand() * Math.max(height, 800),
-            len: 26 + rand() * 38,
-            vx: -0.45,
-            vy: 2.2 + rand() * 1.8,
-            depth: 0.3 + rand() * 0.5,
-            alpha: 0.07 + rand() * 0.08
+            kind: "leaf",
+            x: rand() * spanW,
+            y: rand() * spanH,
+            r: 7.5 + rand() * 5.5,
+            vx: -0.22 - rand() * 0.34,
+            vy: 0.26 + rand() * 0.36,
+            rot: rand() * Math.PI * 2,
+            vrot: (rand() - 0.5) * 0.014,
+            phase: rand() * Math.PI * 2,
+            flip: rand() * Math.PI * 2,
+            vflip: 0.012 + rand() * 0.018,
+            depth: 0.45 + rand() * 0.75,
+            tone: i % 2,
+            alpha: 0.34 + rand() * 0.28
           });
         }
       };
@@ -478,56 +585,114 @@
         );
       }
 
+      // Quiet temple-pond ripple when clicking open canvas area
+      document.addEventListener(
+        "pointerdown",
+        function (ev) {
+          if (!motionAllowed()) return;
+          if (ev.target && ev.target.closest && ev.target.closest("a, button, input, textarea, select, dialog, summary, [role='tab']")) {
+            return;
+          }
+          spawnRipple(ev.clientX, ev.clientY, 68 + rand() * 34, 0);
+        },
+        { passive: true }
+      );
+
       var drawFrame = function () {
         rafId = null;
         if (!motionAllowed() || document.hidden) {
           ctx.clearRect(0, 0, width, height);
           return;
         }
+        frameTick += 1;
         ctx.clearRect(0, 0, width, height);
         smoothX += (mouseNormX * 16 - smoothX) * 0.04;
         smoothY += (mouseNormY * 12 - smoothY) * 0.04;
 
+        // Gentle periodic water-drop ripple near lower half of viewport
+        if (frameTick % 260 === 90) {
+          spawnRipple(width * (0.18 + rand() * 0.64), height * (0.62 + rand() * 0.3), 54 + rand() * 36, frameTick % 2);
+        }
+
+        // Render expanding temple-pond water ripples (elliptical perspective)
+        for (var rIdx = ripples.length - 1; rIdx >= 0; rIdx -= 1) {
+          var rp = ripples[rIdx];
+          rp.r += 0.65;
+          var prog = rp.r / rp.maxR;
+          if (prog >= 1) {
+            ripples.splice(rIdx, 1);
+            continue;
+          }
+          var fade = (1 - prog) * (1 - prog) * rp.alpha;
+          ctx.save();
+          ctx.translate(rp.x, rp.y);
+          ctx.scale(1, 0.42);
+          ctx.strokeStyle = rp.tone === 0 ? cinemaColors.accent2 : cinemaColors.accent1;
+          ctx.globalAlpha = cinemaColors.dark ? fade : fade * 0.85;
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.arc(0, 0, rp.r, 0, Math.PI * 2);
+          ctx.stroke();
+          if (rp.r > 12) {
+            ctx.globalAlpha = (cinemaColors.dark ? fade : fade * 0.85) * 0.55;
+            ctx.lineWidth = 0.9;
+            ctx.beginPath();
+            ctx.arc(0, 0, rp.r * 0.62, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+
         for (var i = 0; i < particles.length; i += 1) {
           var pt = particles[i];
-          pt.x += pt.vx;
+          var sway = pt.kind === "mist" ? 0 : Math.sin(frameTick * 0.015 + pt.phase) * 0.36;
+          pt.x += pt.vx + sway;
           pt.y += pt.vy;
-          if (pt.x < -80) pt.x = width + 60;
-          if (pt.x > width + 80) pt.x = -60;
-          if (pt.y < -80) pt.y = height + 60;
-          if (pt.y > height + 80) pt.y = -60;
+          if (pt.x < -180) pt.x = width + 140;
+          if (pt.x > width + 180) pt.x = -140;
+          if (pt.y < -120) pt.y = height + 90;
+          if (pt.y > height + 120) pt.y = -90;
 
           var px = pt.x + smoothX * pt.depth;
           var py = pt.y + smoothY * pt.depth;
 
-          if (pt.kind === "bokeh") {
+          if (pt.kind === "mist") {
             ctx.save();
-            ctx.globalAlpha = cinemaColors.dark ? pt.alpha : pt.alpha * 0.65;
-            ctx.fillStyle = pt.tone === 0 ? cinemaColors.accent1 : cinemaColors.accent2;
+            ctx.translate(px, py);
+            ctx.scale(1, pt.ry / pt.rx);
+            var grad = ctx.createRadialGradient(0, 0, 2, 0, 0, pt.rx);
+            var mistCol = pt.tone === 0 ? cinemaColors.accent1 : (pt.tone === 1 ? cinemaColors.accent2 : cinemaColors.ink);
+            grad.addColorStop(0, mistCol);
+            grad.addColorStop(1, "rgba(0,0,0,0)");
+            ctx.globalAlpha = cinemaColors.dark ? pt.alpha : pt.alpha * 0.85;
+            ctx.fillStyle = grad;
             ctx.beginPath();
-            ctx.arc(px, py, pt.r, 0, Math.PI * 2);
+            ctx.arc(0, 0, pt.rx, 0, Math.PI * 2);
             ctx.fill();
             ctx.restore();
           } else if (pt.kind === "petal") {
             pt.rot += pt.vrot;
+            pt.flip += pt.vflip;
+            var tiltScale = 0.42 + Math.abs(Math.cos(pt.flip)) * 0.58;
             ctx.save();
             ctx.translate(px, py);
             ctx.rotate(pt.rot);
-            ctx.globalAlpha = cinemaColors.dark ? pt.alpha : pt.alpha * 0.7;
+            ctx.scale(1, tiltScale);
+            ctx.globalAlpha = cinemaColors.dark ? pt.alpha : pt.alpha * 0.78;
             ctx.fillStyle = cinemaColors.petal;
-            ctx.beginPath();
-            ctx.ellipse(0, 0, pt.r, pt.r * 0.56, 0, 0, Math.PI * 2);
-            ctx.fill();
+            drawSakuraPetal(ctx, pt.r);
             ctx.restore();
-          } else if (pt.kind === "rain" && cinemaColors.dark) {
+          } else if (pt.kind === "leaf") {
+            pt.rot += pt.vrot;
+            pt.flip += pt.vflip;
+            var leafTilt = 0.5 + Math.abs(Math.cos(pt.flip)) * 0.5;
             ctx.save();
-            ctx.globalAlpha = pt.alpha;
-            ctx.strokeStyle = cinemaColors.accent2;
-            ctx.lineWidth = 1;
-            ctx.beginPath();
-            ctx.moveTo(px, py);
-            ctx.lineTo(px + pt.vx * 6, py + pt.len);
-            ctx.stroke();
+            ctx.translate(px, py);
+            ctx.rotate(pt.rot);
+            ctx.scale(leafTilt, 1);
+            ctx.globalAlpha = cinemaColors.dark ? pt.alpha : pt.alpha * 0.72;
+            ctx.fillStyle = pt.tone === 0 ? cinemaColors.seal : cinemaColors.accent1;
+            drawMomijiLeaf(ctx, pt.r);
             ctx.restore();
           }
         }
@@ -542,6 +707,7 @@
             window.cancelAnimationFrame(rafId);
             rafId = null;
           }
+          ripples = [];
           ctx.clearRect(0, 0, width, height);
         }
       };
@@ -1667,7 +1833,9 @@
       { label: "Print / Save One-Page PDF Dossier", group: "Action", keys: "print pdf cv resume export", run: function () { cmdDialog.close(); window.setTimeout(function () { window.print(); }, 120); } },
       { label: "Launch Interactive Live Lab", group: "Jump", keys: "lab terminal gan shikigami demo", run: function () { cmdDialog.close(); window.location.hash = "#lab"; } },
       { label: "Jump to Flagship: Yoru & Shikigami", group: "Jump", keys: "projects flagship yoru shikigami", run: function () { cmdDialog.close(); window.location.hash = "#projects"; } },
+      { label: "Jump to Research Workshop (GANs & Cognition)", group: "Jump", keys: "workshop research gan cognitive models", run: function () { cmdDialog.close(); window.location.hash = "#workshop"; } },
       { label: "Jump to Opportunities & Edge", group: "Jump", keys: "opportunities hire work roles quant", run: function () { cmdDialog.close(); window.location.hash = "#opportunities"; } },
+      { label: "Jump to What I'm Doing Now (今)", group: "Jump", keys: "now current studying mood status", run: function () { cmdDialog.close(); window.location.hash = "#now"; } },
       { label: "Jump to Technical Stack", group: "Jump", keys: "stack skills python rust pytorch", run: function () { cmdDialog.close(); window.location.hash = "#stack"; } },
       { label: "Copy Portfolio URL (yorusig.github.io)", group: "Copy", keys: "copy url share link", run: function () {
         writeClipboard("https://yorusig.github.io").then(function () { announceStatus(cmdStatus, "Copied URL"); }, function () { announceStatus(cmdStatus, "Copy failed"); });

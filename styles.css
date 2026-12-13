@@ -1956,7 +1956,7 @@ body::before {
     :root:not([data-motion="paused"]) .section:not(.hero) :is(.section-header, .surface-card, .workshop-intro) {
       animation: rise-in linear both;
       animation-timeline: view();
-      animation-range: entry 0% entry 70%;
+      animation-range: entry 0% cover 22%;
     }
 
     :root:not([data-motion="paused"]) .section-title::after {
@@ -4031,7 +4031,10 @@ dialog::backdrop {
   }
 
   .opp-meta,
-  .now-updated {
+  .now-updated,
+  .hero-scenery,
+  .theme-seal-section,
+  .ink-divider {
     display: none !important;
   }
 
@@ -4212,7 +4215,373 @@ dialog::backdrop {
 @media (forced-colors: active) {
   .opp-kanji,
   .now-card,
-  .now-seal {
+  .now-seal,
+  .quick-seal {
     border: 1px solid CanvasText;
+  }
+
+  .quick-seal[aria-pressed="true"] {
+    outline: 2px solid Highlight;
+  }
+}
+
+/* ==========================================================================
+   Japanese Painted Art Layer: Sakura Branch, Sumi-e Ink, Leaves & Water Mirror
+   ========================================================================== */
+.hero {
+  overflow: hidden;
+  padding-block-end: clamp(3.5rem, 6vw, 5.25rem);
+}
+
+.hero-scenery {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.hero > .container {
+  position: relative;
+  z-index: 2;
+}
+
+/* Overhanging painted Sakura branch (upper right) */
+.hero-branch {
+  position: absolute;
+  inset-block-start: -0.5rem;
+  inset-inline-end: -2rem;
+  inline-size: min(42rem, 68vw);
+  block-size: auto;
+  opacity: 0.72;
+  transform-origin: top right;
+}
+
+:root[data-theme="light"] .hero-branch {
+  opacity: 0.85;
+}
+
+.branch-wood {
+  fill: var(--text-secondary);
+  fill-opacity: 0.42;
+}
+
+:root[data-theme="light"] .branch-wood {
+  fill: var(--text-primary);
+  fill-opacity: 0.32;
+}
+
+.branch-blossoms path {
+  fill: var(--petal-color);
+  fill-opacity: 0.84;
+}
+
+.branch-blossoms .blossom-core {
+  fill: var(--accent-secondary);
+  fill-opacity: 0.85;
+}
+
+/* Full-width painted Sumi-e mountain horizon & shimmering lake mirror */
+.hero-lake {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  inline-size: 100%;
+  block-size: clamp(9rem, 17vw, 14.5rem);
+  display: block;
+}
+
+.lake-ridge-far {
+  fill: var(--accent-secondary);
+  fill-opacity: 0.09;
+}
+
+.lake-ridge-near {
+  fill: var(--text-primary);
+  fill-opacity: 0.08;
+}
+
+:root[data-theme="dark"] .lake-ridge-near {
+  fill: var(--accent-secondary);
+  fill-opacity: 0.14;
+}
+
+.lake-shore {
+  stroke: var(--accent-secondary);
+  stroke-opacity: 0.34;
+  stroke-width: 1.25;
+}
+
+.lake-mirror {
+  fill: var(--accent-primary);
+  fill-opacity: 0.075;
+}
+
+.lake-shimmer .water-ripple-bar {
+  fill: var(--accent-secondary);
+  fill-opacity: 0.34;
+}
+
+.lake-shimmer .wb2 {
+  fill: var(--accent-primary);
+  fill-opacity: 0.28;
+}
+
+/* Upgraded Kakemono Hanging-Scroll Emblem (Sakura bough + mirrored Torii lake) */
+.em-scroll-branch {
+  fill: var(--text-secondary);
+  fill-opacity: 0.65;
+}
+
+.em-scroll-blossoms {
+  fill: var(--petal-color);
+  fill-opacity: 0.92;
+}
+
+.em-fuji-far {
+  fill: var(--accent-secondary);
+  fill-opacity: 0.12;
+}
+
+.em-mist {
+  fill: var(--bg-surface);
+  fill-opacity: 0.45;
+}
+
+.em-water-top {
+  stop-color: var(--accent-secondary);
+  stop-opacity: 0.14;
+}
+
+.em-water-bot {
+  stop-color: var(--bg-canvas);
+  stop-opacity: 0.04;
+}
+
+.em-shoreline {
+  stroke: var(--accent-secondary);
+  stroke-opacity: 0.55;
+  stroke-width: 1.4;
+}
+
+.em-moon-mirror {
+  fill: var(--accent-secondary);
+  fill-opacity: 0.16;
+}
+
+.em-fuji-mirror {
+  fill: var(--accent-secondary);
+  fill-opacity: 0.11;
+}
+
+.em-torii-mirror {
+  fill: var(--seal-bg);
+  fill-opacity: 0.36;
+}
+
+.em-momiji {
+  fill: var(--seal-bg);
+  fill-opacity: 0.9;
+}
+
+/* Gentle painted motion (branch sway + lake shimmer — respects reduced motion & pause) */
+@keyframes bough-sway {
+  0%, 100% {
+    transform: rotate(0deg) translateY(0);
+  }
+  50% {
+    transform: rotate(-1.4deg) translateY(4px);
+  }
+}
+
+@keyframes water-shimmer {
+  0%, 100% {
+    transform: translateX(0);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translateX(7px);
+    opacity: 0.85;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="paused"]) .hero-branch {
+    animation: bough-sway 11s ease-in-out infinite;
+  }
+
+  :root:not([data-motion="paused"]) .water-ripple-bar {
+    animation: water-shimmer 5.6s ease-in-out infinite;
+  }
+
+  :root:not([data-motion="paused"]) .water-ripple-bar.wb2 {
+    animation-duration: 7.2s;
+    animation-delay: -2.1s;
+    animation-direction: reverse;
+  }
+
+  :root:not([data-motion="paused"]) .water-ripple-bar.wb3 {
+    animation-duration: 6.4s;
+    animation-delay: -3.4s;
+  }
+}
+
+/* Clickable 9-Theme Japanese Hanko Seal Strip (matching github.com/YoruSig) */
+.theme-seal-section {
+  margin-block-start: clamp(2rem, 4vw, 3rem);
+  text-align: center;
+}
+
+.theme-seal-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+.quick-seal {
+  display: inline-grid;
+  justify-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.5rem 0.4rem;
+  min-inline-size: 4.35rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-hairline);
+  background-color: color-mix(in srgb, var(--bg-surface) 88%, transparent);
+  color: var(--text-primary);
+  font: inherit;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.quick-seal:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-secondary);
+}
+
+.quick-seal[aria-pressed="true"] {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 1px var(--accent-primary), var(--shadow-card);
+}
+
+.qs-box {
+  display: grid;
+  place-items: center;
+  inline-size: 2.55rem;
+  block-size: 2.55rem;
+  border-radius: 0.45rem;
+  background: linear-gradient(135deg, var(--sw-bg) 0 60%, var(--sw-accent) 60% 100%);
+  color: var(--sw-ink);
+  border: 2px solid var(--sw-accent);
+  box-shadow: inset 0 0 0 1.5px var(--sw-bg);
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.qs-name {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.quick-seal[aria-pressed="true"] .qs-name {
+  color: var(--accent-primary);
+}
+
+.theme-seal-caption {
+  margin: 0.7rem auto 0;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  max-inline-size: 44rem;
+}
+
+/* Painted Sumi-e Ink & Water-Reflection Section Dividers */
+.ink-divider {
+  position: relative;
+  z-index: 1;
+  block-size: clamp(4.2rem, 7vw, 6.2rem);
+  inline-size: 100%;
+  background: linear-gradient(
+    90deg,
+    var(--accent-secondary) 0%,
+    var(--accent-primary) 50%,
+    var(--accent-secondary) 100%
+  );
+  opacity: 0.62;
+  -webkit-mask: url("assets/ink-divider.svg") center / 100% 100% no-repeat;
+  mask: url("assets/ink-divider.svg") center / 100% 100% no-repeat;
+}
+
+:root[data-theme="light"] .ink-divider {
+  opacity: 0.5;
+}
+
+/* Sumi-e Enso Ink Wash & Overhanging Sakura Twig Flourishes on Signature Cards */
+.haiku-card,
+.now-card,
+.connect-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.haiku-card::after {
+  content: "";
+  position: absolute;
+  inset-block-start: -0.4rem;
+  inset-inline-end: -0.4rem;
+  inline-size: 14rem;
+  block-size: 9.5rem;
+  background-color: var(--petal-color);
+  opacity: 0.14;
+  pointer-events: none;
+  z-index: 0;
+  -webkit-mask: url("assets/sakura-twig.svg") top right / contain no-repeat;
+  mask: url("assets/sakura-twig.svg") top right / contain no-repeat;
+}
+
+.now-card::after,
+.connect-card::after {
+  content: "";
+  position: absolute;
+  inset-block-end: -1.5rem;
+  inset-inline-end: 1.5rem;
+  inline-size: 10.5rem;
+  block-size: 10.5rem;
+  background-color: var(--accent-primary);
+  opacity: 0.085;
+  pointer-events: none;
+  z-index: 0;
+  -webkit-mask: url("assets/ink-enso.svg") center / contain no-repeat;
+  mask: url("assets/ink-enso.svg") center / contain no-repeat;
+}
+
+/* Cinema viewfinder corner ticks on each Act container */
+.cinema-act > .container {
+  position: relative;
+}
+
+@media (max-width: 44rem) {
+  .hero-branch {
+    inline-size: 20rem;
+    inset-inline-end: -3rem;
+    opacity: 0.48;
+  }
+
+  .quick-seal {
+    min-inline-size: 3.75rem;
+    padding: 0.35rem 0.3rem;
+  }
+
+  .qs-box {
+    inline-size: 2.15rem;
+    block-size: 2.15rem;
+    font-size: 1rem;
+  }
+
+  .haiku-card::after {
+    inline-size: 9rem;
+    block-size: 6rem;
+    opacity: 0.1;
   }
 }

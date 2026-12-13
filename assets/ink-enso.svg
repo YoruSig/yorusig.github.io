@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 260" width="260" height="260">
+  <title>Hand-brushed sumi-e enso ink circle and splatter</title>
+  <!-- Primary expressive open enso brush sweep -->
+  <path d="M168 38 C114 14, 42 48, 28 112 C14 178, 62 238, 130 238 C196 238, 240 184, 232 120 C228 92, 214 68, 194 52 C206 72, 216 96, 216 124 C216 176, 178 214, 128 214 C74 214, 46 168, 52 118 C58 68, 114 38, 162 52 C170 54, 174 42, 168 38 Z" fill="#000" fill-opacity="0.82"/>
+  <!-- Dry-brush feathered inner edge -->
+  <path d="M158 44 C104 28, 48 64, 42 122 C37 174, 78 222, 134 222" fill="none" stroke="#000" stroke-width="5" stroke-linecap="round" stroke-dasharray="38 8 18 6 44 10" stroke-opacity="0.45"/>
+  <!-- Fine wet-ink splatter droplets -->
+  <circle cx="212" cy="44" r="4.5" fill="#000" fill-opacity="0.72"/>
+  <circle cx="226" cy="58" r="2.4" fill="#000" fill-opacity="0.6"/>
+  <circle cx="192" cy="28" r="2.1" fill="#000" fill-opacity="0.5"/>
+  <circle cx="42" cy="214" r="3.4" fill="#000" fill-opacity="0.55"/>
+  <circle cx="28" cy="200" r="1.8" fill="#000" fill-opacity="0.45"/>
+</svg>
