@@ -6,6 +6,20 @@
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0B0E1A">
   <meta name="description" content="Yoru (YoruSig) — PhD student in Machine Learning (GANs &amp; Cognitive Models) and Quant ML Researcher, building Yoru (an AI-native terminal) and Shikigami (a fully local AI assistant). Japanese cinema portfolio with 9 selectable themes.">
+  <link rel="canonical" href="https://yorusig.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="YoruSig">
+  <meta property="og:url" content="https://yorusig.github.io/">
+  <meta property="og:title" content="Yoru (YoruSig) — PhD in ML · GANs &amp; Cognition · Quant ML">
+  <meta property="og:description" content="Modeling markets with GANs, modeling minds with cognitive architectures, and building Yoru &amp; Shikigami fully local. Explore the interactive Live Lab.">
+  <meta property="og:image" content="https://yorusig.github.io/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="YoruSig Japanese cinema portfolio card featuring Mount Fuji, vermilion Torii gate, crescent moon, and Quant ML &amp; local AI positioning">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Yoru (YoruSig) — PhD in ML · GANs &amp; Cognition · Quant ML">
+  <meta name="twitter:description" content="PhD in ML (GANs &amp; cognitive models) · Quant ML Researcher · Building Yoru &amp; Shikigami fully local.">
+  <meta name="twitter:image" content="https://yorusig.github.io/assets/og-card.png">
   <title>Yoru (YoruSig) — PhD in ML · GANs &amp; Cognition · Quant ML | Portfolio</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <script>
@@ -190,6 +204,12 @@
   </header>
 
   <main id="main-content" tabindex="-1">
+    <!-- Print-only dossier header (revealed cleanly via @media print) -->
+    <div class="print-dossier-header">
+      <p><strong>Yoru (YoruSig)</strong> · PhD Student in Machine Learning · Quant ML Researcher</p>
+      <p>Portfolio: https://yorusig.github.io · GitHub: https://github.com/YoruSig</p>
+    </div>
+
     <!-- Hero Section -->
     <section class="hero section" aria-labelledby="hero-title">
       <div class="container hero-grid">
@@ -574,22 +594,23 @@
                   </div>
                   <div id="term-output" class="yoru-term-out" role="log" aria-live="polite" aria-label="Yoru terminal output">
                     <p class="term-line term-dim">Yoru 夜 — conceptual browser preview of an AI-native, research-first terminal.</p>
-                    <p class="term-line term-dim">Click a command below or type <kbd>help</kbd>, <kbd>yoru sim --gan</kbd>, <kbd>shikigami recall</kbd>, or <kbd>theme sakura</kbd>.</p>
+                    <p class="term-line term-dim">Click a command or type <kbd>help</kbd>, <kbd>yoru plot --regime</kbd>, <kbd>yoru explain</kbd>, <kbd>brief</kbd>, or <kbd>theme sakura</kbd> (<kbd>↑</kbd>/<kbd>↓</kbd> history · <kbd>Tab</kbd> complete).</p>
                   </div>
                   <div class="term-presets" role="group" aria-label="Sample terminal commands">
                     <button type="button" class="term-chip" data-term-cmd="whoami">whoami</button>
                     <button type="button" class="term-chip" data-term-cmd="yoru sim --gan">yoru sim --gan</button>
+                    <button type="button" class="term-chip" data-term-cmd="yoru plot --regime">yoru plot --regime</button>
+                    <button type="button" class="term-chip" data-term-cmd="yoru explain">yoru explain</button>
                     <button type="button" class="term-chip" data-term-cmd="shikigami recall">shikigami recall</button>
-                    <button type="button" class="term-chip" data-term-cmd="stack --quant">stack --quant</button>
                     <button type="button" class="term-chip" data-term-cmd="haiku">haiku</button>
+                    <button type="button" class="term-chip" data-term-cmd="brief">brief</button>
                     <button type="button" class="term-chip" data-term-cmd="theme sakura">theme sakura</button>
                     <button type="button" class="term-chip" data-term-cmd="theme neon">theme neon</button>
-                    <button type="button" class="term-chip" data-term-cmd="contact">contact</button>
                   </div>
                   <form id="term-form" class="yoru-term-form">
                     <label for="term-input" class="visually-hidden">Type a Yoru terminal command</label>
                     <span class="term-prompt" aria-hidden="true">yoru@local ❯</span>
-                    <input id="term-input" type="text" autocomplete="off" spellcheck="false" placeholder="Type a command (try: theme kurenai, yoru sim --gan, help)…">
+                    <input id="term-input" type="text" autocomplete="off" spellcheck="false" placeholder="Type a command (Tab to complete, ↑/↓ history — try: yoru plot --regime, brief, help)…">
                     <button type="submit" class="btn btn-secondary term-run">Run</button>
                   </form>
                 </div>
@@ -650,6 +671,28 @@
                     <span class="cog-sub">Local tools · automation</span>
                   </button>
                 </div>
+
+                <div class="cog-graph-wrap">
+                  <div class="cog-graph-bar">
+                    <span class="cog-graph-label">COGNITIVE MEMORY GRAPH · LOCAL VECTOR STORE (CONCEPTUAL PREVIEW)</span>
+                    <div class="cog-filters" role="group" aria-label="Filter cognitive memory graph">
+                      <button type="button" class="cog-filter-pill" data-cog-filter="all" aria-pressed="true">All</button>
+                      <button type="button" class="cog-filter-pill" data-cog-filter="episodic" aria-pressed="false">Episodic</button>
+                      <button type="button" class="cog-filter-pill" data-cog-filter="semantic" aria-pressed="false">Semantic</button>
+                      <button type="button" class="cog-filter-pill" data-cog-filter="mcp" aria-pressed="false">MCP Tools</button>
+                    </div>
+                  </div>
+                  <canvas id="cog-canvas" class="cog-canvas" width="920" height="270" aria-label="Interactive conceptual graph of Shikigami's local episodic traces, semantic concepts, and MCP tools"></canvas>
+                  <div class="cog-node-pills" role="group" aria-label="Inspect cognitive memory graph nodes">
+                    <button type="button" class="cog-node-pill" data-graph-node="core" aria-pressed="true">Shikigami Core</button>
+                    <button type="button" class="cog-node-pill" data-graph-node="ep-kfold" aria-pressed="false">Purged K-Fold Log</button>
+                    <button type="button" class="cog-node-pill" data-graph-node="ep-gan" aria-pressed="false">WGAN-GP Tail Run</button>
+                    <button type="button" class="cog-node-pill" data-graph-node="sem-regime" aria-pressed="false">Regime Stress Theory</button>
+                    <button type="button" class="cog-node-pill" data-graph-node="sem-bound" aria-pressed="false">Bounded Rationality</button>
+                    <button type="button" class="cog-node-pill" data-graph-node="mcp-backtest" aria-pressed="false">backtest.run (MCP)</button>
+                  </div>
+                </div>
+
                 <div id="cog-detail" class="cog-detail" aria-live="polite">
                   <p class="cog-detail-kicker">STAGE 01 · PERCEPTION (知)</p>
                   <h3 class="cog-detail-title">Voice &amp; Terminal Context — Zero Cloud</h3>
@@ -774,7 +817,10 @@
           <p class="section-vertical" aria-hidden="true">協働と機会</p>
         </div>
 
-        <p class="connect-sub workshop-intro">Bridging PhD-level generative &amp; cognitive ML with bare-metal Rust and local AI engineering. Select any track below to start a focused conversation on GitHub.</p>
+        <div class="opp-intro-row">
+          <p class="connect-sub workshop-intro">Bridging PhD-level generative &amp; cognitive ML with bare-metal Rust and local AI engineering. Select any track below to start a focused conversation on GitHub, or copy a one-paragraph dossier.</p>
+          <button type="button" class="btn btn-secondary opp-brief-btn" data-open-brief="recruiter">Quick Brief / Print CV</button>
+        </div>
 
         <div class="opportunities-grid">
           <article class="surface-card opp-card" data-spotlight>
@@ -888,7 +934,8 @@
           </div>
           <ul class="connect-links">
             <li><button type="button" class="btn btn-primary" data-open-inquiry="quant">Start a Conversation</button></li>
-            <li><a class="btn btn-secondary" href="https://github.com/YoruSig">GitHub (@YoruSig)</a></li>
+            <li><button type="button" class="btn btn-secondary" data-open-brief="recruiter">Quick Brief / CV</button></li>
+            <li><a class="btn btn-ghost" href="https://github.com/YoruSig">GitHub (@YoruSig)</a></li>
             <li><a class="btn btn-ghost" href="https://github.com/YoruSig/YoruSig">Profile README</a></li>
           </ul>
         </div>
@@ -979,6 +1026,42 @@
         <a class="btn btn-ghost" href="https://github.com/YoruSig" target="_blank" rel="noopener">GitHub (@YoruSig)</a>
         <span class="copy-wrap">
           <button type="button" id="inquiry-copy-btn" class="btn btn-secondary copy-button" command="--copy" commandfor="inquiry-preview">Copy Inquiry Note</button>
+          <span class="copy-tip" role="status"></span>
+        </span>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Native Modal Dialog 3: Recruiter & Research Quick-Brief / Print Dossier -->
+  <dialog id="brief-dialog" class="cinema-dialog brief-dialog" closedby="any" aria-labelledby="brief-title">
+    <div class="dialog-shell">
+      <div class="dialog-head">
+        <h1 id="brief-title" class="dialog-title">Recruiter &amp; Research Brief <span class="dialog-jp" aria-hidden="true">· 録</span></h1>
+        <form method="dialog">
+          <button type="submit" value="close" class="dialog-close" aria-label="Close quick brief">Esc</button>
+        </form>
+      </div>
+      <p class="dialog-lead">Copy a ready-to-share dossier for quant recruiting, academic introductions, or team notes — or print a clean one-page PDF summary.</p>
+
+      <fieldset class="inquiry-tracks">
+        <legend>Brief format</legend>
+        <div class="brief-pill-grid">
+          <label class="inquiry-pill"><input type="radio" name="brief-format" value="recruiter" checked><span>Recruiter / Quant</span></label>
+          <label class="inquiry-pill"><input type="radio" name="brief-format" value="academic"><span>Academic / Lab Bio</span></label>
+          <label class="inquiry-pill"><input type="radio" name="brief-format" value="snapshot"><span>Stack &amp; Links</span></label>
+        </div>
+      </fieldset>
+
+      <div class="inquiry-preview-wrap">
+        <p class="inquiry-preview-label">Ready-to-copy summary</p>
+        <pre class="inquiry-preview brief-preview"><code id="brief-preview"></code></pre>
+      </div>
+
+      <div class="inquiry-actions">
+        <button type="button" id="brief-print-btn" class="btn btn-primary">Print / Save PDF</button>
+        <button type="button" id="brief-to-inquiry" class="btn btn-ghost">Start a Conversation</button>
+        <span class="copy-wrap">
+          <button type="button" id="brief-copy-btn" class="btn btn-secondary copy-button" command="--copy" commandfor="brief-preview">Copy Brief</button>
           <span class="copy-tip" role="status"></span>
         </span>
       </div>

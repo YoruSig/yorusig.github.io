@@ -76,6 +76,7 @@
     syncPaletteUI(name);
     if (typeof refreshCinemaPalette === "function") refreshCinemaPalette();
     if (typeof renderGanSim === "function") renderGanSim();
+    if (typeof renderCogGraph === "function") renderCogGraph();
   }
 
   applyPalette(currentPalette(), false);
@@ -603,6 +604,7 @@
   var labTabs = Array.prototype.slice.call(document.querySelectorAll('.lab-tab[role="tab"]'));
   var labPanels = Array.prototype.slice.call(document.querySelectorAll('.lab-panel[role="tabpanel"]'));
   var renderGanSim = null;
+  var renderCogGraph = null;
 
   function activateLabTab(nextTab, moveFocus) {
     if (!nextTab) return;
@@ -627,6 +629,8 @@
     if (moveFocus) nextTab.focus();
     if (nextTab.id === "tab-gan" && typeof renderGanSim === "function") {
       window.requestAnimationFrame(renderGanSim);
+    } else if (nextTab.id === "tab-cog" && typeof renderCogGraph === "function") {
+      window.requestAnimationFrame(renderCogGraph);
     }
   }
 
@@ -662,8 +666,36 @@
   var termInput = document.getElementById("term-input");
   var termChips = document.querySelectorAll("[data-term-cmd]");
   var openInquiryModal = null;
+  var openBriefModal = null;
   var getActiveHaiku = null;
   var advanceHaiku = null;
+  var TERM_COMMANDS = [
+    "whoami",
+    "yoru sim --gan",
+    "yoru plot --regime",
+    "yoru explain",
+    "shikigami recall",
+    "stack --quant",
+    "haiku",
+    "haiku next",
+    "brief",
+    "themes",
+    "theme yoru",
+    "theme sakura",
+    "theme neon",
+    "theme kurenai",
+    "theme matcha",
+    "theme washi",
+    "theme aizome",
+    "theme fuji",
+    "theme sumie",
+    "contact",
+    "clear",
+    "help"
+  ];
+  var termHistory = [];
+  var historyIdx = 0;
+  var termDraft = "";
 
   function appendTermLine(text, cls) {
     if (!termOutput) return;
@@ -677,6 +709,11 @@
   function runYoruCommand(rawCmd) {
     var cmd = (rawCmd || "").trim();
     if (!cmd || !termOutput) return;
+    if (!termHistory.length || termHistory[termHistory.length - 1] !== cmd) {
+      termHistory.push(cmd);
+    }
+    historyIdx = termHistory.length;
+    termDraft = "";
     appendTermLine("yoru@local ❯ " + cmd, "term-cmd");
     var lower = cmd.toLowerCase();
 
@@ -686,12 +723,15 @@
       return;
     }
     if (lower === "help") {
-      appendTermLine("Available preview commands:", "term-accent");
+      appendTermLine("Available preview commands (↑/↓ history · Tab autocomplete):", "term-accent");
       appendTermLine("  whoami             — PhD, Quant ML & local AI dossier");
       appendTermLine("  yoru sim --gan     — conceptual WGAN-GP market-regime preview");
+      appendTermLine("  yoru plot --regime — inline synthetic regime curve & vol profile");
+      appendTermLine("  yoru explain       — AI-native inline explanation of a quant command");
       appendTermLine("  shikigami recall   — local cognitive memory graph lookup");
       appendTermLine("  stack --quant      — core languages, ML, quant & local-AI stack");
       appendTermLine("  haiku [next]       — today's 5-7-5 Kaizen self-improvement haiku");
+      appendTermLine("  brief              — open Recruiter & Research Quick-Brief / Print CV");
       appendTermLine("  theme <name>       — switch live page theme (yoru, sakura, neon, kurenai, matcha, washi, aizome, fuji, sumie)");
       appendTermLine("  contact            — open the Start a Conversation composer");
       appendTermLine("  clear              — clear terminal output");
@@ -709,6 +749,28 @@
       appendTermLine("  regime=volatility-cluster   paths=24   leakage_guard=purged-kfold");
       appendTermLine("  vol spark : ▁▂▃▂▄▆█▇▅▃▂▃▅▇▆▄▃▂▁▂  (conceptual synthetic curve)");
       appendTermLine("  tip       : switch to Tab 02 (GAN Regime Sim) to explore interactive paths.");
+      return;
+    }
+    if (lower.indexOf("yoru plot") === 0) {
+      appendTermLine("[conceptual inline plot] Synthetic Regime Envelope (GAN Stress Preview)", "term-accent");
+      appendTermLine("  112 ┤               ╭──╮      ╭────╮", "term-plot");
+      appendTermLine("  104 ┤    ╭───╮    ╭─╯  ╰─╮  ╭─╯    ╰──╮", "term-plot");
+      appendTermLine("   96 ┼────╯   ╰────╯      ╰──╯         ╰─  median path", "term-plot");
+      appendTermLine("   88 ┤          ╲ tail shock band (10–90%)", "term-plot");
+      appendTermLine("  vol ┤ ▁▂▃▂▁▂▄▆█▇▅▃▂▁▂▃▅▆▄▃▂▁  (conceptual browser render, not live market data)", "term-dim");
+      return;
+    }
+    if (lower.indexOf("yoru explain") === 0) {
+      appendTermLine("[local AI inline explain · zero cloud]", "term-accent");
+      appendTermLine("  cmd    : backtest --cv purged-kfold --embargo 5d --stress gan:tail-shock");
+      appendTermLine("  purged : drops training observations whose label horizons overlap test folds.");
+      appendTermLine("  embargo: adds a 5-day post-test buffer to prevent serial-correlation leakage.");
+      appendTermLine("  stress : evaluates signal stability on synthetic tail-shock regimes.");
+      return;
+    }
+    if (lower === "brief" || lower === "cv" || lower === "resume") {
+      appendTermLine("Opening Recruiter & Research Quick-Brief…", "term-accent");
+      if (typeof openBriefModal === "function") openBriefModal("recruiter");
       return;
     }
     if (lower.indexOf("shikigami") === 0) {
@@ -764,6 +826,44 @@
       var val = termInput.value;
       termInput.value = "";
       runYoruCommand(val);
+    });
+    termInput.addEventListener("keydown", function (ev) {
+      if (ev.key === "ArrowUp") {
+        if (!termHistory.length) return;
+        ev.preventDefault();
+        if (historyIdx === termHistory.length) termDraft = termInput.value;
+        historyIdx = Math.max(0, historyIdx - 1);
+        termInput.value = termHistory[historyIdx];
+      } else if (ev.key === "ArrowDown") {
+        if (!termHistory.length) return;
+        ev.preventDefault();
+        if (historyIdx < termHistory.length - 1) {
+          historyIdx += 1;
+          termInput.value = termHistory[historyIdx];
+        } else {
+          historyIdx = termHistory.length;
+          termInput.value = termDraft;
+        }
+      } else if (ev.key === "Tab") {
+        var prefix = termInput.value.trim().toLowerCase();
+        if (!prefix) return;
+        var matches = TERM_COMMANDS.filter(function (c) { return c.indexOf(prefix) === 0; });
+        if (matches.length === 1) {
+          ev.preventDefault();
+          termInput.value = matches[0];
+        } else if (matches.length > 1) {
+          ev.preventDefault();
+          var common = matches[0];
+          matches.forEach(function (m) {
+            while (m.indexOf(common) !== 0) common = common.slice(0, -1);
+          });
+          if (common.length > prefix.length) {
+            termInput.value = common;
+          } else {
+            appendTermLine("completions: " + matches.join("   "), "term-dim");
+          }
+        }
+      }
     });
   }
   termChips.forEach(function (chipBtn) {
@@ -993,32 +1093,262 @@
   }
 
   /* ========================================================================
-     13. Shikigami Cognitive Loop Inspector
+     13. Shikigami Cognitive Loop & Interactive Memory Graph (<canvas>)
      ======================================================================== */
   var cogNodes = document.querySelectorAll(".cog-node[data-cog]");
   var cogDetail = document.getElementById("cog-detail");
+  var cogCanvas = document.getElementById("cog-canvas");
+  var cogFilterBtns = document.querySelectorAll(".cog-filter-pill[data-cog-filter]");
+  var cogNodePills = document.querySelectorAll(".cog-node-pill[data-graph-node]");
+
   var COG_STAGES = {
     perception: {
       kicker: "STAGE 01 · PERCEPTION (知)",
       title: "Voice & Terminal Context — Zero Cloud",
-      body: "Captures spoken prompts through local Whisper speech-to-text and active shell context directly from Yoru, keeping commands, logs, and notes strictly on your own machine."
+      body: "Captures spoken prompts through local Whisper speech-to-text and active shell context directly from Yoru, keeping commands, logs, and notes strictly on your own machine.",
+      nodeId: "ep-pty"
     },
     reasoning: {
       kicker: "STAGE 02 · LOCAL REASONING (考)",
       title: "On-Device LLMs with Bounded-Rational Planning",
-      body: "Runs quantized open-weight models locally via llama.cpp and Ollama, guided by cognitive planning loops that decompose research tasks without leaking proprietary ideas to external APIs."
+      body: "Runs quantized open-weight models locally via llama.cpp and Ollama, guided by cognitive planning loops that decompose research tasks without leaking proprietary ideas to external APIs.",
+      nodeId: "core"
     },
     memory: {
       kicker: "STAGE 03 · COGNITIVE MEMORY (記)",
       title: "Episodic & Semantic Memory Graphs",
-      body: "Directly informed by PhD cognitive modeling: separates fast episodic traces (sessions, experiments, dead ends) from distilled semantic knowledge stored in a private local vector graph."
+      body: "Directly informed by PhD cognitive modeling: separates fast episodic traces (sessions, experiments, dead ends) from distilled semantic knowledge stored in a private local vector graph.",
+      nodeId: "sem-regime"
     },
     action: {
       kicker: "STAGE 04 · ACTION VIA MCP (行)",
       title: "Deterministic Local Tooling & Automation",
-      body: "Executes structured actions through the Model Context Protocol (MCP) — launching backtests, querying datasets, organizing notes, and replying via local TTS."
+      body: "Executes structured actions through the Model Context Protocol (MCP) — launching backtests, querying datasets, organizing notes, and replying via local TTS.",
+      nodeId: "mcp-backtest"
     }
   };
+
+  var GRAPH_NODES = [
+    { id: "core", label: "Shikigami Core", type: "core", stage: "reasoning", nx: 0.50, ny: 0.50,
+      kicker: "CORE HUB · LOCAL COGNITIVE ENGINE",
+      title: "Shikigami 式神 On-Device Orchestrator",
+      body: "Coordinates local llama.cpp / Ollama reasoning with episodic recall, semantic concepts, and deterministic MCP tool invocations — zero data leaves your machine." },
+    { id: "ep-kfold", label: "Purged K-Fold Log", type: "episodic", stage: "memory", nx: 0.21, ny: 0.24,
+      kicker: "EPISODIC MEMORY · SESSION TRACE",
+      title: "Purged Walk-Forward Split Notes",
+      body: "Timestamped episodic trace recording embargo widths, split diagnostics, and rejected hypotheses from past signal-validation runs." },
+    { id: "ep-gan", label: "WGAN-GP Tail Run", type: "episodic", stage: "memory", nx: 0.16, ny: 0.54,
+      kicker: "EPISODIC MEMORY · EXPERIMENT TRACE",
+      title: "Synthetic Tail-Shock Training Run",
+      body: "Stores local checkpoint observations, gradient-penalty stability checks, and synthetic regime divergence notes across recent GAN experiments." },
+    { id: "ep-pty", label: "Yoru PTY Session", type: "episodic", stage: "perception", nx: 0.24, ny: 0.80,
+      kicker: "EPISODIC MEMORY · PERCEPTION INPUT",
+      title: "Live Yoru Terminal & Whisper Context",
+      body: "Captures recent terminal commands, compiler diagnostics, and local Whisper voice notes into short-term working memory without cloud telemetry." },
+    { id: "sem-regime", label: "Regime Stress Theory", type: "semantic", stage: "memory", nx: 0.50, ny: 0.18,
+      kicker: "SEMANTIC MEMORY · DISTILLED CONCEPT",
+      title: "Adversarial Market Regime Stress-Testing",
+      body: "Consolidated conceptual knowledge linking conditional GANs, volatility clustering, and out-of-sample tail drawdown analysis." },
+    { id: "sem-bound", label: "Bounded Rationality", type: "semantic", stage: "reasoning", nx: 0.78, ny: 0.23,
+      kicker: "SEMANTIC MEMORY · COGNITIVE MODEL",
+      title: "Bounded-Rational Decision & Attention Models",
+      body: "PhD research abstractions on resource-rational planning, working-memory bottlenecks, and attention allocation guiding Shikigami's reasoning loop." },
+    { id: "sem-graph", label: "Memory Consolidation", type: "semantic", stage: "memory", nx: 0.50, ny: 0.84,
+      kicker: "SEMANTIC MEMORY · CONSOLIDATION RULE",
+      title: "Episodic-to-Semantic Vector Distillation",
+      body: "Periodically distills noisy daily traces into clean, linked concepts inside a local vector + graph index so retrieval stays fast and accurate." },
+    { id: "mcp-shell", label: "shell.exec (MCP)", type: "mcp", stage: "action", nx: 0.84, ny: 0.50,
+      kicker: "MCP TOOL · LOCAL ACTION",
+      title: "Sandboxed Shell & Rust Build Tool",
+      body: "Typed Model Context Protocol endpoint for running scoped local shell checks, cargo tests, and environment diagnostics inside Yoru." },
+    { id: "mcp-backtest", label: "backtest.run (MCP)", type: "mcp", stage: "action", nx: 0.78, ny: 0.78,
+      kicker: "MCP TOOL · QUANT AUTOMATION",
+      title: "Leakage-Aware Backtest Runner",
+      body: "Invokes Rust-backed simulation sweeps with purged cross-validation and synthetic GAN regime stress packs directly from natural-language prompts." }
+  ];
+
+  var GRAPH_EDGES = [
+    ["core", "ep-kfold"], ["core", "ep-gan"], ["core", "ep-pty"],
+    ["core", "sem-regime"], ["core", "sem-bound"], ["core", "sem-graph"],
+    ["core", "mcp-shell"], ["core", "mcp-backtest"],
+    ["ep-kfold", "sem-regime"], ["ep-gan", "sem-regime"],
+    ["ep-pty", "sem-graph"], ["sem-regime", "sem-bound"],
+    ["sem-bound", "mcp-shell"], ["sem-graph", "mcp-backtest"],
+    ["ep-gan", "mcp-backtest"]
+  ];
+
+  var activeGraphFilter = "all";
+  var activeGraphNodeId = "core";
+  var renderedGraphNodes = [];
+
+  function setCogDetail(kicker, title, body) {
+    if (!cogDetail) return;
+    var kickerEl = cogDetail.querySelector(".cog-detail-kicker");
+    var titleEl = cogDetail.querySelector(".cog-detail-title");
+    var bodyEl = cogDetail.querySelector(".cog-detail-body");
+    if (kickerEl) kickerEl.textContent = kicker;
+    if (titleEl) titleEl.textContent = title;
+    if (bodyEl) bodyEl.textContent = body;
+  }
+
+  function syncCogStageButtons(stageKey) {
+    cogNodes.forEach(function (n) {
+      n.setAttribute("aria-pressed", String(n.getAttribute("data-cog") === stageKey));
+    });
+  }
+
+  function syncCogNodePills(nodeId) {
+    cogNodePills.forEach(function (btn) {
+      btn.setAttribute("aria-pressed", String(btn.getAttribute("data-graph-node") === nodeId));
+    });
+  }
+
+  function selectGraphNode(nodeId, updateDetailText) {
+    var found = null;
+    GRAPH_NODES.forEach(function (n) { if (n.id === nodeId) found = n; });
+    if (!found) return;
+    activeGraphNodeId = found.id;
+    syncCogNodePills(found.id);
+    syncCogStageButtons(found.stage);
+    if (updateDetailText) {
+      setCogDetail(found.kicker, found.title, found.body);
+    }
+    if (typeof renderCogGraph === "function") renderCogGraph();
+  }
+
+  if (cogCanvas && cogCanvas.getContext) {
+    var cctx = cogCanvas.getContext("2d");
+
+    renderCogGraph = function () {
+      if (!cctx) return;
+      var rect = cogCanvas.getBoundingClientRect();
+      var w = Math.max(Math.floor(rect.width), 320);
+      var h = Math.max(Math.floor(rect.height), 210);
+      var ratio = Math.min(window.devicePixelRatio || 1, 2);
+      cogCanvas.width = Math.floor(w * ratio);
+      cogCanvas.height = Math.floor(h * ratio);
+      cctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+      var cs = window.getComputedStyle(root);
+      var bgCanvas = cs.getPropertyValue("--bg-canvas").trim() || "#0B0E1A";
+      var accent1 = cs.getPropertyValue("--accent-primary").trim() || "#F48FB1";
+      var accent2 = cs.getPropertyValue("--accent-secondary").trim() || "#38BDF8";
+      var text1 = cs.getPropertyValue("--text-primary").trim() || "#EDF2FF";
+      var text2 = cs.getPropertyValue("--text-secondary").trim() || "#A9B4D0";
+      var hairline = cs.getPropertyValue("--border-hairline").trim() || "#262F4D";
+
+      cctx.clearRect(0, 0, w, h);
+
+      var padX = Math.min(64, w * 0.11);
+      var padY = 28;
+      var nodeMap = {};
+      renderedGraphNodes = GRAPH_NODES.map(function (n) {
+        var pt = {
+          id: n.id,
+          label: n.label,
+          type: n.type,
+          x: padX + n.nx * (w - padX * 2),
+          y: padY + n.ny * (h - padY * 2)
+        };
+        nodeMap[n.id] = pt;
+        return pt;
+      });
+
+      var isVisibleType = function (type) {
+        return activeGraphFilter === "all" || type === "core" || type === activeGraphFilter;
+      };
+
+      // Draw edges
+      GRAPH_EDGES.forEach(function (pair) {
+        var a = nodeMap[pair[0]];
+        var b = nodeMap[pair[1]];
+        if (!a || !b) return;
+        var touchesActive = a.id === activeGraphNodeId || b.id === activeGraphNodeId;
+        var visible = isVisibleType(a.type) && isVisibleType(b.type);
+        cctx.beginPath();
+        cctx.moveTo(a.x, a.y);
+        cctx.lineTo(b.x, b.y);
+        cctx.strokeStyle = touchesActive ? accent1 : (visible ? hairline : hairline);
+        cctx.globalAlpha = touchesActive ? 0.9 : (visible ? 0.72 : 0.18);
+        cctx.lineWidth = touchesActive ? 2.1 : 1.1;
+        cctx.stroke();
+      });
+      cctx.globalAlpha = 1;
+
+      // Draw nodes + labels
+      renderedGraphNodes.forEach(function (pt) {
+        var isActive = pt.id === activeGraphNodeId;
+        var visible = isVisibleType(pt.type);
+        var color = pt.type === "episodic" ? accent1 : (pt.type === "semantic" ? accent2 : (pt.type === "mcp" ? text1 : accent1));
+        var r = pt.type === "core" ? 11 : (isActive ? 9 : 7);
+
+        if (isActive) {
+          cctx.beginPath();
+          cctx.arc(pt.x, pt.y, r + 6, 0, Math.PI * 2);
+          cctx.fillStyle = accent1;
+          cctx.globalAlpha = 0.22;
+          cctx.fill();
+          cctx.globalAlpha = 1;
+        }
+
+        cctx.beginPath();
+        cctx.arc(pt.x, pt.y, r, 0, Math.PI * 2);
+        cctx.fillStyle = isActive ? color : bgCanvas;
+        cctx.globalAlpha = visible || isActive ? 1 : 0.28;
+        cctx.fill();
+        cctx.lineWidth = isActive ? 2.5 : 2;
+        cctx.strokeStyle = color;
+        cctx.stroke();
+
+        cctx.font = (isActive ? "700 " : "600 ") + (w < 540 ? "10px" : "11px") + " ui-monospace, SFMono-Regular, Menlo, monospace";
+        cctx.fillStyle = isActive ? text1 : text2;
+        cctx.textAlign = "center";
+        cctx.fillText(pt.label, pt.x, pt.y + r + 15);
+        cctx.globalAlpha = 1;
+      });
+    };
+
+    cogCanvas.addEventListener("pointerdown", function (ev) {
+      var rect = cogCanvas.getBoundingClientRect();
+      var x = ev.clientX - rect.left;
+      var y = ev.clientY - rect.top;
+      var best = null;
+      var bestDist = 30;
+      renderedGraphNodes.forEach(function (pt) {
+        var d = Math.hypot(pt.x - x, pt.y - y);
+        if (d < bestDist) {
+          bestDist = d;
+          best = pt;
+        }
+      });
+      if (best) selectGraphNode(best.id, true);
+    });
+
+    cogFilterBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        activeGraphFilter = btn.getAttribute("data-cog-filter") || "all";
+        cogFilterBtns.forEach(function (b) {
+          b.setAttribute("aria-pressed", String(b === btn));
+        });
+        renderCogGraph();
+      });
+    });
+
+    cogNodePills.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        selectGraphNode(btn.getAttribute("data-graph-node") || "core", true);
+      });
+    });
+
+    window.addEventListener("resize", function () {
+      var panelCog = document.getElementById("panel-cog");
+      if (panelCog && !panelCog.hasAttribute("hidden")) {
+        renderCogGraph();
+      }
+    }, { passive: true });
+
+    renderCogGraph();
+  }
 
   if (cogNodes.length && cogDetail) {
     cogNodes.forEach(function (node) {
@@ -1026,15 +1356,13 @@
         var key = node.getAttribute("data-cog");
         var info = COG_STAGES[key];
         if (!info) return;
-        cogNodes.forEach(function (n) {
-          n.setAttribute("aria-pressed", String(n === node));
-        });
-        var kickerEl = cogDetail.querySelector(".cog-detail-kicker");
-        var titleEl = cogDetail.querySelector(".cog-detail-title");
-        var bodyEl = cogDetail.querySelector(".cog-detail-body");
-        if (kickerEl) kickerEl.textContent = info.kicker;
-        if (titleEl) titleEl.textContent = info.title;
-        if (bodyEl) bodyEl.textContent = info.body;
+        syncCogStageButtons(key);
+        setCogDetail(info.kicker, info.title, info.body);
+        if (info.nodeId) {
+          activeGraphNodeId = info.nodeId;
+          syncCogNodePills(info.nodeId);
+          if (typeof renderCogGraph === "function") renderCogGraph();
+        }
       });
     });
   }
@@ -1240,6 +1568,92 @@
     syncInquiry();
   }
 
+  // Recruiter & Research Quick-Brief Dialog
+  var briefDialog = document.getElementById("brief-dialog");
+  var briefFormats = briefDialog ? briefDialog.querySelectorAll('input[name="brief-format"]') : [];
+  var briefPreview = document.getElementById("brief-preview");
+  var briefPrintBtn = document.getElementById("brief-print-btn");
+  var briefToInquiry = document.getElementById("brief-to-inquiry");
+
+  var BRIEF_TEMPLATES = {
+    recruiter: [
+      "Yoru (YoruSig) — PhD Student in Machine Learning · Quant ML Researcher",
+      "",
+      "Researching conditional/time-series GANs for synthetic market-regime stress-testing and computational cognitive models (memory, attention, bounded rationality). Engineering local-first AI and bare-metal systems: building Yoru (an AI-native GPU-rendered Rust terminal) and Shikigami (a 100% local voice + MCP + cognitive-memory assistant).",
+      "",
+      "Core stack: Python, Rust, C++, SQL, Julia · PyTorch, JAX, GANs/TimeGAN, Cognitive/World Models · Backtesting, Factor models, cvxpy, GARCH/PyMC, Polars, DuckDB, kdb+/q · CUDA, Slurm, Ray, llama.cpp, Ollama, vLLM, MCP.",
+      "",
+      "Portfolio & Live Lab: https://yorusig.github.io",
+      "GitHub (contact):     https://github.com/YoruSig"
+    ].join("\n"),
+    academic: [
+      "Yoru is a PhD student in Machine Learning and a quantitative ML researcher investigating two complementary problems: (1) generative adversarial networks (Conditional & Time-Series GANs) for simulating non-stationary financial market regimes and adversarial out-of-sample stress testing, and (2) computational cognitive architectures for episodic/semantic memory graphs and bounded-rational agent reasoning.",
+      "",
+      "Work emphasizes falsifiable, leakage-free validation (purged temporal splits and adversarial regime testing) alongside reproducible local-first research tooling in Rust and Python.",
+      "",
+      "Web: https://yorusig.github.io · GitHub: https://github.com/YoruSig"
+    ].join("\n"),
+    snapshot: [
+      "# Yoru (YoruSig) — Quick Snapshot",
+      "- Role: PhD Student in ML · Quant ML Researcher",
+      "- Research: Synthetic Markets (GANs / TimeGAN / WGAN-GP) · Cognitive Agent Models",
+      "- Flagship Projects: Yoru 夜 (AI-native GPU Rust terminal) · Shikigami 式神 (100% local Jarvis w/ Whisper, llama.cpp/Ollama, cognitive memory & MCP)",
+      "- Stack: Python · Rust · C++ · PyTorch · JAX · Polars · DuckDB · kdb+/q · CUDA · Slurm · Ray · MCP",
+      "- Interactive Live Lab: https://yorusig.github.io/#lab",
+      "- Opportunities:        https://yorusig.github.io/#opportunities",
+      "- GitHub:               https://github.com/YoruSig"
+    ].join("\n")
+  };
+
+  function syncBrief() {
+    if (!briefPreview) return;
+    var selected = "recruiter";
+    Array.prototype.forEach.call(briefFormats, function (r) {
+      if (r.checked) selected = r.value;
+    });
+    briefPreview.textContent = BRIEF_TEMPLATES[selected] || BRIEF_TEMPLATES.recruiter;
+  }
+
+  openBriefModal = function (formatKey) {
+    if (!briefDialog || typeof briefDialog.showModal !== "function") return;
+    if (formatKey) {
+      Array.prototype.forEach.call(briefFormats, function (r) {
+        r.checked = r.value === formatKey;
+      });
+    }
+    syncBrief();
+    if (!briefDialog.open) briefDialog.showModal();
+  };
+
+  if (briefDialog) {
+    briefDialog.addEventListener("close", function () {
+      briefDialog.returnValue = "";
+    });
+    Array.prototype.forEach.call(briefFormats, function (r) {
+      r.addEventListener("change", syncBrief);
+    });
+    document.querySelectorAll("[data-open-brief]").forEach(function (trigger) {
+      trigger.addEventListener("click", function () {
+        openBriefModal(trigger.getAttribute("data-open-brief"));
+      });
+    });
+    if (briefPrintBtn) {
+      briefPrintBtn.addEventListener("click", function () {
+        briefDialog.close();
+        window.setTimeout(function () {
+          window.print();
+        }, 120);
+      });
+    }
+    if (briefToInquiry) {
+      briefToInquiry.addEventListener("click", function () {
+        briefDialog.close();
+        if (typeof openInquiryModal === "function") openInquiryModal("quant");
+      });
+    }
+    syncBrief();
+  }
+
   // ⌘K Command Palette Dialog
   var cmdDialog = document.getElementById("cmd-palette");
   var cmdInput = document.getElementById("cmd-input");
@@ -1249,6 +1663,8 @@
   if (cmdDialog && cmdInput && cmdList) {
     var cmdActions = [
       { label: "Start a Conversation (GitHub Inquiry)", group: "Action", keys: "contact hire email role collab", run: function () { cmdDialog.close(); openInquiryModal("quant"); } },
+      { label: "Open Recruiter & Research Brief (Copy / CV)", group: "Action", keys: "brief cv resume bio recruiter dossier summary", run: function () { cmdDialog.close(); openBriefModal("recruiter"); } },
+      { label: "Print / Save One-Page PDF Dossier", group: "Action", keys: "print pdf cv resume export", run: function () { cmdDialog.close(); window.setTimeout(function () { window.print(); }, 120); } },
       { label: "Launch Interactive Live Lab", group: "Jump", keys: "lab terminal gan shikigami demo", run: function () { cmdDialog.close(); window.location.hash = "#lab"; } },
       { label: "Jump to Flagship: Yoru & Shikigami", group: "Jump", keys: "projects flagship yoru shikigami", run: function () { cmdDialog.close(); window.location.hash = "#projects"; } },
       { label: "Jump to Opportunities & Edge", group: "Jump", keys: "opportunities hire work roles quant", run: function () { cmdDialog.close(); window.location.hash = "#opportunities"; } },

@@ -3686,7 +3686,347 @@ dialog::backdrop {
 
 @media (forced-colors: active) {
   .haiku-card,
-  .haiku-next {
+  .haiku-next,
+  .cog-graph-wrap,
+  .cog-filter-pill,
+  .cog-node-pill {
     border: 1px solid CanvasText;
+  }
+
+  .cog-filter-pill[aria-pressed="true"],
+  .cog-node-pill[aria-pressed="true"] {
+    outline: 2px solid Highlight;
+  }
+}
+
+/* ==========================================================================
+   Live Lab 2.0 (Terminal Plot + Shikigami Cognitive Memory Graph) & Quick Brief
+   ========================================================================== */
+.term-plot {
+  color: var(--accent-secondary);
+  letter-spacing: 0.04em;
+}
+
+.cog-graph-wrap {
+  margin-block-end: 1.15rem;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-canvas);
+  overflow: hidden;
+}
+
+.cog-graph-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.65rem 1rem;
+  border-block-end: 1px solid var(--border-hairline);
+  background-color: var(--bg-surface);
+}
+
+.cog-graph-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--text-secondary);
+}
+
+.cog-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.cog-filter-pill {
+  min-block-size: 2rem;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cog-filter-pill:hover {
+  border-color: var(--accent-secondary);
+}
+
+.cog-filter-pill[aria-pressed="true"] {
+  background-color: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: var(--accent-primary-ink);
+}
+
+.cog-canvas {
+  display: block;
+  inline-size: 100%;
+  block-size: clamp(13rem, 23vw, 17rem);
+  cursor: pointer;
+}
+
+.cog-node-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0.65rem 1rem;
+  border-block-start: 1px solid var(--border-hairline);
+  background-color: color-mix(in srgb, var(--bg-surface) 55%, transparent);
+}
+
+.cog-node-pill {
+  min-block-size: 2.15rem;
+  padding: 0.2rem 0.7rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cog-node-pill:hover {
+  border-color: var(--accent-secondary);
+}
+
+.cog-node-pill[aria-pressed="true"] {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+  box-shadow: inset 0 0 0 1px var(--accent-primary);
+}
+
+/* Opportunities Intro + Quick Brief Trigger */
+.opp-intro-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.85rem 1.5rem;
+  margin-block-end: 1.5rem;
+}
+
+.opp-intro-row .workshop-intro {
+  margin: 0;
+}
+
+.opp-brief-btn {
+  flex: none;
+}
+
+/* Recruiter & Research Quick-Brief Modal */
+.brief-dialog {
+  inline-size: min(44rem, calc(100vw - 2rem));
+}
+
+.brief-pill-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.brief-preview {
+  max-block-size: 14rem;
+}
+
+.print-dossier-header {
+  display: none;
+}
+
+@media (max-width: 38rem) {
+  .brief-pill-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ==========================================================================
+   Clean @media print One-Page Academic / Quant Dossier
+   ========================================================================== */
+@media print {
+  :root,
+  :root[data-theme],
+  :root[data-palette] {
+    --bg-canvas: #ffffff;
+    --bg-surface: #ffffff;
+    --bg-surface-hover: #ffffff;
+    --text-primary: #111111;
+    --text-secondary: #333333;
+    --accent-primary: #8a2016;
+    --accent-secondary: #1e3a5f;
+    --border-hairline: #d4d4d4;
+    --border-strong: #999999;
+    --shadow-card: none;
+  }
+
+  * {
+    box-shadow: none !important;
+    text-shadow: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    font-size: 9.5pt;
+    line-height: 1.42;
+  }
+
+  body::before,
+  .hero::before,
+  .site-footer::before,
+  .section-title::after,
+  .cinema-letterbox,
+  .cinema-progress,
+  .cinema-vignette,
+  .cinema-canvas,
+  .ambient-sky,
+  .capability-marquee,
+  .site-header,
+  .site-footer,
+  .hero-visual,
+  .hero-actions,
+  .quick-links,
+  .wave-divider,
+  .section-watermark,
+  .section-vertical,
+  .cinema-credits,
+  .katakana-tag,
+  #lab,
+  .haiku-next,
+  .opp-brief-btn,
+  .opp-cta,
+  .connect-links,
+  .disclosure-card,
+  dialog {
+    display: none !important;
+  }
+
+  .print-dossier-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    padding: 0 0 0.65rem;
+    margin-block-end: 0.75rem;
+    border-block-end: 2px solid #111111;
+    font-size: 9pt;
+    color: #111111;
+  }
+
+  .print-dossier-header p {
+    margin: 0;
+  }
+
+  .container {
+    max-inline-size: none;
+    padding-inline: 0;
+  }
+
+  .section {
+    padding-block: 0.65rem;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .hero-handle {
+    font-size: 20pt;
+  }
+
+  .hero-role,
+  .hero-pitch {
+    font-size: 10pt;
+    margin-block: 0.25rem;
+  }
+
+  .hero-role .type-target {
+    display: none !important;
+  }
+
+  .hero-role .visually-hidden {
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+    clip-path: none !important;
+    overflow: visible !important;
+    white-space: normal !important;
+  }
+
+  .section-header {
+    margin-block-end: 0.6rem;
+    padding-block-end: 0.35rem;
+    border-block-end: 1px solid #cccccc;
+  }
+
+  .section-title {
+    font-size: 13pt;
+    padding-block-end: 0;
+  }
+
+  .kanji-stamp {
+    inline-size: 1.9rem;
+    block-size: 1.9rem;
+    font-size: 1rem;
+    border-color: #8a2016;
+    color: #8a2016;
+  }
+
+  .surface-card {
+    background: #ffffff !important;
+    border: 1px solid #d4d4d4 !important;
+    padding: 0.65rem 0.85rem;
+    break-inside: avoid;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .about-grid,
+  .flagship-grid,
+  .project-grid,
+  .opportunities-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+
+  .stack-grid,
+  .edge-grid,
+  .stats-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+
+  .haiku-card {
+    margin-block-start: 0.6rem;
+    padding: 0.65rem 0.9rem;
+    gap: 1rem;
+  }
+
+  .haiku-jp {
+    writing-mode: horizontal-tb;
+    flex-direction: row;
+    font-size: 10.5pt;
+    letter-spacing: 0.08em;
+  }
+
+  .haiku-en {
+    font-size: 10pt;
+  }
+
+  .tag-list li {
+    border: 1px solid #cccccc;
+    background: #ffffff;
+    color: #111111;
+    padding: 0.08rem 0.35rem;
+    font-size: 8pt;
   }
 }
